@@ -1,0 +1,257 @@
+"""Nightly trend-pullback scanner for a trend-pullback swing setup.
+
+Pulls daily bars for a wide liquid US universe (S&P 500 + S&P 400 + Nasdaq-100)
+plus BTC-USD, applies the base setup mechanically, and writes scan.json.
+Account-specific checks (sizing, limits) are done
+elsewhere, not here.
+"""
+import io, json, sys, datetime as dt
+import numpy as np, pandas as pd, requests, yfinance as yf
+
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) swing-setup-scanner"}
+EXCLUDE = set()                          # ETFs are not in the index lists anyway
+MIN_PRICE, MIN_DOLLAR_VOL = 5.0, 20e6    # liquidity floor (20-day avg $ volume)
+PULLBACK_WINDOW = 5                      # sessions that make up the pullback
+SWING_LOOKBACK = 60                      # sessions to find the prior high
+# NYSE full-day closures (used to count trading days to earnings)
+NYSE_HOLIDAYS = [
+    "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19",
+    "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25",
+    "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18",
+    "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24",
+]
+
+
+def wiki_tickers(url, cols=("Symbol", "Ticker")):
+    html = requests.get(url, headers=UA, timeout=30).text
+    out = set()
+    for t in pd.read_html(io.StringIO(html)):
+        for c in cols:
+            if c in t.columns and len(t) > 90:
+                out |= {str(s).strip().replace(".", "-") for s in t[c]}
+    return out
+
+
+def universe():
+    u = set()
+    for url in ("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+                "https://en.wikipedia.org/wiki/List_of_S%26P_400_companies",
+                "https://en.wikipedia.org/wiki/Nasdaq-100"):
+        try:
+            u |= wiki_tickers(url)
+        except Exception as e:
+            print("universe source failed:", url, e, file=sys.stderr)
+    return sorted(t for t in u if t and t not in EXCLUDE and t != "NAN")
+
+
+def rsi(close, n=14):
+    d = close.diff()
+    up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+    return 100 - 100 / (1 + up / dn)
+
+
+def evaluate(df, is_stock=True):
+    """Return (result dict, reason-it-failed or None)."""
+    df = df.dropna(subset=["Close", "High", "Low"])
+    if len(df) < 220:
+        return None, "history<220"
+    c, h, l = df["Close"], df["High"], df["Low"]
+    s20, s50, s200 = c.rolling(20).mean(), c.rolling(50).mean(), c.rolling(200).mean()
+    r = rsi(c)
+    i = -1
+    last = {"date": str(df.index[i].date()), "close": float(c.iloc[i]),
+            "high": float(h.iloc[i]), "low": float(l.iloc[i]),
+            "prevHigh": float(h.iloc[i - 1]), "sma20": float(s20.iloc[i]),
+            "sma50": float(s50.iloc[i]), "sma200": float(s200.iloc[i]),
+            "rsi": float(r.iloc[i])}
+    if is_stock:
+        dv = (c * df["Volume"]).iloc[-20:].mean()
+        last["avgDollarVol"] = float(dv)
+        if last["close"] < MIN_PRICE or dv < MIN_DOLLAR_VOL:
+            return last, "illiquid"
+    # 1. trend
+    if not (last["close"] > last["sma200"] and last["sma50"] > last["sma200"]):
+        return last, "trend"
+    # 2. pullback to SMA50 zone (-2%..+3%) or, in a strong trend, SMA20 (-2%..+2%)
+    w = slice(-PULLBACK_WINDOW, None)
+    pb_low = float(l.iloc[w].min())
+    pb_idx = l.iloc[w].idxmin()
+    k = df.index.get_loc(pb_idx)
+    z50 = s50.iloc[k] * 0.98 <= pb_low <= s50.iloc[k] * 1.03
+    strong = s20.iloc[k] > s50.iloc[k] > s200.iloc[k]
+    z20 = strong and s20.iloc[k] * 0.98 <= pb_low <= s20.iloc[k] * 1.02
+    if not (z50 or z20):
+        return last, "no pullback to 20/50"
+    last["pullbackTo"] = "SMA50" if z50 else "SMA20"
+    last["pullbackLow"] = pb_low
+    last["pullbackDate"] = str(pb_idx.date())
+    # RSI 35-50 during the pullback (lowest RSI of the window), never below 35
+    rmin = float(r.iloc[w].min())
+    last["pullbackRsi"] = rmin
+    if not (35 <= rmin <= 50):
+        return last, "rsi"
+    # pullback must not close below the prior higher low (low before the last swing high)
+    hist = df.iloc[-(SWING_LOOKBACK + PULLBACK_WINDOW):-PULLBACK_WINDOW]
+    hi_idx = hist["High"].idxmax()
+    target = float(hist["High"].max())
+    before = df.loc[:hi_idx].iloc[-30:]
+    higher_low = float(before["Low"].min())
+    if float(c.iloc[w].min()) < higher_low:
+        return last, "broke higher low"
+    # 3. trigger: today's close above the previous day's high
+    if not last["close"] > last["prevHigh"]:
+        return last, "no trigger"
+    entry = round(last["high"] * 1.001 + (0.01 if is_stock else 0), 2)
+    stop = round(pb_low * 0.99, 2)
+    if entry <= stop or target <= entry:
+        return last, "target below entry"
+    rr = (target - entry) / (entry - stop)
+    last.update(entry=entry, stop=stop, target=round(target, 2),
+                targetDate=str(hi_idx.date()), rr=round(rr, 2))
+    if rr < 2:
+        return last, "rr<2"
+    return last, None
+
+
+def earnings_next(t):
+    try:
+        cal = yf.Ticker(t).calendar
+        d = cal.get("Earnings Date") if isinstance(cal, dict) else None
+        if d:
+            return str(min(d))
+    except Exception:
+        pass
+    try:
+        ed = yf.Ticker(t).get_earnings_dates(limit=6)
+        fut = [x for x in ed.index if x.date() >= dt.date.today()]
+        if fut:
+            return str(min(fut).date())
+    except Exception:
+        pass
+    return None
+
+
+def trading_days_until(date_str, today):
+    d = pd.Timestamp(date_str).date()
+    return int(np.busday_count(today, d, holidays=NYSE_HOLIDAYS))
+
+
+def drop_unfinished_us_bar(df, ny_now):
+    """Drop today's bar if the US session has not closed yet (manual runs in US hours)."""
+    if len(df) and df.index[-1].date() == ny_now.date() and (ny_now.hour, ny_now.minute) < (16, 30):
+        return df.iloc[:-1]
+    return df
+
+
+def bar(df):
+    r = df.iloc[-1]
+    return [str(df.index[-1].date()), round(float(r["Open"]), 4), round(float(r["High"]), 4),
+            round(float(r["Low"]), 4), round(float(r["Close"]), 4)]
+
+
+def main():
+    now = dt.datetime.now(dt.timezone.utc)
+    ny_now = pd.Timestamp.now(tz="America/New_York")
+    out = {"generatedAt": now.isoformat(timespec="seconds"), "regime": {}, "setups": [],
+           "nearMisses": [], "quotes": {}, "stats": {}, "errors": []}
+
+    # Regime: S&P 500 and BTC vs their 200-day SMA (last completed daily bar)
+    idx = yf.download(["^GSPC", "BTC-USD"], period="2y", interval="1d",
+                      group_by="ticker", auto_adjust=True, progress=False, threads=True)
+    spx = drop_unfinished_us_bar(idx["^GSPC"].dropna(), ny_now)
+    btc = idx["BTC-USD"].dropna()
+    if len(btc) and btc.index[-1].date() >= now.date():
+        btc = btc.iloc[:-1]                         # drop the unfinished UTC day
+    # One documented method: Yahoo daily closes (^GSPC, BTC-USD), simple average of the
+    # last 200 completed daily closes, compared with the last completed daily close.
+    for name, d in (("stocks", spx), ("btc", btc)):
+        c = d["Close"]
+        sma = c.rolling(200).mean()
+        out["regime"][name] = {"date": str(d.index[-1].date()), "close": round(float(c.iloc[-1]), 2),
+                               "sma200": round(float(sma.iloc[-1]), 2),
+                               "pctVsSma200": round(float(c.iloc[-1] / sma.iloc[-1] - 1) * 100, 2),
+                               "open": bool(c.iloc[-1] > sma.iloc[-1]),
+                               "method": "close > SMA(200) of daily closes, Yahoo " + ("^GSPC" if name == "stocks" else "BTC-USD (UTC days)"),
+                               "last5": [[str(i.date()), round(float(x), 2), round(float(y), 2)]
+                                         for i, x, y in zip(c.index[-5:], c.iloc[-5:], sma.iloc[-5:])]}
+    session = out["regime"]["stocks"]["date"]
+    out["session"] = session
+    out["quotes"]["BTC"] = bar(btc)
+
+    # BTC setup (always evaluated; the regime filter is applied downstream)
+    if True:
+        res, why = evaluate(btc, is_stock=False)
+        if why is None:
+            out["setups"].append({"asset": "BTC", "market": "Crypto", **res})
+        elif why in ("no trigger", "rr<2"):
+            out["nearMisses"].append({"asset": "BTC", "why": why, **(res or {})})
+
+    # Stocks
+    tickers = universe()
+    out["stats"]["universe"] = len(tickers)
+    if len(tickers) < 800:
+        out["errors"].append(f"universe only {len(tickers)} tickers (index list download failed?)")
+    fails = {}
+    if tickers:  # always scanned; the regime filter is applied downstream
+        cands = []
+        for b in range(0, len(tickers), 100):
+            chunk = tickers[b:b + 100]
+            try:
+                data = yf.download(chunk, period="2y", interval="1d", group_by="ticker",
+                                   auto_adjust=False, progress=False, threads=True)
+            except Exception as e:
+                out["errors"].append(f"download {chunk[0]}..: {e}")
+                continue
+            for t in chunk:
+                try:
+                    df = data[t] if t in data.columns.get_level_values(0) else None
+                    if df is None or df.dropna(how="all").empty:
+                        fails["no data"] = fails.get("no data", 0) + 1
+                        continue
+                    df = drop_unfinished_us_bar(df.dropna(how="all"), ny_now)
+                    if len(df):
+                        out["quotes"][t] = bar(df)
+                    if not len(df) or str(df.index[-1].date()) != session:
+                        fails["stale"] = fails.get("stale", 0) + 1
+                        continue
+                    res, why = evaluate(df)
+                    if why is None:
+                        cands.append({"asset": t, "market": "US stock", **res})
+                    else:
+                        fails[why] = fails.get(why, 0) + 1
+                        if why in ("no trigger", "rr<2"):
+                            out["nearMisses"].append({"asset": t, "why": why,
+                                                      "close": res["close"], "rsi": round(res["rsi"], 1),
+                                                      "pullbackTo": res.get("pullbackTo"),
+                                                      "sma50": round(res["sma50"], 2), "prevHigh": round(res["prevHigh"], 2),
+                                                      "rr": res.get("rr")})
+                except Exception as e:
+                    out["errors"].append(f"{t}: {e}")
+        today = pd.Timestamp(session).date()
+        for s in cands:
+            ed = earnings_next(s["asset"])
+            s["earnings"] = ed
+            if ed:
+                s["earningsTradingDays"] = trading_days_until(ed, today)
+                if s["earningsTradingDays"] <= 10:
+                    fails["earnings<=10d"] = fails.get("earnings<=10d", 0) + 1
+                    continue
+            try:
+                info = yf.Ticker(s["asset"]).info
+                s["sector"] = info.get("sector")
+                s["name"] = info.get("shortName")
+                s["quoteType"] = info.get("quoteType")
+            except Exception:
+                s["sector"] = None
+            out["setups"].append(s)
+    out["stats"]["failReasons"] = fails
+    out["stats"]["setups"] = len(out["setups"])
+    with open("scan.json", "w") as f:
+        json.dump(out, f, indent=1, default=float)
+    print(json.dumps({k: out[k] for k in ("session", "regime", "stats")}, indent=1))
+    print("setups:", [s["asset"] for s in out["setups"]])
+
+
+if __name__ == "__main__":
+    main()
