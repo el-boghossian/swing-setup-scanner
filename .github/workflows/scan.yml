@@ -1,7 +1,11 @@
 name: nightly-scan
 on:
   schedule:
-    - cron: "20 0 * * *"   # 00:20 UTC daily: after each US weekday close and every BTC daily close
+    # Three daily slots (UTC) so one dropped GitHub schedule can't skip a night;
+    # the concurrency group runs them one at a time and each just refreshes scan.json.
+    - cron: "20 0 * * *"
+    - cron: "50 1 * * *"
+    - cron: "20 3 * * *"
   workflow_dispatch:
 permissions:
   contents: write
