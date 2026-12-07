@@ -180,6 +180,36 @@ def bar(df):
             round(float(r["Low"]), 4), round(float(r["Close"]), 4)]
 
 
+def fill_btc_days(btc, now, out):
+    """Yahoo's daily BTC series sometimes lacks the last completed UTC day for hours.
+    Build any missing completed day(s) from hourly bars so the BTC check is never a day late."""
+    yday = now.date() - dt.timedelta(days=1)
+    if not len(btc) or btc.index[-1].date() >= yday:
+        return btc
+    try:
+        h = yf.Ticker("BTC-USD").history(period="5d", interval="1h", auto_adjust=True)
+        h.index = h.index.tz_convert("UTC") if h.index.tz is not None else h.index.tz_localize("UTC")
+        rows, idx = [], []
+        d = btc.index[-1].date() + dt.timedelta(days=1)
+        while d <= yday:
+            day = h[h.index.date == d]
+            if len(day) >= 23:                      # a full UTC day of hourly bars
+                rows.append({"Open": float(day["Open"].iloc[0]), "High": float(day["High"].max()),
+                             "Low": float(day["Low"].min()), "Close": float(day["Close"].iloc[-1]),
+                             "Volume": float(day["Volume"].sum())})
+                ts = pd.Timestamp(d)
+                idx.append(ts.tz_localize(btc.index.tz) if btc.index.tz is not None else ts)
+            d += dt.timedelta(days=1)
+        if rows:
+            add = pd.DataFrame(rows, index=pd.DatetimeIndex(idx))
+            btc = pd.concat([btc, add[[c for c in add.columns if c in btc.columns]]])
+            out.setdefault("notes", []).append(
+                "BTC daily bar(s) " + ", ".join(str(i.date()) for i in idx) + " built from hourly data")
+    except Exception as e:
+        out["errors"].append(f"BTC hourly fill failed: {e}")
+    return btc
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     ny_now = pd.Timestamp.now(tz="America/New_York")
@@ -193,8 +223,10 @@ def main():
         sys.exit(f"regime data missing after retries: {missing}")
     spx = drop_unfinished_us_bar(idx["^GSPC"].dropna(), ny_now)
     btc = idx["BTC-USD"].dropna()
+    print("BTC raw tail:", [str(i) for i in btc.index[-3:]], file=sys.stderr)
     if len(btc) and btc.index[-1].date() >= now.date():
         btc = btc.iloc[:-1]                         # drop the unfinished UTC day
+    btc = fill_btc_days(btc, now, out)
     # One documented method: Yahoo daily closes (^GSPC, BTC-USD), simple average of the
     # last 200 completed daily closes, compared with the last completed daily close.
     for name, d in (("stocks", spx), ("btc", btc)):
