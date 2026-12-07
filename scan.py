@@ -5,7 +5,7 @@ plus BTC-USD, applies the base setup mechanically, and writes scan.json.
 Account-specific checks (sizing, limits) are done
 elsewhere, not here.
 """
-import io, json, sys, datetime as dt
+import io, json, sys, time, datetime as dt
 import numpy as np, pandas as pd, requests, yfinance as yf
 
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) swing-setup-scanner"}
@@ -21,6 +21,36 @@ NYSE_HOLIDAYS = [
     "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24",
 ]
 
+
+
+def fetch(tickers, auto_adjust):
+    """Download daily bars, retrying tickers that came back empty.
+
+    yfinance's threaded download can lose tickers to transient errors (e.g. its
+    sqlite cache reporting "database is locked"), so empty ones are retried
+    up to twice more, without threads.
+    """
+    frames, todo = {}, list(tickers)
+    for attempt in range(3):
+        if not todo:
+            break
+        if attempt:
+            time.sleep(5)
+        try:
+            data = yf.download(todo, period="2y", interval="1d", group_by="ticker",
+                               auto_adjust=auto_adjust, progress=False, threads=(attempt == 0))
+        except Exception:
+            continue
+        if data is None or data.empty or not isinstance(data.columns, pd.MultiIndex):
+            continue
+        have = set(data.columns.get_level_values(0))
+        for t in todo:
+            if t in have:
+                df = data[t].dropna(how="all")
+                if len(df):
+                    frames[t] = df
+        todo = [t for t in todo if t not in frames]
+    return frames
 
 def wiki_tickers(url, cols=("Symbol", "Ticker")):
     html = requests.get(url, headers=UA, timeout=30).text
@@ -157,8 +187,10 @@ def main():
            "nearMisses": [], "quotes": {}, "stats": {}, "errors": []}
 
     # Regime: S&P 500 and BTC vs their 200-day SMA (last completed daily bar)
-    idx = yf.download(["^GSPC", "BTC-USD"], period="2y", interval="1d",
-                      group_by="ticker", auto_adjust=True, progress=False, threads=True)
+    idx = fetch(["^GSPC", "BTC-USD"], auto_adjust=True)
+    missing = [t for t in ("^GSPC", "BTC-USD") if t not in idx]
+    if missing:
+        sys.exit(f"regime data missing after retries: {missing}")
     spx = drop_unfinished_us_bar(idx["^GSPC"].dropna(), ny_now)
     btc = idx["BTC-USD"].dropna()
     if len(btc) and btc.index[-1].date() >= now.date():
@@ -197,16 +229,11 @@ def main():
         cands = []
         for b in range(0, len(tickers), 100):
             chunk = tickers[b:b + 100]
-            try:
-                data = yf.download(chunk, period="2y", interval="1d", group_by="ticker",
-                                   auto_adjust=False, progress=False, threads=True)
-            except Exception as e:
-                out["errors"].append(f"download {chunk[0]}..: {e}")
-                continue
+            data = fetch(chunk, auto_adjust=False)
             for t in chunk:
                 try:
-                    df = data[t] if t in data.columns.get_level_values(0) else None
-                    if df is None or df.dropna(how="all").empty:
+                    df = data.get(t)
+                    if df is None or df.empty:
                         fails["no data"] = fails.get("no data", 0) + 1
                         continue
                     df = drop_unfinished_us_bar(df.dropna(how="all"), ny_now)
