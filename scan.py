@@ -12,7 +12,7 @@ UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) swing-setup-scanner"}
 EXCLUDE = set()                          # ETFs are not in the index lists anyway
 MIN_PRICE, MIN_DOLLAR_VOL = 5.0, 20e6    # liquidity floor (20-day avg $ volume)
 PULLBACK_WINDOW = 5                      # sessions that make up the pullback
-SWING_LOOKBACK = 60                      # sessions to find the prior high
+SWING_LOOKBACK = 20                      # sessions before the pullback low searched for the prior (swing) high
 # NYSE full-day closures (used to count trading days to earnings)
 NYSE_HOLIDAYS = [
     "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19",
@@ -103,16 +103,19 @@ def evaluate(df, is_stock=True):
     # 1. trend
     if not (last["close"] > last["sma200"] and last["sma50"] > last["sma200"]):
         return last, "trend"
-    # 2. pullback to SMA50 zone (-2%..+3%) or, in a strong trend, SMA20 (-2%..+2%)
+    # 2. pullback area (rulebook #4): ANY of the last 5 daily lows within -2%..+3% of that
+    #    day's SMA50, or within 2% of that day's SMA20 when SMA20 > SMA50 > SMA200
     w = slice(-PULLBACK_WINDOW, None)
-    pb_low = float(l.iloc[w].min())
-    pb_idx = l.iloc[w].idxmin()
-    k = df.index.get_loc(pb_idx)
-    z50 = s50.iloc[k] * 0.98 <= pb_low <= s50.iloc[k] * 1.03
-    strong = s20.iloc[k] > s50.iloc[k] > s200.iloc[k]
-    z20 = strong and s20.iloc[k] * 0.98 <= pb_low <= s20.iloc[k] * 1.02
+    z50 = z20 = False
+    for j in range(len(df) - PULLBACK_WINDOW, len(df)):
+        lj, a20, a50, a200 = l.iloc[j], s20.iloc[j], s50.iloc[j], s200.iloc[j]
+        z50 = z50 or (a50 * 0.98 <= lj <= a50 * 1.03)
+        z20 = z20 or (a20 > a50 > a200 and abs(lj / a20 - 1) <= 0.02)
     if not (z50 or z20):
         return last, "no pullback to 20/50"
+    pb_low = float(l.iloc[w].min())          # the stop goes under the lowest low of the pullback
+    pb_idx = l.iloc[w].idxmin()
+    k = df.index.get_loc(pb_idx)
     last["pullbackTo"] = "SMA50" if z50 else "SMA20"
     last["pullbackLow"] = pb_low
     last["pullbackDate"] = str(pb_idx.date())
@@ -121,14 +124,13 @@ def evaluate(df, is_stock=True):
     last["pullbackRsi"] = rmin
     if not (35 <= rmin <= 50):
         return last, "rsi"
-    # pullback must not close below the prior higher low (low before the last swing high)
-    hist = df.iloc[-(SWING_LOOKBACK + PULLBACK_WINDOW):-PULLBACK_WINDOW]
+    # prior high = the swing high the pullback came from: the highest high in the
+    # SWING_LOOKBACK sessions before the pullback low (not an older, higher peak)
+    hist = df.iloc[max(0, k - SWING_LOOKBACK):k]
+    if not len(hist):
+        return last, "target below entry"
     hi_idx = hist["High"].idxmax()
     target = float(hist["High"].max())
-    before = df.loc[:hi_idx].iloc[-30:]
-    higher_low = float(before["Low"].min())
-    if float(c.iloc[w].min()) < higher_low:
-        return last, "broke higher low"
     # 3. trigger: today's close above the previous day's high
     if not last["close"] > last["prevHigh"]:
         return last, "no trigger"
@@ -145,16 +147,22 @@ def evaluate(df, is_stock=True):
 
 
 def earnings_next(t):
+    """Next earnings date on or after today (UTC run date). Yahoo's calendar can still
+    list a report that just happened, so past dates are ignored."""
+    today = dt.datetime.now(dt.timezone.utc).date()
     try:
         cal = yf.Ticker(t).calendar
         d = cal.get("Earnings Date") if isinstance(cal, dict) else None
         if d:
-            return str(min(d))
+            days = [x.date() if isinstance(x, dt.datetime) else x for x in d]
+            fut = [x for x in days if x >= today]
+            if fut:
+                return str(min(fut))
     except Exception:
         pass
     try:
         ed = yf.Ticker(t).get_earnings_dates(limit=6)
-        fut = [x for x in ed.index if x.date() >= dt.date.today()]
+        fut = [x for x in ed.index if x.date() >= today]
         if fut:
             return str(min(fut).date())
     except Exception:
@@ -282,6 +290,7 @@ def main():
                         if why in ("no trigger", "rr<2"):
                             out["nearMisses"].append({"asset": t, "why": why,
                                                       "close": res["close"], "rsi": round(res["rsi"], 1),
+                                                      "pullbackRsi": round(res["pullbackRsi"], 1) if "pullbackRsi" in res else None,
                                                       "pullbackTo": res.get("pullbackTo"),
                                                       "sma50": round(res["sma50"], 2), "prevHigh": round(res["prevHigh"], 2),
                                                       "rr": res.get("rr")})
