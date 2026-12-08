@@ -2,10 +2,12 @@ name: nightly-scan
 on:
   schedule:
     # GitHub drops or delays scheduled runs on quiet repos, so fire every 30 min
-    # from 00:17 to 04:17 UTC (before the 04:37 UTC alert check), off the busy top
-    # of the hour. Runs are idempotent; the concurrency group serializes them.
-    - cron: "17,47 0-3 * * *"
-    - cron: "17 4 * * *"
+    # from 00:17 to 03:17 UTC, before the 06:37 Beirut alert check in both winter
+    # (04:37 UTC) and Lebanese summer time (03:37 UTC), off the busy top of the hour.
+    # A repeat run exits early once the session is fully scanned; the concurrency
+    # group serializes runs. A 12:37 Beirut catch-up check picks up late runs.
+    - cron: "17,47 0-2 * * *"
+    - cron: "17 3 * * *"
   workflow_dispatch:
 permissions:
   contents: write
