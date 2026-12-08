@@ -81,9 +81,16 @@ def rsi(close, n=14):
     return 100 - 100 / (1 + up / dn)
 
 
+def clean(df):
+    """Sort by date and keep one row per day: Yahoo sometimes repeats the last day,
+    which would make 'prior day's high' the same bar and hide a real trigger."""
+    df = df.sort_index()
+    return df[~df.index.normalize().duplicated(keep="last")]
+
+
 def evaluate(df, is_stock=True):
     """Return (result dict, reason-it-failed or None)."""
-    df = df.dropna(subset=["Close", "High", "Low"])
+    df = clean(df.dropna(subset=["Close", "High", "Low"]))
     if len(df) < 220:
         return None, "history<220"
     c, h, l = df["Close"], df["High"], df["Low"]
@@ -218,9 +225,44 @@ def fill_btc_days(btc, now, out):
     return btc
 
 
+def last_completed_session(ny_now):
+    """Most recent NYSE session whose close (16:30 NY, with margin) has passed."""
+    d = ny_now.date()
+    if (ny_now.hour, ny_now.minute) < (16, 30):
+        d -= dt.timedelta(days=1)
+    while d.weekday() >= 5 or str(d) in NYSE_HOLIDAYS:
+        d -= dt.timedelta(days=1)
+    return str(d)
+
+
+def degraded(o):
+    f = o.get("stats", {}).get("failReasons", {})
+    return len(o.get("errors", [])) + f.get("stale", 0) + f.get("no data", 0)
+
+
+def existing_is_complete(now, ny_now, path="scan.json"):
+    """True when scan.json already holds a clean scan of the latest session and of
+    yesterday's BTC day, so a repeat run (the workflow fires every 30 min) can stop
+    instead of re-downloading everything and maybe overwriting it with a worse copy."""
+    try:
+        o = json.load(open(path))
+    except Exception:
+        return False
+    return (o.get("session") == last_completed_session(ny_now)
+            and o.get("regime", {}).get("btc", {}).get("date") == str(now.date() - dt.timedelta(days=1))
+            and o.get("stats", {}).get("universe", 0) >= 800 and degraded(o) <= 5)
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     ny_now = pd.Timestamp.now(tz="America/New_York")
+    if "--force" not in sys.argv and existing_is_complete(now, ny_now):
+        print("scan.json already complete for this session; nothing to do")
+        return
+    try:
+        prev = json.load(open("scan.json"))
+    except Exception:
+        prev = {}
     out = {"generatedAt": now.isoformat(timespec="seconds"), "regime": {}, "setups": [],
            "nearMisses": [], "quotes": {}, "stats": {}, "errors": []}
 
@@ -229,8 +271,10 @@ def main():
     missing = [t for t in ("^GSPC", "BTC-USD") if t not in idx]
     if missing:
         sys.exit(f"regime data missing after retries: {missing}")
-    spx = drop_unfinished_us_bar(idx["^GSPC"].dropna(), ny_now)
-    btc = idx["BTC-USD"].dropna()
+    spx = drop_unfinished_us_bar(clean(idx["^GSPC"].dropna()), ny_now)
+    btc = clean(idx["BTC-USD"].dropna())
+    if now.year > int(NYSE_HOLIDAYS[-1][:4]):
+        out["errors"].append("NYSE_HOLIDAYS list has run out: add the new year's holidays")
     print("BTC raw tail:", [str(i) for i in btc.index[-3:]], file=sys.stderr)
     if len(btc) and btc.index[-1].date() >= now.date():
         btc = btc.iloc[:-1]                         # drop the unfinished UTC day
@@ -276,7 +320,7 @@ def main():
                     if df is None or df.empty:
                         fails["no data"] = fails.get("no data", 0) + 1
                         continue
-                    df = drop_unfinished_us_bar(df.dropna(how="all"), ny_now)
+                    df = drop_unfinished_us_bar(clean(df.dropna(how="all")), ny_now)
                     if len(df):
                         out["quotes"][t] = bar(df)
                     if not len(df) or str(df.index[-1].date()) != session:
@@ -315,6 +359,12 @@ def main():
             out["setups"].append(s)
     out["stats"]["failReasons"] = fails
     out["stats"]["setups"] = len(out["setups"])
+    # never replace a scan of the same session with a more degraded one
+    if prev.get("session") == out["session"] and \
+            prev.get("regime", {}).get("btc", {}).get("date") == out["regime"]["btc"]["date"] and \
+            degraded(out) > degraded(prev) + 5:
+        print(f"new run more degraded ({degraded(out)}) than the existing scan ({degraded(prev)}); kept the existing file")
+        return
     with open("scan.json", "w") as f:
         json.dump(out, f, indent=1, default=float)
     print(json.dumps({k: out[k] for k in ("session", "regime", "stats")}, indent=1))
