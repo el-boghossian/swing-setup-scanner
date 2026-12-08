@@ -1,11 +1,11 @@
 name: nightly-scan
 on:
   schedule:
-    # Three daily slots (UTC) so one dropped GitHub schedule can't skip a night;
-    # the concurrency group runs them one at a time and each just refreshes scan.json.
-    - cron: "20 0 * * *"
-    - cron: "50 1 * * *"
-    - cron: "20 3 * * *"
+    # GitHub drops or delays scheduled runs on quiet repos, so fire every 30 min
+    # from 00:17 to 04:17 UTC (before the 04:37 UTC alert check), off the busy top
+    # of the hour. Runs are idempotent; the concurrency group serializes them.
+    - cron: "17,47 0-3 * * *"
+    - cron: "17 4 * * *"
   workflow_dispatch:
 permissions:
   contents: write
