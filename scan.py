@@ -393,6 +393,8 @@ def main():
         out["setups"] = [s for s in out.get("setups", []) if s.get("asset") != "BTC"] + btc_set
         out["nearMisses"] = btc_nm + [s for s in out.get("nearMisses", []) if s.get("asset") != "BTC"]
         out.setdefault("stats", {})["setups"] = len(out["setups"])
+        out["stocksGeneratedAt"] = out.get("stocksGeneratedAt") or out.get("generatedAt")
+        out["generatedAt"] = new_btc["generatedAt"]     # readers judge freshness by this
         out["btcUpdatedAt"] = new_btc["generatedAt"]
         out["notes"] = [n for n in out.get("notes", []) if not n.startswith("BTC daily bar")] + notes
     with open("scan.json", "w") as f:
