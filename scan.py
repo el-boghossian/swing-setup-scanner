@@ -190,6 +190,7 @@ def drop_unfinished_us_bar(df, ny_now):
 
 
 def bar(df):
+    df = df.dropna(subset=["Open", "High", "Low", "Close"])
     r = df.iloc[-1]
     return [str(df.index[-1].date()), round(float(r["Open"]), 4), round(float(r["High"]), 4),
             round(float(r["Low"]), 4), round(float(r["Close"]), 4)]
@@ -208,7 +209,7 @@ def fill_btc_days(btc, now, out):
         d = btc.index[-1].date() + dt.timedelta(days=1)
         while d <= yday:
             day = h[h.index.date == d]
-            if len(day) >= 23:                      # a full UTC day of hourly bars
+            if len(day) == 24 and day.index[-1].hour == 23:  # a complete UTC day: all 24 hourly bars, last one 23:00
                 rows.append({"Open": float(day["Open"].iloc[0]), "High": float(day["High"].max()),
                              "Low": float(day["Low"].min()), "Close": float(day["Close"].iloc[-1]),
                              "Volume": float(day["Volume"].sum())})
@@ -233,6 +234,17 @@ def last_completed_session(ny_now):
     while d.weekday() >= 5 or str(d) in NYSE_HOLIDAYS:
         d -= dt.timedelta(days=1)
     return str(d)
+
+
+def nan_to_none(o):
+    """scan.json is read by JavaScript, whose JSON.parse rejects NaN."""
+    if isinstance(o, float) and (o != o or o in (float("inf"), float("-inf"))):
+        return None
+    if isinstance(o, dict):
+        return {k: nan_to_none(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [nan_to_none(v) for v in o]
+    return o
 
 
 def degraded(o):
@@ -320,7 +332,9 @@ def main():
                     if df is None or df.empty:
                         fails["no data"] = fails.get("no data", 0) + 1
                         continue
-                    df = drop_unfinished_us_bar(clean(df.dropna(how="all")), ny_now)
+                    # Yahoo sometimes serves the latest bar with a NaN close for hours;
+                    # such a row must count as stale, not be silently skipped by evaluate()
+                    df = drop_unfinished_us_bar(clean(df.dropna(subset=["Open", "High", "Low", "Close"])), ny_now)
                     if len(df):
                         out["quotes"][t] = bar(df)
                     if not len(df) or str(df.index[-1].date()) != session:
@@ -360,13 +374,29 @@ def main():
     out["stats"]["failReasons"] = fails
     out["stats"]["setups"] = len(out["setups"])
     # never replace a scan of the same session with a more degraded one
-    if prev.get("session") == out["session"] and \
-            prev.get("regime", {}).get("btc", {}).get("date") == out["regime"]["btc"]["date"] and \
-            degraded(out) > degraded(prev) + 5:
-        print(f"new run more degraded ({degraded(out)}) than the existing scan ({degraded(prev)}); kept the existing file")
-        return
+    if prev.get("session") == out["session"] and degraded(out) > degraded(prev) + 5:
+        if prev.get("regime", {}).get("btc", {}).get("date") == out["regime"]["btc"]["date"]:
+            print(f"new run more degraded ({degraded(out)}) than the existing scan ({degraded(prev)}); kept the existing file")
+            return
+        # BTC moved on a day but the stock data got worse: keep the earlier stock results,
+        # take only the newer BTC regime, quote and setup
+        print(f"stock data more degraded ({degraded(out)} vs {degraded(prev)}); kept earlier stock results, updated BTC")
+        new_btc = {k: out[k] for k in ("generatedAt",)}
+        btc_reg, btc_q = out["regime"]["btc"], out["quotes"].get("BTC")
+        btc_set = [s for s in out["setups"] if s.get("asset") == "BTC"]
+        btc_nm = [s for s in out["nearMisses"] if s.get("asset") == "BTC"]
+        notes = out.get("notes", [])
+        out = prev
+        out["regime"]["btc"] = btc_reg
+        if btc_q:
+            out["quotes"]["BTC"] = btc_q
+        out["setups"] = [s for s in out.get("setups", []) if s.get("asset") != "BTC"] + btc_set
+        out["nearMisses"] = btc_nm + [s for s in out.get("nearMisses", []) if s.get("asset") != "BTC"]
+        out.setdefault("stats", {})["setups"] = len(out["setups"])
+        out["btcUpdatedAt"] = new_btc["generatedAt"]
+        out["notes"] = [n for n in out.get("notes", []) if not n.startswith("BTC daily bar")] + notes
     with open("scan.json", "w") as f:
-        json.dump(out, f, indent=1, default=float)
+        json.dump(nan_to_none(out), f, indent=1, default=float, allow_nan=False)
     print(json.dumps({k: out[k] for k in ("session", "regime", "stats")}, indent=1))
     print("setups:", [s["asset"] for s in out["setups"]])
 
