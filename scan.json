@@ -1,19 +1,14 @@
 {
- "generatedAt": "2026-12-11T01:12:41+00:00",
+ "generatedAt": "2026-12-12T00:12:38+00:00",
  "regime": {
   "stocks": {
-   "date": "2026-12-10",
-   "close": 7046.57,
-   "sma200": 7373.26,
-   "pctVsSma200": -4.43,
+   "date": "2026-12-11",
+   "close": 7066.17,
+   "sma200": 7374.05,
+   "pctVsSma200": -4.18,
    "open": false,
    "method": "close > SMA(200) of daily closes, Yahoo ^GSPC",
    "last5": [
-    [
-     "2026-12-04",
-     7297.07,
-     7367.26
-    ],
     [
      "2026-12-07",
      7222.54,
@@ -33,22 +28,22 @@
      "2026-12-10",
      7046.57,
      7373.26
+    ],
+    [
+     "2026-12-11",
+     7066.17,
+     7374.05
     ]
    ]
   },
   "btc": {
-   "date": "2026-12-10",
-   "close": 47107.71,
-   "sma200": 70129.95,
-   "pctVsSma200": -32.83,
+   "date": "2026-12-11",
+   "close": 46880.0,
+   "sma200": 69976.79,
+   "pctVsSma200": -33.01,
    "open": false,
    "method": "close > SMA(200) of daily closes, Yahoo BTC-USD (UTC days)",
    "last5": [
-    [
-     "2026-12-06",
-     46408.95,
-     70702.22
-    ],
     [
      "2026-12-07",
      47403.43,
@@ -66,8421 +61,8440 @@
     ],
     [
      "2026-12-10",
-     47107.71,
-     70129.95
+     46876.63,
+     70128.79
+    ],
+    [
+     "2026-12-11",
+     46880.0,
+     69976.79
     ]
    ]
   }
  },
- "setups": [
-  {
-   "asset": "BJ",
-   "market": "US stock",
-   "date": "2026-12-10",
-   "close": 103.2300033569336,
-   "high": 103.36000061035156,
-   "low": 101.0250015258789,
-   "prevHigh": 103.0,
-   "sma20": 104.50849952697754,
-   "sma50": 104.02960021972656,
-   "sma200": 95.79900001525878,
-   "rsi": 48.501120856652435,
-   "avgDollarVol": 239531358.2561783,
-   "pullbackTo": "SMA50",
-   "pullbackLow": 101.0250015258789,
-   "pullbackDate": "2026-12-10",
-   "pullbackRsi": 45.582076853340176,
-   "entry": 103.47,
-   "stop": 100.01,
-   "target": 113.21,
-   "targetDate": "2026-11-17",
-   "rr": 2.82,
-   "earnings": "2027-03-04",
-   "earningsTradingDays": 56,
-   "sector": "Consumer Defensive",
-   "name": "BJ's Wholesale Club Holdings, I",
-   "quoteType": "EQUITY"
-  }
- ],
+ "setups": [],
  "nearMisses": [
   {
    "asset": "A",
    "why": "no trigger",
-   "close": 176.6300048828125,
-   "rsi": 47.5,
-   "pullbackRsi": 47.5,
+   "close": 176.1300048828125,
+   "rsi": 46.9,
+   "pullbackRsi": 46.9,
    "pullbackTo": "SMA50",
-   "sma50": 175.71,
-   "prevHigh": 185.57,
+   "sma50": 175.9,
+   "prevHigh": 182.33,
    "rr": null
   },
   {
    "asset": "AAPL",
    "why": "no trigger",
-   "close": 341.42999267578125,
-   "rsi": 42.8,
-   "pullbackRsi": 42.8,
+   "close": 338.6499938964844,
+   "rsi": 40.6,
+   "pullbackRsi": 40.6,
    "pullbackTo": "SMA50",
-   "sma50": 345.8,
-   "prevHigh": 353.85,
+   "sma50": 345.97,
+   "prevHigh": 351.78,
    "rr": null
   },
   {
    "asset": "ABT",
    "why": "no trigger",
-   "close": 103.18000030517578,
-   "rsi": 44.6,
+   "close": 104.0999984741211,
+   "rsi": 46.8,
    "pullbackRsi": 44.6,
    "pullbackTo": "SMA50",
-   "sma50": 104.79,
-   "prevHigh": 108.19,
-   "rr": null
-  },
-  {
-   "asset": "ACGL",
-   "why": "no trigger",
-   "close": 102.33000183105469,
-   "rsi": 36.8,
-   "pullbackRsi": 36.8,
-   "pullbackTo": "SMA50",
-   "sma50": 103.98,
-   "prevHigh": 104.73,
+   "sma50": 104.93,
+   "prevHigh": 104.75,
    "rr": null
   },
   {
    "asset": "ACN",
    "why": "no trigger",
-   "close": 240.0500030517578,
-   "rsi": 49.8,
-   "pullbackRsi": 49.8,
+   "close": 238.92999267578125,
+   "rsi": 49.2,
+   "pullbackRsi": 49.2,
    "pullbackTo": "SMA50",
-   "sma50": 236.45,
-   "prevHigh": 254.72,
-   "rr": null
-  },
-  {
-   "asset": "AFG",
-   "why": "no trigger",
-   "close": 150.94000244140625,
-   "rsi": 37.6,
-   "pullbackRsi": 37.6,
-   "pullbackTo": "SMA50",
-   "sma50": 152.37,
-   "prevHigh": 152.93,
-   "rr": null
-  },
-  {
-   "asset": "AFL",
-   "why": "no trigger",
-   "close": 119.7699966430664,
-   "rsi": 35.3,
-   "pullbackRsi": 35.3,
-   "pullbackTo": "SMA50",
-   "sma50": 122.1,
-   "prevHigh": 125.61,
+   "sma50": 236.98,
+   "prevHigh": 244.82,
    "rr": null
   },
   {
    "asset": "AIZ",
    "why": "no trigger",
-   "close": 305.7900085449219,
-   "rsi": 42.4,
-   "pullbackRsi": 42.4,
+   "close": 300.1000061035156,
+   "rsi": 37.2,
+   "pullbackRsi": 37.2,
    "pullbackTo": "SMA50",
-   "sma50": 299.48,
-   "prevHigh": 315.61,
+   "sma50": 300.16,
+   "prevHigh": 312.55,
    "rr": null
   },
   {
    "asset": "AJG",
    "why": "no trigger",
-   "close": 278.6499938964844,
-   "rsi": 47.7,
-   "pullbackRsi": 47.7,
+   "close": 276.239990234375,
+   "rsi": 45.6,
+   "pullbackRsi": 45.6,
    "pullbackTo": "SMA50",
-   "sma50": 268.22,
-   "prevHigh": 291.09,
+   "sma50": 269.11,
+   "prevHigh": 283.13,
    "rr": null
   },
   {
    "asset": "ALL",
    "why": "no trigger",
-   "close": 260.5299987792969,
-   "rsi": 46.5,
-   "pullbackRsi": 46.5,
+   "close": 251.0399932861328,
+   "rsi": 37.4,
+   "pullbackRsi": 37.4,
    "pullbackTo": "SMA50",
-   "sma50": 254.8,
-   "prevHigh": 267.78,
+   "sma50": 255.33,
+   "prevHigh": 266.67,
    "rr": null
   },
   {
    "asset": "ALLE",
    "why": "no trigger",
-   "close": 182.9199981689453,
-   "rsi": 43.8,
+   "close": 186.14999389648438,
+   "rsi": 49.7,
    "pullbackRsi": 43.8,
    "pullbackTo": "SMA50",
-   "sma50": 177.59,
-   "prevHigh": 189.66,
+   "sma50": 178.23,
+   "prevHigh": 187.41,
    "rr": null
   },
   {
    "asset": "ALV",
-   "why": "no trigger",
-   "close": 119.30000305175781,
-   "rsi": 50.2,
+   "why": "rr<2",
+   "close": 122.52999877929688,
+   "rsi": 56.4,
    "pullbackRsi": 49.5,
    "pullbackTo": "SMA50",
-   "sma50": 117.62,
-   "prevHigh": 121.8,
-   "rr": null
+   "sma50": 117.8,
+   "prevHigh": 120.92,
+   "rr": 0.46
   },
   {
    "asset": "AMZN",
    "why": "no trigger",
-   "close": 249.88999938964844,
-   "rsi": 44.5,
+   "close": 252.38999938964844,
+   "rsi": 46.7,
    "pullbackRsi": 44.5,
    "pullbackTo": "SMA50",
-   "sma50": 256.41,
-   "prevHigh": 260.8,
+   "sma50": 256.49,
+   "prevHigh": 258.53,
    "rr": null
   },
   {
    "asset": "AOS",
    "why": "no trigger",
-   "close": 63.58000183105469,
-   "rsi": 45.8,
+   "close": 64.27999877929688,
+   "rsi": 48.8,
    "pullbackRsi": 45.8,
    "pullbackTo": "SMA50",
-   "sma50": 62.48,
-   "prevHigh": 66.02,
-   "rr": null
-  },
-  {
-   "asset": "APD",
-   "why": "no trigger",
-   "close": 297.8299865722656,
-   "rsi": 38.9,
-   "pullbackRsi": 38.9,
-   "pullbackTo": "SMA50",
-   "sma50": 304.3,
-   "prevHigh": 313.21,
+   "sma50": 62.63,
+   "prevHigh": 65.06,
    "rr": null
   },
   {
    "asset": "APG",
    "why": "no trigger",
-   "close": 43.150001525878906,
-   "rsi": 45.2,
+   "close": 43.939998626708984,
+   "rsi": 48.6,
    "pullbackRsi": 45.2,
    "pullbackTo": "SMA50",
-   "sma50": 42.7,
-   "prevHigh": 45.98,
+   "sma50": 42.78,
+   "prevHigh": 45.08,
    "rr": null
   },
   {
    "asset": "APPF",
    "why": "no trigger",
-   "close": 206.16000366210938,
-   "rsi": 43.7,
-   "pullbackRsi": 43.7,
+   "close": 204.6699981689453,
+   "rsi": 42.7,
+   "pullbackRsi": 42.7,
    "pullbackTo": "SMA50",
    "sma50": 213.08,
-   "prevHigh": 219.67,
+   "prevHigh": 213.47,
    "rr": null
   },
   {
    "asset": "ARES",
    "why": "no trigger",
-   "close": 128.25,
-   "rsi": 44.5,
+   "close": 129.74000549316406,
+   "rsi": 46.8,
    "pullbackRsi": 44.5,
    "pullbackTo": "SMA50",
-   "sma50": 126.83,
-   "prevHigh": 136.43,
+   "sma50": 127.09,
+   "prevHigh": 134.0,
    "rr": null
   },
   {
    "asset": "ASH",
    "why": "no trigger",
-   "close": 71.63999938964844,
-   "rsi": 45.6,
+   "close": 71.69999694824219,
+   "rsi": 45.9,
    "pullbackRsi": 44.7,
    "pullbackTo": "SMA50",
-   "sma50": 72.72,
-   "prevHigh": 73.07,
+   "sma50": 72.78,
+   "prevHigh": 72.33,
    "rr": null
   },
   {
    "asset": "ATR",
    "why": "no trigger",
-   "close": 138.25999450683594,
-   "rsi": 44.2,
+   "close": 138.64999389648438,
+   "rsi": 45.4,
    "pullbackRsi": 44.2,
    "pullbackTo": "SMA50",
-   "sma50": 134.57,
-   "prevHigh": 142.14,
+   "sma50": 134.93,
+   "prevHigh": 139.37,
    "rr": null
   },
   {
    "asset": "AVNT",
    "why": "no trigger",
-   "close": 42.83000183105469,
-   "rsi": 42.1,
+   "close": 43.099998474121094,
+   "rsi": 43.4,
    "pullbackRsi": 42.1,
    "pullbackTo": "SMA50",
-   "sma50": 43.11,
-   "prevHigh": 45.81,
+   "sma50": 43.16,
+   "prevHigh": 44.59,
    "rr": null
   },
   {
    "asset": "AVY",
    "why": "no trigger",
-   "close": 179.69000244140625,
-   "rsi": 40.3,
+   "close": 181.6999969482422,
+   "rsi": 44.5,
    "pullbackRsi": 40.3,
    "pullbackTo": "SMA50",
-   "sma50": 181.65,
-   "prevHigh": 186.37,
+   "sma50": 181.85,
+   "prevHigh": 182.7,
+   "rr": null
+  },
+  {
+   "asset": "AYI",
+   "why": "no trigger",
+   "close": 315.3999938964844,
+   "rsi": 46.4,
+   "pullbackRsi": 41.9,
+   "pullbackTo": "SMA50",
+   "sma50": 318.0,
+   "prevHigh": 327.29,
    "rr": null
   },
   {
    "asset": "BALL",
    "why": "no trigger",
-   "close": 63.970001220703125,
-   "rsi": 43.1,
+   "close": 64.75,
+   "rsi": 47.3,
    "pullbackRsi": 43.1,
    "pullbackTo": "SMA50",
-   "sma50": 63.88,
-   "prevHigh": 66.22,
+   "sma50": 64.04,
+   "prevHigh": 64.84,
    "rr": null
   },
   {
    "asset": "BAX",
    "why": "no trigger",
-   "close": 25.110000610351562,
-   "rsi": 43.4,
+   "close": 25.59000015258789,
+   "rsi": 47.5,
    "pullbackRsi": 43.4,
    "pullbackTo": "SMA50",
-   "sma50": 25.4,
-   "prevHigh": 26.41,
+   "sma50": 25.44,
+   "prevHigh": 26.15,
    "rr": null
   },
   {
    "asset": "BBY",
    "why": "no trigger",
-   "close": 99.2300033569336,
-   "rsi": 46.5,
-   "pullbackRsi": 46.5,
+   "close": 97.54000091552734,
+   "rsi": 43.1,
+   "pullbackRsi": 43.1,
    "pullbackTo": "SMA50",
-   "sma50": 97.36,
-   "prevHigh": 103.44,
+   "sma50": 97.55,
+   "prevHigh": 101.59,
    "rr": null
   },
   {
    "asset": "BDX",
-   "why": "no trigger",
-   "close": 205.3000030517578,
-   "rsi": 41.4,
+   "why": "rr<2",
+   "close": 209.72999572753906,
+   "rsi": 47.8,
    "pullbackRsi": 41.4,
    "pullbackTo": "SMA50",
-   "sma50": 203.22,
-   "prevHigh": 214.56,
-   "rr": null
+   "sma50": 203.86,
+   "prevHigh": 208.71,
+   "rr": 0.97
   },
   {
    "asset": "BEN",
    "why": "no trigger",
-   "close": 32.34000015258789,
-   "rsi": 40.7,
-   "pullbackRsi": 40.7,
+   "close": 31.719999313354492,
+   "rsi": 37.5,
+   "pullbackRsi": 37.5,
    "pullbackTo": "SMA50",
-   "sma50": 33.05,
-   "prevHigh": 34.45,
+   "sma50": 33.03,
+   "prevHigh": 33.83,
    "rr": null
   },
   {
    "asset": "BF-B",
    "why": "no trigger",
-   "close": 28.969999313354492,
-   "rsi": 47.1,
-   "pullbackRsi": 46.9,
+   "close": 28.84000015258789,
+   "rsi": 46.2,
+   "pullbackRsi": 46.2,
    "pullbackTo": "SMA50",
-   "sma50": 28.9,
-   "prevHigh": 29.27,
+   "sma50": 28.96,
+   "prevHigh": 28.98,
    "rr": null
   },
   {
    "asset": "BIO",
    "why": "no trigger",
-   "close": 351.0,
-   "rsi": 38.3,
-   "pullbackRsi": 38.3,
+   "close": 348.9800109863281,
+   "rsi": 37.2,
+   "pullbackRsi": 37.2,
    "pullbackTo": "SMA50",
-   "sma50": 368.13,
-   "prevHigh": 372.83,
+   "sma50": 368.0,
+   "prevHigh": 369.96,
+   "rr": null
+  },
+  {
+   "asset": "BJ",
+   "why": "no trigger",
+   "close": 102.20999908447266,
+   "rsi": 45.7,
+   "pullbackRsi": 45.6,
+   "pullbackTo": "SMA50",
+   "sma50": 104.19,
+   "prevHigh": 103.36,
    "rr": null
   },
   {
    "asset": "BLK",
    "why": "no trigger",
-   "close": 1091.06005859375,
-   "rsi": 35.8,
-   "pullbackRsi": 35.8,
+   "close": 1087.1199951171875,
+   "rsi": 35.2,
+   "pullbackRsi": 35.2,
    "pullbackTo": "SMA50",
-   "sma50": 1141.21,
-   "prevHigh": 1151.3,
-   "rr": null
-  },
-  {
-   "asset": "BMY",
-   "why": "no trigger",
-   "close": 61.0,
-   "rsi": 46.0,
-   "pullbackRsi": 46.0,
-   "pullbackTo": "SMA50",
-   "sma50": 61.31,
-   "prevHigh": 63.33,
-   "rr": null
-  },
-  {
-   "asset": "BR",
-   "why": "no trigger",
-   "close": 194.5399932861328,
-   "rsi": 61.9,
-   "pullbackRsi": 45.8,
-   "pullbackTo": "SMA50",
-   "sma50": 180.62,
-   "prevHigh": 197.53,
+   "sma50": 1141.66,
+   "prevHigh": 1142.89,
    "rr": null
   },
   {
    "asset": "BRK-B",
    "why": "no trigger",
-   "close": 563.5499877929688,
-   "rsi": 44.5,
-   "pullbackRsi": 44.5,
+   "close": 560.719970703125,
+   "rsi": 42.3,
+   "pullbackRsi": 42.3,
    "pullbackTo": "SMA50",
-   "sma50": 554.49,
-   "prevHigh": 577.92,
+   "sma50": 555.7,
+   "prevHigh": 572.55,
    "rr": null
   },
   {
    "asset": "BRKR",
    "why": "no trigger",
-   "close": 54.61000061035156,
-   "rsi": 39.7,
-   "pullbackRsi": 39.7,
+   "close": 53.77000045776367,
+   "rsi": 38.4,
+   "pullbackRsi": 38.4,
    "pullbackTo": "SMA50",
-   "sma50": 59.43,
-   "prevHigh": 58.48,
+   "sma50": 59.26,
+   "prevHigh": 56.29,
+   "rr": null
+  },
+  {
+   "asset": "BRO",
+   "why": "no trigger",
+   "close": 73.0999984741211,
+   "rsi": 48.3,
+   "pullbackRsi": 48.3,
+   "pullbackTo": "SMA20",
+   "sma50": 70.82,
+   "prevHigh": 74.63,
    "rr": null
   },
   {
    "asset": "BSY",
    "why": "no trigger",
-   "close": 40.720001220703125,
-   "rsi": 43.2,
-   "pullbackRsi": 43.2,
+   "close": 40.18000030517578,
+   "rsi": 40.8,
+   "pullbackRsi": 40.8,
    "pullbackTo": "SMA50",
-   "sma50": 40.35,
-   "prevHigh": 42.62,
+   "sma50": 40.5,
+   "prevHigh": 41.33,
+   "rr": null
+  },
+  {
+   "asset": "BTSG",
+   "why": "no trigger",
+   "close": 66.18000030517578,
+   "rsi": 48.3,
+   "pullbackRsi": 48.3,
+   "pullbackTo": "SMA50",
+   "sma50": 65.37,
+   "prevHigh": 68.59,
    "rr": null
   },
   {
    "asset": "CAH",
    "why": "no trigger",
-   "close": 267.8299865722656,
-   "rsi": 48.9,
-   "pullbackRsi": 48.5,
+   "close": 267.2900085449219,
+   "rsi": 48.2,
+   "pullbackRsi": 48.2,
    "pullbackTo": "SMA50",
-   "sma50": 260.21,
-   "prevHigh": 272.04,
+   "sma50": 260.96,
+   "prevHigh": 268.19,
    "rr": null
   },
   {
    "asset": "CART",
    "why": "no trigger",
-   "close": 56.36000061035156,
-   "rsi": 48.4,
-   "pullbackRsi": 47.7,
+   "close": 56.599998474121094,
+   "rsi": 50.3,
+   "pullbackRsi": 48.4,
    "pullbackTo": "SMA50",
-   "sma50": 54.67,
-   "prevHigh": 56.81,
+   "sma50": 54.92,
+   "prevHigh": 56.72,
    "rr": null
   },
   {
    "asset": "CB",
    "why": "no trigger",
-   "close": 366.3399963378906,
-   "rsi": 44.9,
-   "pullbackRsi": 44.9,
+   "close": 356.2300109863281,
+   "rsi": 36.8,
+   "pullbackRsi": 36.8,
    "pullbackTo": "SMA50",
-   "sma50": 362.6,
-   "prevHigh": 378.32,
-   "rr": null
-  },
-  {
-   "asset": "CCK",
-   "why": "no trigger",
-   "close": 121.2300033569336,
-   "rsi": 49.0,
-   "pullbackRsi": 49.0,
-   "pullbackTo": "SMA50",
-   "sma50": 118.01,
-   "prevHigh": 124.83,
+   "sma50": 363.1,
+   "prevHigh": 372.11,
    "rr": null
   },
   {
    "asset": "CCL",
    "why": "no trigger",
-   "close": 29.110000610351562,
-   "rsi": 52.6,
+   "close": 29.459999084472656,
+   "rsi": 54.5,
    "pullbackRsi": 49.5,
    "pullbackTo": "SMA50",
-   "sma50": 28.07,
-   "prevHigh": 29.89,
+   "sma50": 28.15,
+   "prevHigh": 29.64,
+   "rr": null
+  },
+  {
+   "asset": "CDW",
+   "why": "no trigger",
+   "close": 167.82000732421875,
+   "rsi": 47.3,
+   "pullbackRsi": 47.3,
+   "pullbackTo": "SMA50",
+   "sma50": 161.97,
+   "prevHigh": 182.93,
+   "rr": null
+  },
+  {
+   "asset": "CHDN",
+   "why": "no trigger",
+   "close": 92.5,
+   "rsi": 45.9,
+   "pullbackRsi": 45.9,
+   "pullbackTo": "SMA50",
+   "sma50": 90.25,
+   "prevHigh": 95.25,
    "rr": null
   },
   {
    "asset": "CHE",
    "why": "no trigger",
-   "close": 520.5,
-   "rsi": 38.1,
-   "pullbackRsi": 38.1,
+   "close": 519.5999755859375,
+   "rsi": 37.7,
+   "pullbackRsi": 37.7,
    "pullbackTo": "SMA50",
-   "sma50": 531.32,
-   "prevHigh": 547.22,
+   "sma50": 531.65,
+   "prevHigh": 525.0,
    "rr": null
   },
   {
-   "asset": "CINF",
+   "asset": "CL",
    "why": "no trigger",
-   "close": 180.66000366210938,
-   "rsi": 39.7,
-   "pullbackRsi": 39.7,
+   "close": 96.6500015258789,
+   "rsi": 46.1,
+   "pullbackRsi": 46.1,
    "pullbackTo": "SMA50",
-   "sma50": 180.31,
-   "prevHigh": 188.3,
+   "sma50": 95.46,
+   "prevHigh": 99.47,
    "rr": null
   },
   {
    "asset": "CNH",
    "why": "no trigger",
-   "close": 11.420000076293945,
-   "rsi": 44.9,
+   "close": 11.6899995803833,
+   "rsi": 48.2,
    "pullbackRsi": 44.9,
    "pullbackTo": "SMA50",
-   "sma50": 11.85,
-   "prevHigh": 12.16,
+   "sma50": 11.83,
+   "prevHigh": 12.0,
    "rr": null
   },
   {
    "asset": "COKE",
    "why": "no trigger",
-   "close": 206.99000549316406,
-   "rsi": 44.4,
+   "close": 208.2100067138672,
+   "rsi": 45.7,
    "pullbackRsi": 44.4,
-   "pullbackTo": "SMA20",
-   "sma50": 207.61,
-   "prevHigh": 224.5,
+   "pullbackTo": "SMA50",
+   "sma50": 208.04,
+   "prevHigh": 216.47,
    "rr": null
   },
   {
    "asset": "COLM",
    "why": "no trigger",
-   "close": 69.79000091552734,
-   "rsi": 42.9,
+   "close": 69.94000244140625,
+   "rsi": 43.3,
    "pullbackRsi": 42.9,
    "pullbackTo": "SMA50",
-   "sma50": 67.64,
-   "prevHigh": 71.74,
-   "rr": null
-  },
-  {
-   "asset": "COP",
-   "why": "no trigger",
-   "close": 135.1999969482422,
-   "rsi": 44.3,
-   "pullbackRsi": 44.3,
-   "pullbackTo": "SMA50",
-   "sma50": 139.14,
-   "prevHigh": 137.19,
+   "sma50": 67.88,
+   "prevHigh": 70.83,
    "rr": null
   },
   {
    "asset": "COST",
    "why": "no trigger",
-   "close": 1066.3199462890625,
-   "rsi": 47.7,
-   "pullbackRsi": 47.7,
+   "close": 1048.8800048828125,
+   "rsi": 41.9,
+   "pullbackRsi": 41.9,
    "pullbackTo": "SMA50",
-   "sma50": 1034.11,
-   "prevHigh": 1086.59,
+   "sma50": 1036.79,
+   "prevHigh": 1082.97,
+   "rr": null
+  },
+  {
+   "asset": "CPAY",
+   "why": "no trigger",
+   "close": 436.07000732421875,
+   "rsi": 43.5,
+   "pullbackRsi": 43.5,
+   "pullbackTo": "SMA50",
+   "sma50": 429.37,
+   "prevHigh": 460.67,
    "rr": null
   },
   {
    "asset": "CRL",
    "why": "no trigger",
-   "close": 327.6499938964844,
-   "rsi": 44.6,
-   "pullbackRsi": 44.6,
+   "close": 326.7099914550781,
+   "rsi": 44.2,
+   "pullbackRsi": 44.2,
    "pullbackTo": "SMA50",
-   "sma50": 331.59,
-   "prevHigh": 349.2,
-   "rr": null
-  },
-  {
-   "asset": "CROX",
-   "why": "no trigger",
-   "close": 153.6699981689453,
-   "rsi": 48.7,
-   "pullbackRsi": 48.7,
-   "pullbackTo": "SMA20",
-   "sma50": 142.45,
-   "prevHigh": 157.28,
+   "sma50": 332.39,
+   "prevHigh": 342.38,
    "rr": null
   },
   {
    "asset": "CRWD",
    "why": "no trigger",
-   "close": 234.57000732421875,
-   "rsi": 48.3,
-   "pullbackRsi": 48.3,
+   "close": 231.39999389648438,
+   "rsi": 47.2,
+   "pullbackRsi": 47.2,
    "pullbackTo": "SMA50",
-   "sma50": 243.31,
-   "prevHigh": 253.37,
+   "sma50": 242.62,
+   "prevHigh": 249.87,
    "rr": null
   },
   {
    "asset": "CSX",
    "why": "no trigger",
-   "close": 48.209999084472656,
-   "rsi": 35.9,
+   "close": 48.369998931884766,
+   "rsi": 37.0,
    "pullbackRsi": 35.9,
    "pullbackTo": "SMA50",
-   "sma50": 50.15,
-   "prevHigh": 50.91,
+   "sma50": 50.19,
+   "prevHigh": 49.38,
    "rr": null
   },
   {
    "asset": "CTAS",
    "why": "no trigger",
-   "close": 220.3000030517578,
-   "rsi": 47.8,
+   "close": 223.08999633789062,
+   "rsi": 52.0,
    "pullbackRsi": 47.7,
    "pullbackTo": "SMA50",
-   "sma50": 217.72,
-   "prevHigh": 224.48,
+   "sma50": 218.27,
+   "prevHigh": 223.41,
    "rr": null
   },
   {
    "asset": "CTSH",
    "why": "no trigger",
-   "close": 62.66999816894531,
-   "rsi": 48.6,
-   "pullbackRsi": 48.6,
+   "close": 61.41999816894531,
+   "rsi": 45.0,
+   "pullbackRsi": 45.0,
    "pullbackTo": "SMA50",
-   "sma50": 63.33,
-   "prevHigh": 64.93,
+   "sma50": 63.34,
+   "prevHigh": 63.8,
    "rr": null
   },
   {
    "asset": "CUBE",
    "why": "no trigger",
-   "close": 43.689998626708984,
-   "rsi": 46.6,
+   "close": 43.79999923706055,
+   "rsi": 47.7,
    "pullbackRsi": 46.6,
    "pullbackTo": "SMA20",
-   "sma50": 42.19,
-   "prevHigh": 44.8,
+   "sma50": 42.31,
+   "prevHigh": 44.28,
    "rr": null
   },
   {
    "asset": "CUZ",
    "why": "no trigger",
-   "close": 29.110000610351562,
-   "rsi": 46.8,
+   "close": 29.469999313354492,
+   "rsi": 50.5,
    "pullbackRsi": 46.8,
    "pullbackTo": "SMA50",
-   "sma50": 28.91,
-   "prevHigh": 29.82,
-   "rr": null
-  },
-  {
-   "asset": "CVX",
-   "why": "no trigger",
-   "close": 210.0800018310547,
-   "rsi": 43.5,
-   "pullbackRsi": 43.5,
-   "pullbackTo": "SMA50",
-   "sma50": 216.42,
-   "prevHigh": 213.92,
+   "sma50": 28.95,
+   "prevHigh": 29.81,
    "rr": null
   },
   {
    "asset": "CXT",
    "why": "no trigger",
-   "close": 54.540000915527344,
-   "rsi": 46.9,
+   "close": 56.63999938964844,
+   "rsi": 53.2,
    "pullbackRsi": 46.9,
    "pullbackTo": "SMA50",
-   "sma50": 55.21,
-   "prevHigh": 56.9,
-   "rr": null
-  },
-  {
-   "asset": "D",
-   "why": "no trigger",
-   "close": 65.66999816894531,
-   "rsi": 39.6,
-   "pullbackRsi": 39.6,
-   "pullbackTo": "SMA50",
-   "sma50": 65.83,
-   "prevHigh": 68.1,
+   "sma50": 55.38,
+   "prevHigh": 56.78,
    "rr": null
   },
   {
    "asset": "DAL",
-   "why": "no trigger",
-   "close": 80.16000366210938,
-   "rsi": 43.6,
+   "why": "rr<2",
+   "close": 85.58000183105469,
+   "rsi": 54.6,
    "pullbackRsi": 40.8,
    "pullbackTo": "SMA50",
-   "sma50": 82.63,
-   "prevHigh": 82.33,
-   "rr": null
+   "sma50": 82.66,
+   "prevHigh": 82.82,
+   "rr": 0.54
   },
   {
    "asset": "DE",
    "why": "no trigger",
-   "close": 634.52001953125,
-   "rsi": 44.2,
-   "pullbackRsi": 44.2,
+   "close": 629.219970703125,
+   "rsi": 42.8,
+   "pullbackRsi": 42.8,
    "pullbackTo": "SMA50",
-   "sma50": 654.31,
-   "prevHigh": 664.91,
+   "sma50": 653.55,
+   "prevHigh": 659.14,
    "rr": null
   },
   {
    "asset": "DG",
-   "why": "no trigger",
-   "close": 134.8300018310547,
-   "rsi": 49.8,
+   "why": "rr<2",
+   "close": 138.25999450683594,
+   "rsi": 55.3,
    "pullbackRsi": 49.5,
    "pullbackTo": "SMA50",
-   "sma50": 132.42,
+   "sma50": 132.81,
    "prevHigh": 136.05,
-   "rr": null
+   "rr": 0.08
   },
   {
    "asset": "DHR",
    "why": "no trigger",
-   "close": 222.14999389648438,
-   "rsi": 42.4,
+   "close": 222.3699951171875,
+   "rsi": 42.7,
    "pullbackRsi": 42.4,
    "pullbackTo": "SMA50",
-   "sma50": 227.77,
-   "prevHigh": 236.0,
+   "sma50": 227.98,
+   "prevHigh": 229.92,
    "rr": null
   },
   {
    "asset": "DOC",
    "why": "no trigger",
-   "close": 19.719999313354492,
-   "rsi": 44.8,
+   "close": 20.040000915527344,
+   "rsi": 49.6,
    "pullbackRsi": 44.8,
    "pullbackTo": "SMA50",
-   "sma50": 19.59,
+   "sma50": 19.61,
    "prevHigh": 20.26,
    "rr": null
   },
   {
    "asset": "DRI",
    "why": "no trigger",
-   "close": 233.1300048828125,
-   "rsi": 49.4,
-   "pullbackRsi": 49.4,
+   "close": 231.9199981689453,
+   "rsi": 47.9,
+   "pullbackRsi": 47.9,
    "pullbackTo": "SMA20",
-   "sma50": 223.2,
-   "prevHigh": 240.27,
+   "sma50": 223.89,
+   "prevHigh": 233.86,
    "rr": null
   },
   {
    "asset": "DUK",
    "why": "no trigger",
-   "close": 129.08999633789062,
-   "rsi": 49.5,
-   "pullbackRsi": 49.5,
+   "close": 126.8499984741211,
+   "rsi": 41.0,
+   "pullbackRsi": 41.0,
    "pullbackTo": "SMA50",
-   "sma50": 125.54,
-   "prevHigh": 130.73,
+   "sma50": 125.8,
+   "prevHigh": 129.77,
    "rr": null
   },
   {
    "asset": "EAT",
-   "why": "no trigger",
-   "close": 206.25999450683594,
-   "rsi": 50.3,
+   "why": "rr<2",
+   "close": 214.75999450683594,
+   "rsi": 55.6,
    "pullbackRsi": 47.2,
    "pullbackTo": "SMA50",
-   "sma50": 201.64,
-   "prevHigh": 216.31,
-   "rr": null
+   "sma50": 202.05,
+   "prevHigh": 206.97,
+   "rr": 0.41
   },
   {
    "asset": "ECL",
    "why": "no trigger",
-   "close": 300.0,
-   "rsi": 44.4,
+   "close": 303.0400085449219,
+   "rsi": 48.1,
    "pullbackRsi": 44.4,
    "pullbackTo": "SMA50",
-   "sma50": 297.79,
-   "prevHigh": 311.18,
+   "sma50": 298.43,
+   "prevHigh": 308.03,
    "rr": null
   },
   {
-   "asset": "EG",
+   "asset": "ED",
    "why": "no trigger",
-   "close": 402.44000244140625,
-   "rsi": 38.2,
-   "pullbackRsi": 38.2,
+   "close": 116.55999755859375,
+   "rsi": 43.3,
+   "pullbackRsi": 43.3,
    "pullbackTo": "SMA50",
-   "sma50": 404.59,
-   "prevHigh": 415.25,
+   "sma50": 115.63,
+   "prevHigh": 118.91,
    "rr": null
   },
   {
    "asset": "EHC",
    "why": "no trigger",
-   "close": 134.02999877929688,
-   "rsi": 48.4,
-   "pullbackRsi": 48.4,
+   "close": 132.02000427246094,
+   "rsi": 44.6,
+   "pullbackRsi": 44.6,
    "pullbackTo": "SMA50",
-   "sma50": 131.52,
-   "prevHigh": 136.04,
+   "sma50": 131.78,
+   "prevHigh": 134.22,
    "rr": null
   },
   {
    "asset": "EL",
    "why": "no trigger",
-   "close": 107.23999786376953,
-   "rsi": 45.4,
+   "close": 109.16000366210938,
+   "rsi": 48.6,
    "pullbackRsi": 45.4,
    "pullbackTo": "SMA50",
-   "sma50": 106.52,
-   "prevHigh": 115.44,
+   "sma50": 106.89,
+   "prevHigh": 110.94,
    "rr": null
   },
   {
    "asset": "ELF",
    "why": "no trigger",
-   "close": 113.81999969482422,
-   "rsi": 47.7,
+   "close": 114.95999908447266,
+   "rsi": 49.1,
    "pullbackRsi": 47.7,
    "pullbackTo": "SMA50",
-   "sma50": 113.07,
-   "prevHigh": 124.36,
+   "sma50": 113.28,
+   "prevHigh": 122.14,
    "rr": null
   },
   {
    "asset": "EMR",
    "why": "no trigger",
-   "close": 152.83999633789062,
-   "rsi": 38.4,
+   "close": 154.3800048828125,
+   "rsi": 40.7,
    "pullbackRsi": 38.4,
    "pullbackTo": "SMA50",
-   "sma50": 162.78,
-   "prevHigh": 162.38,
+   "sma50": 162.69,
+   "prevHigh": 159.63,
    "rr": null
   },
   {
-   "asset": "EOG",
+   "asset": "ENTG",
    "why": "no trigger",
-   "close": 147.92999267578125,
-   "rsi": 43.4,
-   "pullbackRsi": 43.4,
+   "close": 141.38999938964844,
+   "rsi": 47.9,
+   "pullbackRsi": 44.3,
    "pullbackTo": "SMA50",
-   "sma50": 152.2,
-   "prevHigh": 150.15,
+   "sma50": 147.6,
+   "prevHigh": 144.61,
    "rr": null
   },
   {
    "asset": "ERIE",
    "why": "no trigger",
-   "close": 268.42999267578125,
-   "rsi": 47.8,
-   "pullbackRsi": 47.8,
+   "close": 267.8800048828125,
+   "rsi": 47.3,
+   "pullbackRsi": 47.3,
    "pullbackTo": "SMA50",
-   "sma50": 258.2,
-   "prevHigh": 276.26,
+   "sma50": 259.12,
+   "prevHigh": 274.1,
    "rr": null
   },
   {
    "asset": "FAST",
    "why": "no trigger",
-   "close": 51.689998626708984,
-   "rsi": 42.9,
+   "close": 52.40999984741211,
+   "rsi": 47.1,
    "pullbackRsi": 42.9,
    "pullbackTo": "SMA50",
-   "sma50": 52.5,
-   "prevHigh": 53.61,
+   "sma50": 52.55,
+   "prevHigh": 53.2,
    "rr": null
   },
   {
    "asset": "FBIN",
    "why": "no trigger",
-   "close": 46.56999969482422,
-   "rsi": 45.6,
+   "close": 47.790000915527344,
+   "rsi": 51.6,
    "pullbackRsi": 45.6,
    "pullbackTo": "SMA20",
-   "sma50": 44.88,
-   "prevHigh": 48.14,
+   "sma50": 45.07,
+   "prevHigh": 48.48,
    "rr": null
   },
   {
    "asset": "FDS",
    "why": "no trigger",
-   "close": 315.5799865722656,
-   "rsi": 45.7,
-   "pullbackRsi": 45.7,
+   "close": 308.1400146484375,
+   "rsi": 42.0,
+   "pullbackRsi": 42.0,
    "pullbackTo": "SMA50",
-   "sma50": 315.09,
-   "prevHigh": 340.0,
+   "sma50": 315.7,
+   "prevHigh": 330.88,
    "rr": null
   },
   {
    "asset": "FERG",
    "why": "no trigger",
-   "close": 244.35000610351562,
-   "rsi": 44.7,
+   "close": 248.3300018310547,
+   "rsi": 48.0,
    "pullbackRsi": 44.7,
    "pullbackTo": "SMA50",
-   "sma50": 240.93,
-   "prevHigh": 262.56,
+   "sma50": 241.47,
+   "prevHigh": 257.59,
    "rr": null
   },
   {
    "asset": "FHI",
    "why": "no trigger",
-   "close": 59.81999969482422,
-   "rsi": 44.8,
+   "close": 60.52000045776367,
+   "rsi": 48.0,
    "pullbackRsi": 44.8,
    "pullbackTo": "SMA50",
-   "sma50": 59.56,
-   "prevHigh": 63.51,
+   "sma50": 59.64,
+   "prevHigh": 61.76,
    "rr": null
   },
   {
    "asset": "FLS",
    "why": "no trigger",
-   "close": 81.01000213623047,
-   "rsi": 47.4,
+   "close": 81.11000061035156,
+   "rsi": 47.6,
    "pullbackRsi": 47.4,
-   "pullbackTo": "SMA20",
-   "sma50": 77.99,
-   "prevHigh": 86.12,
+   "pullbackTo": "SMA50",
+   "sma50": 78.15,
+   "prevHigh": 85.31,
    "rr": null
   },
   {
    "asset": "FTV",
    "why": "no trigger",
-   "close": 63.95000076293945,
-   "rsi": 42.2,
-   "pullbackRsi": 42.2,
+   "close": 63.90999984741211,
+   "rsi": 42.1,
+   "pullbackRsi": 42.1,
    "pullbackTo": "SMA50",
-   "sma50": 63.35,
-   "prevHigh": 67.05,
+   "sma50": 63.51,
+   "prevHigh": 66.98,
+   "rr": null
+  },
+  {
+   "asset": "GATX",
+   "why": "no trigger",
+   "close": 185.77999877929688,
+   "rsi": 48.8,
+   "pullbackRsi": 46.9,
+   "pullbackTo": "SMA50",
+   "sma50": 179.51,
+   "prevHigh": 192.22,
    "rr": null
   },
   {
    "asset": "GEHC",
    "why": "no trigger",
-   "close": 77.83999633789062,
-   "rsi": 40.8,
+   "close": 78.41000366210938,
+   "rsi": 42.8,
    "pullbackRsi": 40.8,
    "pullbackTo": "SMA50",
-   "sma50": 76.69,
-   "prevHigh": 82.54,
+   "sma50": 76.98,
+   "prevHigh": 79.74,
    "rr": null
   },
   {
    "asset": "GHC",
    "why": "no trigger",
-   "close": 1187.43994140625,
-   "rsi": 37.0,
+   "close": 1194.8599853515625,
+   "rsi": 39.5,
    "pullbackRsi": 37.0,
    "pullbackTo": "SMA50",
-   "sma50": 1216.61,
-   "prevHigh": 1231.59,
+   "sma50": 1217.48,
+   "prevHigh": 1216.66,
    "rr": null
   },
   {
    "asset": "GILD",
    "why": "no trigger",
-   "close": 169.38999938964844,
-   "rsi": 49.2,
-   "pullbackRsi": 49.2,
-   "pullbackTo": "SMA20",
-   "sma50": 163.46,
-   "prevHigh": 173.24,
+   "close": 166.22999572753906,
+   "rsi": 43.8,
+   "pullbackRsi": 43.8,
+   "pullbackTo": "SMA50",
+   "sma50": 163.83,
+   "prevHigh": 171.0,
    "rr": null
   },
   {
    "asset": "GM",
-   "why": "no trigger",
-   "close": 81.7300033569336,
-   "rsi": 45.1,
+   "why": "rr<2",
+   "close": 84.12999725341797,
+   "rsi": 51.1,
    "pullbackRsi": 45.1,
    "pullbackTo": "SMA50",
-   "sma50": 83.29,
-   "prevHigh": 84.54,
-   "rr": null
-  },
-  {
-   "asset": "GME",
-   "why": "no trigger",
-   "close": 25.229999542236328,
-   "rsi": 46.0,
-   "pullbackRsi": 45.5,
-   "pullbackTo": "SMA50",
-   "sma50": 25.58,
-   "prevHigh": 26.39,
-   "rr": null
+   "sma50": 83.38,
+   "prevHigh": 82.37,
+   "rr": 0.51
   },
   {
    "asset": "GPC",
    "why": "no trigger",
-   "close": 123.41000366210938,
-   "rsi": 49.0,
-   "pullbackRsi": 49.0,
+   "close": 121.91000366210938,
+   "rsi": 45.8,
+   "pullbackRsi": 45.8,
    "pullbackTo": "SMA50",
-   "sma50": 124.79,
-   "prevHigh": 130.46,
+   "sma50": 124.73,
+   "prevHigh": 126.62,
    "rr": null
   },
   {
    "asset": "GPN",
    "why": "no trigger",
-   "close": 86.4800033569336,
-   "rsi": 40.5,
+   "close": 86.77999877929688,
+   "rsi": 41.1,
    "pullbackRsi": 40.5,
    "pullbackTo": "SMA20",
-   "sma50": 89.06,
-   "prevHigh": 94.96,
+   "sma50": 89.19,
+   "prevHigh": 90.97,
    "rr": null
   },
   {
    "asset": "GRMN",
    "why": "no trigger",
-   "close": 277.9200134277344,
-   "rsi": 44.3,
-   "pullbackRsi": 44.3,
+   "close": 275.4800109863281,
+   "rsi": 42.3,
+   "pullbackRsi": 42.3,
    "pullbackTo": "SMA50",
-   "sma50": 282.74,
-   "prevHigh": 290.89,
+   "sma50": 282.6,
+   "prevHigh": 287.98,
    "rr": null
   },
   {
    "asset": "GWW",
    "why": "no trigger",
-   "close": 1428.6500244140625,
-   "rsi": 49.7,
-   "pullbackRsi": 49.7,
-   "pullbackTo": "SMA50",
-   "sma50": 1390.18,
-   "prevHigh": 1471.87,
-   "rr": null
-  },
-  {
-   "asset": "HAS",
-   "why": "no trigger",
-   "close": 117.33000183105469,
-   "rsi": 56.5,
+   "close": 1425.4100341796875,
+   "rsi": 49.0,
    "pullbackRsi": 49.0,
    "pullbackTo": "SMA50",
-   "sma50": 110.75,
-   "prevHigh": 120.83,
+   "sma50": 1393.05,
+   "prevHigh": 1459.57,
    "rr": null
   },
   {
    "asset": "HCA",
    "why": "rr<2",
-   "close": 477.1300048828125,
-   "rsi": 50.3,
+   "close": 481.29998779296875,
+   "rsi": 52.0,
    "pullbackRsi": 46.1,
    "pullbackTo": "SMA50",
-   "sma50": 471.9,
-   "prevHigh": 476.41,
-   "rr": 1.49
+   "sma50": 473.06,
+   "prevHigh": 478.39,
+   "rr": 0.96
+  },
+  {
+   "asset": "HD",
+   "why": "no trigger",
+   "close": 346.0199890136719,
+   "rsi": 50.5,
+   "pullbackRsi": 49.7,
+   "pullbackTo": "SMA20",
+   "sma50": 330.83,
+   "prevHigh": 349.25,
+   "rr": null
   },
   {
    "asset": "HLT",
    "why": "no trigger",
-   "close": 365.6400146484375,
-   "rsi": 49.7,
-   "pullbackRsi": 49.7,
+   "close": 365.17999267578125,
+   "rsi": 49.3,
+   "pullbackRsi": 49.3,
    "pullbackTo": "SMA50",
-   "sma50": 356.23,
-   "prevHigh": 378.05,
+   "sma50": 357.23,
+   "prevHigh": 370.54,
    "rr": null
   },
   {
    "asset": "HOG",
    "why": "no trigger",
-   "close": 30.8799991607666,
-   "rsi": 41.3,
-   "pullbackRsi": 41.3,
+   "close": 29.75,
+   "rsi": 36.5,
+   "pullbackRsi": 36.5,
    "pullbackTo": "SMA50",
-   "sma50": 30.77,
-   "prevHigh": 32.33,
+   "sma50": 30.87,
+   "prevHigh": 31.83,
    "rr": null
   },
   {
    "asset": "HPQ",
    "why": "no trigger",
-   "close": 29.350000381469727,
-   "rsi": 44.7,
-   "pullbackRsi": 44.7,
+   "close": 28.389999389648438,
+   "rsi": 40.5,
+   "pullbackRsi": 40.5,
    "pullbackTo": "SMA50",
-   "sma50": 30.48,
-   "prevHigh": 31.12,
+   "sma50": 30.41,
+   "prevHigh": 30.78,
+   "rr": null
+  },
+  {
+   "asset": "HQY",
+   "why": "no trigger",
+   "close": 96.88999938964844,
+   "rsi": 45.6,
+   "pullbackRsi": 45.6,
+   "pullbackTo": "SMA50",
+   "sma50": 98.24,
+   "prevHigh": 100.73,
    "rr": null
   },
   {
    "asset": "HSIC",
-   "why": "no trigger",
-   "close": 84.91999816894531,
-   "rsi": 47.6,
-   "pullbackRsi": 47.5,
+   "why": "rr<2",
+   "close": 86.68000030517578,
+   "rsi": 53.0,
+   "pullbackRsi": 47.6,
    "pullbackTo": "SMA50",
-   "sma50": 85.47,
-   "prevHigh": 87.13,
+   "sma50": 85.51,
+   "prevHigh": 85.64,
+   "rr": 0.59
+  },
+  {
+   "asset": "HST",
+   "why": "no trigger",
+   "close": 25.059999465942383,
+   "rsi": 47.9,
+   "pullbackRsi": 47.9,
+   "pullbackTo": "SMA50",
+   "sma50": 24.73,
+   "prevHigh": 25.56,
+   "rr": null
+  },
+  {
+   "asset": "HUM",
+   "why": "no trigger",
+   "close": 414.7699890136719,
+   "rsi": 48.2,
+   "pullbackRsi": 48.2,
+   "pullbackTo": "SMA50",
+   "sma50": 418.14,
+   "prevHigh": 436.5,
    "rr": null
   },
   {
    "asset": "HZN",
    "why": "no trigger",
-   "close": 77.1500015258789,
-   "rsi": 37.4,
+   "close": 77.44999694824219,
+   "rsi": 38.8,
    "pullbackRsi": 37.4,
    "pullbackTo": "SMA50",
-   "sma50": 79.78,
-   "prevHigh": 78.86,
+   "sma50": 79.93,
+   "prevHigh": 78.37,
    "rr": null
   },
   {
    "asset": "IEX",
    "why": "no trigger",
-   "close": 223.52999877929688,
-   "rsi": 40.6,
+   "close": 226.0399932861328,
+   "rsi": 43.7,
    "pullbackRsi": 40.6,
    "pullbackTo": "SMA50",
-   "sma50": 233.14,
-   "prevHigh": 236.21,
-   "rr": null
-  },
-  {
-   "asset": "IFF",
-   "why": "no trigger",
-   "close": 81.12999725341797,
-   "rsi": 40.7,
-   "pullbackRsi": 40.7,
-   "pullbackTo": "SMA50",
-   "sma50": 85.99,
-   "prevHigh": 83.17,
+   "sma50": 233.07,
+   "prevHigh": 232.56,
    "rr": null
   },
   {
    "asset": "INCY",
    "why": "no trigger",
-   "close": 116.44999694824219,
-   "rsi": 45.6,
+   "close": 116.58000183105469,
+   "rsi": 45.9,
    "pullbackRsi": 45.6,
    "pullbackTo": "SMA50",
-   "sma50": 117.19,
-   "prevHigh": 119.13,
+   "sma50": 117.18,
+   "prevHigh": 118.05,
    "rr": null
   },
   {
    "asset": "IQV",
    "why": "no trigger",
-   "close": 254.99000549316406,
-   "rsi": 44.3,
+   "close": 255.74000549316406,
+   "rsi": 45.1,
    "pullbackRsi": 44.3,
    "pullbackTo": "SMA50",
-   "sma50": 263.72,
-   "prevHigh": 265.07,
+   "sma50": 263.62,
+   "prevHigh": 261.66,
    "rr": null
   },
   {
    "asset": "IR",
    "why": "no trigger",
-   "close": 83.11000061035156,
-   "rsi": 46.6,
+   "close": 85.05999755859375,
+   "rsi": 51.9,
    "pullbackRsi": 46.6,
    "pullbackTo": "SMA50",
-   "sma50": 81.46,
-   "prevHigh": 89.03,
+   "sma50": 81.66,
+   "prevHigh": 87.09,
    "rr": null
   },
   {
    "asset": "ITW",
    "why": "no trigger",
-   "close": 275.9599914550781,
-   "rsi": 42.1,
-   "pullbackRsi": 42.1,
+   "close": 274.45001220703125,
+   "rsi": 40.6,
+   "pullbackRsi": 40.6,
    "pullbackTo": "SMA50",
-   "sma50": 278.39,
-   "prevHigh": 286.79,
+   "sma50": 278.66,
+   "prevHigh": 283.53,
    "rr": null
   },
   {
    "asset": "J",
    "why": "no trigger",
-   "close": 149.13999938964844,
-   "rsi": 46.3,
+   "close": 149.75,
+   "rsi": 47.3,
    "pullbackRsi": 46.3,
    "pullbackTo": "SMA50",
-   "sma50": 149.02,
-   "prevHigh": 155.38,
-   "rr": null
-  },
-  {
-   "asset": "JKHY",
-   "why": "no trigger",
-   "close": 161.92999267578125,
-   "rsi": 39.4,
-   "pullbackRsi": 39.4,
-   "pullbackTo": "SMA20",
-   "sma50": 164.64,
-   "prevHigh": 164.17,
+   "sma50": 149.22,
+   "prevHigh": 152.39,
    "rr": null
   },
   {
    "asset": "JLL",
    "why": "no trigger",
-   "close": 357.8299865722656,
-   "rsi": 48.3,
+   "close": 361.32000732421875,
+   "rsi": 50.3,
    "pullbackRsi": 48.3,
    "pullbackTo": "SMA20",
-   "sma50": 342.14,
-   "prevHigh": 379.08,
+   "sma50": 343.2,
+   "prevHigh": 376.12,
    "rr": null
   },
   {
    "asset": "JNJ",
    "why": "no trigger",
-   "close": 257.19000244140625,
-   "rsi": 36.2,
+   "close": 258.4800109863281,
+   "rsi": 38.0,
    "pullbackRsi": 36.2,
    "pullbackTo": "SMA50",
-   "sma50": 267.38,
-   "prevHigh": 268.1,
+   "sma50": 267.37,
+   "prevHigh": 265.4,
    "rr": null
   },
   {
    "asset": "KDP",
    "why": "no trigger",
-   "close": 33.09000015258789,
-   "rsi": 38.0,
-   "pullbackRsi": 38.0,
+   "close": 32.939998626708984,
+   "rsi": 37.3,
+   "pullbackRsi": 37.3,
    "pullbackTo": "SMA50",
-   "sma50": 34.54,
-   "prevHigh": 34.64,
+   "sma50": 34.59,
+   "prevHigh": 33.9,
    "rr": null
   },
   {
    "asset": "KHC",
    "why": "no trigger",
-   "close": 25.0,
-   "rsi": 49.3,
-   "pullbackRsi": 45.8,
+   "close": 24.56999969482422,
+   "rsi": 45.6,
+   "pullbackRsi": 45.6,
    "pullbackTo": "SMA50",
-   "sma50": 24.31,
-   "prevHigh": 25.49,
+   "sma50": 24.35,
+   "prevHigh": 25.01,
    "rr": null
   },
   {
    "asset": "KIM",
    "why": "no trigger",
-   "close": 25.0,
-   "rsi": 46.9,
-   "pullbackRsi": 46.9,
+   "close": 24.90999984741211,
+   "rsi": 45.2,
+   "pullbackRsi": 45.2,
    "pullbackTo": "SMA50",
-   "sma50": 24.33,
-   "prevHigh": 25.28,
+   "sma50": 24.38,
+   "prevHigh": 25.21,
    "rr": null
   },
   {
    "asset": "KMB",
    "why": "no trigger",
-   "close": 103.7699966430664,
-   "rsi": 39.3,
+   "close": 104.6500015258789,
+   "rsi": 42.1,
    "pullbackRsi": 39.3,
    "pullbackTo": "SMA50",
-   "sma50": 106.02,
-   "prevHigh": 109.06,
+   "sma50": 106.22,
+   "prevHigh": 106.92,
+   "rr": null
+  },
+  {
+   "asset": "KNSL",
+   "why": "no trigger",
+   "close": 393.7799987792969,
+   "rsi": 47.3,
+   "pullbackRsi": 47.3,
+   "pullbackTo": "SMA20",
+   "sma50": 380.53,
+   "prevHigh": 404.64,
    "rr": null
   },
   {
    "asset": "KO",
    "why": "no trigger",
-   "close": 95.18000030517578,
-   "rsi": 48.0,
-   "pullbackRsi": 48.0,
+   "close": 94.18000030517578,
+   "rsi": 44.1,
+   "pullbackRsi": 44.1,
    "pullbackTo": "SMA50",
-   "sma50": 93.93,
-   "prevHigh": 97.19,
+   "sma50": 94.09,
+   "prevHigh": 95.88,
    "rr": null
   },
   {
    "asset": "KR",
    "why": "no trigger",
-   "close": 67.62999725341797,
-   "rsi": 48.6,
-   "pullbackRsi": 48.6,
+   "close": 66.91999816894531,
+   "rsi": 46.2,
+   "pullbackRsi": 46.2,
    "pullbackTo": "SMA50",
-   "sma50": 66.22,
-   "prevHigh": 69.48,
+   "sma50": 66.37,
+   "prevHigh": 67.85,
    "rr": null
   },
   {
    "asset": "LAMR",
    "why": "no trigger",
-   "close": 155.64999389648438,
-   "rsi": 49.2,
-   "pullbackRsi": 48.6,
+   "close": 153.47000122070312,
+   "rsi": 43.3,
+   "pullbackRsi": 43.3,
    "pullbackTo": "SMA50",
-   "sma50": 154.12,
-   "prevHigh": 158.3,
+   "sma50": 154.33,
+   "prevHigh": 157.76,
    "rr": null
   },
   {
    "asset": "LIN",
    "why": "no trigger",
-   "close": 507.9800109863281,
-   "rsi": 43.0,
-   "pullbackRsi": 43.0,
+   "close": 504.55999755859375,
+   "rsi": 40.9,
+   "pullbackRsi": 40.9,
    "pullbackTo": "SMA50",
-   "sma50": 509.35,
-   "prevHigh": 522.36,
+   "sma50": 510.06,
+   "prevHigh": 517.91,
    "rr": null
   },
   {
    "asset": "LLY",
    "why": "no trigger",
-   "close": 1369.97998046875,
-   "rsi": 47.8,
+   "close": 1374.8599853515625,
+   "rsi": 48.8,
    "pullbackRsi": 47.8,
    "pullbackTo": "SMA50",
-   "sma50": 1328.69,
-   "prevHigh": 1429.0,
+   "sma50": 1333.19,
+   "prevHigh": 1413.88,
    "rr": null
   },
   {
    "asset": "LPX",
    "why": "no trigger",
-   "close": 74.56999969482422,
-   "rsi": 45.7,
+   "close": 76.87000274658203,
+   "rsi": 51.2,
    "pullbackRsi": 45.7,
    "pullbackTo": "SMA50",
-   "sma50": 73.39,
-   "prevHigh": 78.45,
+   "sma50": 73.63,
+   "prevHigh": 77.47,
    "rr": null
   },
   {
    "asset": "MANH",
    "why": "no trigger",
-   "close": 248.5,
-   "rsi": 48.3,
-   "pullbackRsi": 48.3,
+   "close": 244.00999450683594,
+   "rsi": 44.2,
+   "pullbackRsi": 44.2,
    "pullbackTo": "SMA50",
-   "sma50": 240.33,
-   "prevHigh": 262.72,
+   "sma50": 241.13,
+   "prevHigh": 255.71,
    "rr": null
   },
   {
    "asset": "MAS",
    "why": "no trigger",
-   "close": 82.5999984741211,
-   "rsi": 46.0,
+   "close": 83.08999633789062,
+   "rsi": 47.7,
    "pullbackRsi": 46.0,
    "pullbackTo": "SMA20",
-   "sma50": 79.55,
-   "prevHigh": 86.14,
+   "sma50": 79.85,
+   "prevHigh": 84.41,
    "rr": null
   },
   {
    "asset": "MCO",
    "why": "no trigger",
-   "close": 476.1300048828125,
-   "rsi": 43.2,
-   "pullbackRsi": 43.2,
+   "close": 474.989990234375,
+   "rsi": 42.7,
+   "pullbackRsi": 42.7,
    "pullbackTo": "SMA50",
-   "sma50": 484.41,
-   "prevHigh": 508.88,
+   "sma50": 484.96,
+   "prevHigh": 496.48,
    "rr": null
   },
   {
    "asset": "MDLZ",
    "why": "no trigger",
-   "close": 65.33999633789062,
-   "rsi": 45.2,
-   "pullbackRsi": 45.2,
+   "close": 64.58999633789062,
+   "rsi": 41.2,
+   "pullbackRsi": 41.2,
    "pullbackTo": "SMA50",
-   "sma50": 64.54,
-   "prevHigh": 67.21,
+   "sma50": 64.67,
+   "prevHigh": 66.24,
    "rr": null
   },
   {
    "asset": "MEDP",
    "why": "no trigger",
-   "close": 608.5499877929688,
-   "rsi": 41.5,
-   "pullbackRsi": 41.5,
+   "close": 600.010009765625,
+   "rsi": 38.9,
+   "pullbackRsi": 38.9,
    "pullbackTo": "SMA50",
-   "sma50": 635.5,
-   "prevHigh": 633.92,
-   "rr": null
-  },
-  {
-   "asset": "META",
-   "why": "no trigger",
-   "close": 649.3400268554688,
-   "rsi": 54.0,
-   "pullbackRsi": 48.8,
-   "pullbackTo": "SMA50",
-   "sma50": 655.27,
-   "prevHigh": 662.75,
+   "sma50": 635.54,
+   "prevHigh": 628.73,
    "rr": null
   },
   {
    "asset": "MIDD",
-   "why": "no trigger",
-   "close": 126.16000366210938,
-   "rsi": 41.2,
+   "why": "rr<2",
+   "close": 130.44000244140625,
+   "rsi": 49.8,
    "pullbackRsi": 41.2,
    "pullbackTo": "SMA50",
-   "sma50": 122.79,
-   "prevHigh": 132.43,
-   "rr": null
+   "sma50": 123.35,
+   "prevHigh": 129.12,
+   "rr": 0.79
   },
   {
    "asset": "MMM",
    "why": "no trigger",
-   "close": 184.4600067138672,
-   "rsi": 48.0,
+   "close": 186.5500030517578,
+   "rsi": 51.3,
    "pullbackRsi": 48.0,
    "pullbackTo": "SMA20",
-   "sma50": 178.18,
-   "prevHigh": 193.75,
+   "sma50": 178.65,
+   "prevHigh": 191.07,
+   "rr": null
+  },
+  {
+   "asset": "MO",
+   "why": "no trigger",
+   "close": 75.41000366210938,
+   "rsi": 45.3,
+   "pullbackRsi": 45.3,
+   "pullbackTo": "SMA50",
+   "sma50": 75.21,
+   "prevHigh": 78.63,
+   "rr": null
+  },
+  {
+   "asset": "MORN",
+   "why": "no trigger",
+   "close": 229.07000732421875,
+   "rsi": 44.3,
+   "pullbackRsi": 44.3,
+   "pullbackTo": "SMA50",
+   "sma50": 226.69,
+   "prevHigh": 242.56,
    "rr": null
   },
   {
    "asset": "MRK",
    "why": "no trigger",
-   "close": 139.47999572753906,
-   "rsi": 43.8,
-   "pullbackRsi": 43.8,
+   "close": 139.1699981689453,
+   "rsi": 43.3,
+   "pullbackRsi": 43.3,
    "pullbackTo": "SMA50",
-   "sma50": 143.76,
-   "prevHigh": 144.07,
+   "sma50": 143.67,
+   "prevHigh": 141.96,
+   "rr": null
+  },
+  {
+   "asset": "MSCI",
+   "why": "no trigger",
+   "close": 640.4600219726562,
+   "rsi": 49.7,
+   "pullbackRsi": 49.7,
+   "pullbackTo": "SMA50",
+   "sma50": 619.83,
+   "prevHigh": 661.65,
    "rr": null
   },
   {
    "asset": "MTD",
    "why": "no trigger",
-   "close": 1665.3399658203125,
-   "rsi": 45.3,
+   "close": 1669.489990234375,
+   "rsi": 46.2,
    "pullbackRsi": 45.3,
    "pullbackTo": "SMA50",
-   "sma50": 1665.53,
-   "prevHigh": 1749.15,
+   "sma50": 1669.29,
+   "prevHigh": 1707.91,
    "rr": null
   },
   {
    "asset": "NDSN",
    "why": "no trigger",
-   "close": 317.2900085449219,
-   "rsi": 43.3,
+   "close": 325.989990234375,
+   "rsi": 49.9,
    "pullbackRsi": 43.3,
    "pullbackTo": "SMA50",
-   "sma50": 325.84,
-   "prevHigh": 335.82,
+   "sma50": 325.78,
+   "prevHigh": 328.46,
    "rr": null
   },
   {
    "asset": "NSC",
    "why": "no trigger",
-   "close": 321.30999755859375,
-   "rsi": 43.1,
-   "pullbackRsi": 43.1,
+   "close": 320.57000732421875,
+   "rsi": 42.5,
+   "pullbackRsi": 42.5,
    "pullbackTo": "SMA50",
-   "sma50": 327.4,
-   "prevHigh": 331.39,
+   "sma50": 327.6,
+   "prevHigh": 328.65,
    "rr": null
   },
   {
    "asset": "NUE",
    "why": "no trigger",
-   "close": 252.92999267578125,
-   "rsi": 46.2,
-   "pullbackRsi": 46.2,
+   "close": 251.41000366210938,
+   "rsi": 45.3,
+   "pullbackRsi": 45.3,
    "pullbackTo": "SMA50",
-   "sma50": 257.07,
-   "prevHigh": 267.03,
+   "sma50": 257.37,
+   "prevHigh": 265.78,
+   "rr": null
+  },
+  {
+   "asset": "OGE",
+   "why": "no trigger",
+   "close": 49.58000183105469,
+   "rsi": 38.5,
+   "pullbackRsi": 38.5,
+   "pullbackTo": "SMA50",
+   "sma50": 49.54,
+   "prevHigh": 51.51,
    "rr": null
   },
   {
    "asset": "OKTA",
    "why": "no trigger",
-   "close": 196.27999877929688,
-   "rsi": 47.0,
-   "pullbackRsi": 47.0,
+   "close": 195.5,
+   "rsi": 46.7,
+   "pullbackRsi": 46.7,
    "pullbackTo": "SMA50",
-   "sma50": 203.97,
-   "prevHigh": 221.71,
-   "rr": null
-  },
-  {
-   "asset": "OLLI",
-   "why": "no trigger",
-   "close": 95.19999694824219,
-   "rsi": 54.4,
-   "pullbackRsi": 49.8,
-   "pullbackTo": "SMA50",
-   "sma50": 91.67,
-   "prevHigh": 97.12,
+   "sma50": 203.62,
+   "prevHigh": 213.48,
    "rr": null
   },
   {
    "asset": "ORLY",
    "why": "no trigger",
-   "close": 90.94999694824219,
-   "rsi": 47.0,
+   "close": 90.58999633789062,
+   "rsi": 45.8,
    "pullbackRsi": 43.8,
    "pullbackTo": "SMA50",
-   "sma50": 90.23,
-   "prevHigh": 91.57,
+   "sma50": 90.34,
+   "prevHigh": 91.89,
+   "rr": null
+  },
+  {
+   "asset": "PAYC",
+   "why": "no trigger",
+   "close": 244.16000366210938,
+   "rsi": 45.7,
+   "pullbackRsi": 45.7,
+   "pullbackTo": "SMA50",
+   "sma50": 248.52,
+   "prevHigh": 262.08,
    "rr": null
   },
   {
    "asset": "PAYX",
    "why": "no trigger",
-   "close": 112.68000030517578,
-   "rsi": 44.7,
-   "pullbackRsi": 44.7,
+   "close": 110.62000274658203,
+   "rsi": 40.3,
+   "pullbackRsi": 40.3,
    "pullbackTo": "SMA50",
-   "sma50": 112.28,
-   "prevHigh": 116.22,
+   "sma50": 112.48,
+   "prevHigh": 115.29,
    "rr": null
   },
   {
    "asset": "PFE",
    "why": "no trigger",
-   "close": 28.049999237060547,
-   "rsi": 42.5,
-   "pullbackRsi": 42.5,
+   "close": 27.81999969482422,
+   "rsi": 40.1,
+   "pullbackRsi": 40.1,
    "pullbackTo": "SMA50",
    "sma50": 28.91,
-   "prevHigh": 28.81,
+   "prevHigh": 28.98,
    "rr": null
   },
   {
    "asset": "PGR",
    "why": "no trigger",
-   "close": 227.3300018310547,
-   "rsi": 45.9,
-   "pullbackRsi": 45.9,
+   "close": 223.22999572753906,
+   "rsi": 40.8,
+   "pullbackRsi": 40.8,
    "pullbackTo": "SMA50",
-   "sma50": 226.8,
-   "prevHigh": 232.29,
+   "sma50": 227.04,
+   "prevHigh": 232.36,
    "rr": null
   },
   {
    "asset": "PKG",
    "why": "no trigger",
-   "close": 238.6699981689453,
-   "rsi": 41.6,
+   "close": 240.99000549316406,
+   "rsi": 44.9,
    "pullbackRsi": 41.6,
    "pullbackTo": "SMA50",
-   "sma50": 243.42,
-   "prevHigh": 248.11,
+   "sma50": 243.64,
+   "prevHigh": 244.13,
    "rr": null
   },
   {
    "asset": "PPG",
    "why": "no trigger",
-   "close": 118.13999938964844,
-   "rsi": 42.9,
+   "close": 120.5199966430664,
+   "rsi": 48.5,
    "pullbackRsi": 42.9,
    "pullbackTo": "SMA50",
-   "sma50": 116.75,
-   "prevHigh": 124.27,
+   "sma50": 117.07,
+   "prevHigh": 122.42,
    "rr": null
   },
   {
    "asset": "PYPL",
    "why": "no trigger",
-   "close": 54.560001373291016,
-   "rsi": 38.4,
+   "close": 55.4900016784668,
+   "rsi": 42.8,
    "pullbackRsi": 38.4,
    "pullbackTo": "SMA50",
-   "sma50": 57.07,
-   "prevHigh": 58.29,
+   "sma50": 57.12,
+   "prevHigh": 56.46,
    "rr": null
   },
   {
    "asset": "R",
    "why": "no trigger",
-   "close": 275.739990234375,
-   "rsi": 43.4,
+   "close": 278.3500061035156,
+   "rsi": 45.8,
    "pullbackRsi": 43.4,
    "pullbackTo": "SMA50",
-   "sma50": 269.37,
-   "prevHigh": 298.0,
+   "sma50": 270.32,
+   "prevHigh": 289.84,
    "rr": null
   },
   {
    "asset": "RGEN",
    "why": "no trigger",
-   "close": 172.16000366210938,
-   "rsi": 49.4,
-   "pullbackRsi": 49.4,
+   "close": 171.47000122070312,
+   "rsi": 48.7,
+   "pullbackRsi": 48.7,
    "pullbackTo": "SMA50",
-   "sma50": 174.24,
-   "prevHigh": 184.58,
+   "sma50": 174.13,
+   "prevHigh": 175.15,
    "rr": null
   },
   {
    "asset": "RL",
-   "why": "no trigger",
-   "close": 381.82000732421875,
-   "rsi": 44.5,
+   "why": "rr<2",
+   "close": 390.6400146484375,
+   "rsi": 49.8,
    "pullbackRsi": 44.5,
    "pullbackTo": "SMA50",
-   "sma50": 386.15,
-   "prevHigh": 393.0,
-   "rr": null
-  },
-  {
-   "asset": "RLI",
-   "why": "no trigger",
-   "close": 64.66000366210938,
-   "rsi": 37.2,
-   "pullbackRsi": 37.2,
-   "pullbackTo": "SMA50",
-   "sma50": 64.97,
-   "prevHigh": 66.81,
-   "rr": null
+   "sma50": 386.71,
+   "prevHigh": 386.5,
+   "rr": 0.48
   },
   {
    "asset": "RMD",
-   "why": "no trigger",
-   "close": 231.3300018310547,
-   "rsi": 41.4,
+   "why": "rr<2",
+   "close": 237.13999938964844,
+   "rsi": 49.1,
    "pullbackRsi": 41.4,
    "pullbackTo": "SMA50",
-   "sma50": 237.69,
-   "prevHigh": 239.9,
+   "sma50": 238.01,
+   "prevHigh": 236.38,
+   "rr": 0.83
+  },
+  {
+   "asset": "ROP",
+   "why": "no trigger",
+   "close": 467.4700012207031,
+   "rsi": 47.8,
+   "pullbackRsi": 47.8,
+   "pullbackTo": "SMA20",
+   "sma50": 444.09,
+   "prevHigh": 485.96,
    "rr": null
   },
   {
    "asset": "RRC",
    "why": "no trigger",
-   "close": 50.04999923706055,
-   "rsi": 52.1,
-   "pullbackRsi": 48.3,
+   "close": 48.2400016784668,
+   "rsi": 44.4,
+   "pullbackRsi": 44.4,
    "pullbackTo": "SMA50",
-   "sma50": 47.85,
-   "prevHigh": 51.23,
+   "sma50": 48.06,
+   "prevHigh": 50.75,
    "rr": null
   },
   {
    "asset": "RS",
    "why": "no trigger",
-   "close": 394.42999267578125,
-   "rsi": 36.7,
-   "pullbackRsi": 36.7,
+   "close": 390.5400085449219,
+   "rsi": 35.1,
+   "pullbackRsi": 35.1,
    "pullbackTo": "SMA50",
-   "sma50": 417.6,
-   "prevHigh": 414.94,
+   "sma50": 417.55,
+   "prevHigh": 410.55,
    "rr": null
   },
   {
    "asset": "RSG",
    "why": "no trigger",
-   "close": 246.5800018310547,
-   "rsi": 49.4,
-   "pullbackRsi": 49.4,
+   "close": 245.80999755859375,
+   "rsi": 48.1,
+   "pullbackRsi": 48.1,
    "pullbackTo": "SMA50",
-   "sma50": 239.32,
-   "prevHigh": 250.68,
+   "sma50": 240.1,
+   "prevHigh": 249.07,
    "rr": null
   },
   {
    "asset": "RVTY",
    "why": "no trigger",
-   "close": 147.52000427246094,
+   "close": 147.57000732421875,
    "rsi": 42.1,
    "pullbackRsi": 42.1,
    "pullbackTo": "SMA50",
-   "sma50": 154.82,
-   "prevHigh": 155.16,
+   "sma50": 154.79,
+   "prevHigh": 151.86,
    "rr": null
   },
   {
    "asset": "RYAN",
    "why": "no trigger",
-   "close": 47.310001373291016,
-   "rsi": 48.7,
-   "pullbackRsi": 48.7,
+   "close": 47.22999954223633,
+   "rsi": 48.3,
+   "pullbackRsi": 48.3,
    "pullbackTo": "SMA20",
-   "sma50": 44.68,
-   "prevHigh": 50.47,
+   "sma50": 44.85,
+   "prevHigh": 48.83,
    "rr": null
   },
   {
    "asset": "SBUX",
    "why": "no trigger",
-   "close": 104.19000244140625,
-   "rsi": 42.4,
-   "pullbackRsi": 42.4,
+   "close": 102.76000213623047,
+   "rsi": 39.1,
+   "pullbackRsi": 39.1,
    "pullbackTo": "SMA50",
-   "sma50": 103.2,
-   "prevHigh": 108.73,
+   "sma50": 103.36,
+   "prevHigh": 107.21,
    "rr": null
   },
   {
    "asset": "SEIC",
    "why": "no trigger",
-   "close": 102.69999694824219,
-   "rsi": 41.7,
-   "pullbackRsi": 41.7,
+   "close": 101.58000183105469,
+   "rsi": 39.3,
+   "pullbackRsi": 39.3,
    "pullbackTo": "SMA50",
-   "sma50": 105.27,
-   "prevHigh": 108.52,
+   "sma50": 105.23,
+   "prevHigh": 106.02,
    "rr": null
   },
   {
    "asset": "SHW",
    "why": "no trigger",
-   "close": 344.70001220703125,
-   "rsi": 45.2,
+   "close": 351.9599914550781,
+   "rsi": 50.5,
    "pullbackRsi": 45.2,
    "pullbackTo": "SMA50",
-   "sma50": 341.83,
-   "prevHigh": 360.02,
+   "sma50": 342.45,
+   "prevHigh": 354.13,
    "rr": null
   },
   {
    "asset": "SIGI",
    "why": "no trigger",
-   "close": 101.45999908447266,
-   "rsi": 48.4,
-   "pullbackRsi": 48.4,
-   "pullbackTo": "SMA20",
-   "sma50": 97.25,
-   "prevHigh": 106.03,
+   "close": 100.13999938964844,
+   "rsi": 44.5,
+   "pullbackRsi": 44.5,
+   "pullbackTo": "SMA50",
+   "sma50": 97.55,
+   "prevHigh": 103.45,
+   "rr": null
+  },
+  {
+   "asset": "SJM",
+   "why": "no trigger",
+   "close": 130.22999572753906,
+   "rsi": 47.4,
+   "pullbackRsi": 47.4,
+   "pullbackTo": "SMA50",
+   "sma50": 128.82,
+   "prevHigh": 132.48,
    "rr": null
   },
   {
    "asset": "SOLV",
    "why": "no trigger",
-   "close": 84.18000030517578,
-   "rsi": 42.1,
-   "pullbackRsi": 42.1,
+   "close": 83.6500015258789,
+   "rsi": 40.7,
+   "pullbackRsi": 40.7,
    "pullbackTo": "SMA50",
-   "sma50": 86.54,
-   "prevHigh": 87.96,
+   "sma50": 86.45,
+   "prevHigh": 86.12,
    "rr": null
   },
   {
    "asset": "SPG",
    "why": "no trigger",
-   "close": 226.16000366210938,
-   "rsi": 47.0,
+   "close": 227.77999877929688,
+   "rsi": 50.1,
    "pullbackRsi": 47.0,
-   "pullbackTo": "SMA20",
-   "sma50": 219.3,
-   "prevHigh": 232.02,
+   "pullbackTo": "SMA50",
+   "sma50": 219.84,
+   "prevHigh": 229.52,
+   "rr": null
+  },
+  {
+   "asset": "SPGI",
+   "why": "no trigger",
+   "close": 459.8900146484375,
+   "rsi": 49.6,
+   "pullbackRsi": 49.6,
+   "pullbackTo": "SMA50",
+   "sma50": 448.59,
+   "prevHigh": 473.75,
    "rr": null
   },
   {
    "asset": "SSD",
    "why": "no trigger",
-   "close": 187.10000610351562,
-   "rsi": 40.9,
+   "close": 190.2100067138672,
+   "rsi": 45.3,
    "pullbackRsi": 40.9,
    "pullbackTo": "SMA50",
-   "sma50": 189.08,
-   "prevHigh": 196.45,
+   "sma50": 189.43,
+   "prevHigh": 195.27,
    "rr": null
   },
   {
    "asset": "STE",
    "why": "no trigger",
-   "close": 249.14999389648438,
-   "rsi": 46.1,
+   "close": 251.3300018310547,
+   "rsi": 48.8,
    "pullbackRsi": 46.1,
    "pullbackTo": "SMA20",
-   "sma50": 240.04,
-   "prevHigh": 259.06,
+   "sma50": 240.88,
+   "prevHigh": 253.87,
    "rr": null
   },
   {
    "asset": "SWK",
    "why": "no trigger",
-   "close": 100.16000366210938,
-   "rsi": 35.3,
+   "close": 101.70999908447266,
+   "rsi": 39.0,
    "pullbackRsi": 35.3,
    "pullbackTo": "SMA50",
-   "sma50": 103.33,
-   "prevHigh": 109.47,
+   "sma50": 103.57,
+   "prevHigh": 106.26,
    "rr": null
   },
   {
    "asset": "SYNA",
-   "why": "no trigger",
-   "close": 115.48999786376953,
-   "rsi": 45.4,
-   "pullbackRsi": 43.5,
+   "why": "rr<2",
+   "close": 116.5199966430664,
+   "rsi": 52.2,
+   "pullbackRsi": 44.2,
    "pullbackTo": "SMA50",
-   "sma50": 117.25,
-   "prevHigh": 116.39,
-   "rr": null
+   "sma50": 117.46,
+   "prevHigh": 115.9,
+   "rr": 0.56
   },
   {
    "asset": "TGT",
    "why": "no trigger",
-   "close": 164.99000549316406,
-   "rsi": 46.2,
-   "pullbackRsi": 46.2,
+   "close": 164.3000030517578,
+   "rsi": 45.4,
+   "pullbackRsi": 45.4,
    "pullbackTo": "SMA50",
-   "sma50": 160.93,
-   "prevHigh": 174.63,
+   "sma50": 161.08,
+   "prevHigh": 168.0,
    "rr": null
   },
   {
    "asset": "THC",
    "why": "rr<2",
-   "close": 278.4800109863281,
-   "rsi": 51.6,
+   "close": 283.3599853515625,
+   "rsi": 55.3,
    "pullbackRsi": 49.5,
    "pullbackTo": "SMA50",
-   "sma50": 273.51,
-   "prevHigh": 278.15,
-   "rr": 1.05
-  },
-  {
-   "asset": "THG",
-   "why": "no trigger",
-   "close": 235.61000061035156,
-   "rsi": 38.4,
-   "pullbackRsi": 38.4,
-   "pullbackTo": "SMA50",
-   "sma50": 237.9,
-   "prevHigh": 242.88,
-   "rr": null
+   "sma50": 274.1,
+   "prevHigh": 278.68,
+   "rr": 0.3
   },
   {
    "asset": "TLN",
    "why": "no trigger",
-   "close": 357.9800109863281,
-   "rsi": 48.3,
+   "close": 360.80999755859375,
+   "rsi": 49.2,
    "pullbackRsi": 48.3,
    "pullbackTo": "SMA50",
-   "sma50": 357.01,
-   "prevHigh": 378.79,
+   "sma50": 357.77,
+   "prevHigh": 375.46,
    "rr": null
   },
   {
    "asset": "TMO",
    "why": "no trigger",
-   "close": 673.8800048828125,
-   "rsi": 43.8,
-   "pullbackRsi": 43.8,
+   "close": 671.3400268554688,
+   "rsi": 43.1,
+   "pullbackRsi": 43.1,
    "pullbackTo": "SMA50",
-   "sma50": 687.12,
-   "prevHigh": 709.43,
+   "sma50": 687.5,
+   "prevHigh": 695.68,
    "rr": null
   },
   {
    "asset": "TOST",
    "why": "no trigger",
-   "close": 32.40999984741211,
-   "rsi": 42.1,
+   "close": 33.189998626708984,
+   "rsi": 46.5,
    "pullbackRsi": 42.1,
    "pullbackTo": "SMA50",
-   "sma50": 32.92,
-   "prevHigh": 35.67,
+   "sma50": 33.0,
+   "prevHigh": 34.52,
    "rr": null
   },
   {
    "asset": "TREX",
-   "why": "no trigger",
-   "close": 51.45000076293945,
-   "rsi": 46.1,
+   "why": "rr<2",
+   "close": 53.36000061035156,
+   "rsi": 53.2,
    "pullbackRsi": 46.1,
    "pullbackTo": "SMA50",
-   "sma50": 50.44,
-   "prevHigh": 54.51,
+   "sma50": 50.64,
+   "prevHigh": 52.73,
+   "rr": 0.18
+  },
+  {
+   "asset": "TRGP",
+   "why": "no trigger",
+   "close": 290.82000732421875,
+   "rsi": 46.4,
+   "pullbackRsi": 46.4,
+   "pullbackTo": "SMA50",
+   "sma50": 292.93,
+   "prevHigh": 314.24,
    "rr": null
   },
   {
    "asset": "TRV",
    "why": "no trigger",
-   "close": 390.79998779296875,
-   "rsi": 42.3,
-   "pullbackRsi": 42.3,
+   "close": 379.67999267578125,
+   "rsi": 35.5,
+   "pullbackRsi": 35.5,
    "pullbackTo": "SMA50",
-   "sma50": 392.68,
-   "prevHigh": 407.98,
+   "sma50": 393.04,
+   "prevHigh": 404.33,
    "rr": null
   },
   {
    "asset": "TTC",
    "why": "no trigger",
-   "close": 101.70999908447266,
-   "rsi": 39.3,
+   "close": 101.94000244140625,
+   "rsi": 40.2,
    "pullbackRsi": 39.3,
    "pullbackTo": "SMA50",
-   "sma50": 103.69,
-   "prevHigh": 107.01,
+   "sma50": 103.77,
+   "prevHigh": 105.04,
    "rr": null
   },
   {
    "asset": "TTEK",
    "why": "no trigger",
-   "close": 36.849998474121094,
-   "rsi": 44.6,
-   "pullbackRsi": 44.6,
+   "close": 36.59000015258789,
+   "rsi": 43.1,
+   "pullbackRsi": 43.1,
    "pullbackTo": "SMA50",
-   "sma50": 36.92,
-   "prevHigh": 38.27,
+   "sma50": 36.97,
+   "prevHigh": 37.85,
    "rr": null
   },
   {
    "asset": "ULTA",
    "why": "no trigger",
-   "close": 636.5499877929688,
-   "rsi": 48.4,
+   "close": 637.0399780273438,
+   "rsi": 48.6,
    "pullbackRsi": 48.4,
    "pullbackTo": "SMA50",
-   "sma50": 622.9,
-   "prevHigh": 668.52,
+   "sma50": 624.88,
+   "prevHigh": 653.5,
    "rr": null
   },
   {
    "asset": "UNP",
    "why": "no trigger",
-   "close": 284.5799865722656,
-   "rsi": 37.2,
+   "close": 286.6000061035156,
+   "rsi": 39.9,
    "pullbackRsi": 37.2,
    "pullbackTo": "SMA50",
-   "sma50": 293.34,
-   "prevHigh": 296.0,
+   "sma50": 293.63,
+   "prevHigh": 292.16,
    "rr": null
   },
   {
    "asset": "UPS",
    "why": "no trigger",
-   "close": 109.2300033569336,
-   "rsi": 45.2,
+   "close": 109.62999725341797,
+   "rsi": 46.1,
    "pullbackRsi": 45.2,
    "pullbackTo": "SMA50",
-   "sma50": 106.03,
-   "prevHigh": 114.89,
+   "sma50": 106.34,
+   "prevHigh": 111.49,
    "rr": null
   },
   {
    "asset": "URI",
    "why": "no trigger",
-   "close": 1048.8199462890625,
-   "rsi": 44.4,
+   "close": 1056.8599853515625,
+   "rsi": 45.4,
    "pullbackRsi": 44.4,
    "pullbackTo": "SMA50",
-   "sma50": 1091.6,
-   "prevHigh": 1171.78,
+   "sma50": 1092.05,
+   "prevHigh": 1152.56,
    "rr": null
   },
   {
    "asset": "VFC",
    "why": "no trigger",
-   "close": 17.969999313354492,
-   "rsi": 39.7,
+   "close": 18.100000381469727,
+   "rsi": 40.8,
    "pullbackRsi": 39.7,
    "pullbackTo": "SMA50",
-   "sma50": 18.45,
-   "prevHigh": 18.93,
+   "sma50": 18.52,
+   "prevHigh": 18.42,
    "rr": null
   },
   {
    "asset": "VLTO",
    "why": "no trigger",
-   "close": 115.5199966430664,
-   "rsi": 47.8,
+   "close": 115.61000061035156,
+   "rsi": 48.2,
    "pullbackRsi": 47.8,
    "pullbackTo": "SMA20",
-   "sma50": 110.32,
-   "prevHigh": 119.43,
+   "sma50": 110.74,
+   "prevHigh": 118.13,
    "rr": null
   },
   {
    "asset": "VNT",
    "why": "no trigger",
-   "close": 43.02000045776367,
-   "rsi": 49.8,
+   "close": 43.88999938964844,
+   "rsi": 54.4,
    "pullbackRsi": 49.8,
    "pullbackTo": "SMA20",
-   "sma50": 39.01,
-   "prevHigh": 46.17,
+   "sma50": 39.25,
+   "prevHigh": 45.47,
    "rr": null
   },
   {
    "asset": "VRTX",
    "why": "no trigger",
-   "close": 524.5800170898438,
-   "rsi": 45.6,
-   "pullbackRsi": 45.6,
+   "close": 521.3800048828125,
+   "rsi": 44.5,
+   "pullbackRsi": 44.5,
    "pullbackTo": "SMA50",
-   "sma50": 528.13,
-   "prevHigh": 548.29,
+   "sma50": 528.43,
+   "prevHigh": 540.5,
    "rr": null
   },
   {
    "asset": "VTRS",
    "why": "no trigger",
-   "close": 19.309999465942383,
-   "rsi": 44.1,
-   "pullbackRsi": 44.1,
+   "close": 19.200000762939453,
+   "rsi": 42.9,
+   "pullbackRsi": 42.9,
    "pullbackTo": "SMA50",
-   "sma50": 19.16,
-   "prevHigh": 20.34,
+   "sma50": 19.19,
+   "prevHigh": 20.18,
    "rr": null
   },
   {
    "asset": "WAB",
    "why": "no trigger",
-   "close": 281.82000732421875,
-   "rsi": 42.9,
+   "close": 285.989990234375,
+   "rsi": 46.4,
    "pullbackRsi": 42.9,
    "pullbackTo": "SMA50",
-   "sma50": 288.36,
-   "prevHigh": 296.07,
+   "sma50": 288.32,
+   "prevHigh": 291.67,
    "rr": null
   },
   {
    "asset": "WAT",
    "why": "no trigger",
-   "close": 456.2300109863281,
-   "rsi": 45.5,
+   "close": 460.7799987792969,
+   "rsi": 47.8,
    "pullbackRsi": 45.5,
    "pullbackTo": "SMA50",
-   "sma50": 456.18,
-   "prevHigh": 482.93,
+   "sma50": 456.88,
+   "prevHigh": 473.3,
    "rr": null
   },
   {
-   "asset": "WEX",
+   "asset": "WEC",
    "why": "no trigger",
-   "close": 176.2899932861328,
-   "rsi": 40.8,
-   "pullbackRsi": 40.8,
+   "close": 115.05000305175781,
+   "rsi": 42.6,
+   "pullbackRsi": 42.6,
    "pullbackTo": "SMA50",
-   "sma50": 181.83,
-   "prevHigh": 188.39,
+   "sma50": 113.41,
+   "prevHigh": 118.35,
    "rr": null
   },
   {
    "asset": "WMT",
    "why": "no trigger",
-   "close": 124.62000274658203,
-   "rsi": 46.1,
-   "pullbackRsi": 46.1,
+   "close": 124.16999816894531,
+   "rsi": 44.8,
+   "pullbackRsi": 44.8,
    "pullbackTo": "SMA50",
-   "sma50": 121.95,
-   "prevHigh": 126.4,
+   "sma50": 122.35,
+   "prevHigh": 125.69,
    "rr": null
   },
   {
    "asset": "WRB",
    "why": "no trigger",
-   "close": 75.63999938964844,
-   "rsi": 44.7,
-   "pullbackRsi": 44.7,
+   "close": 73.27999877929688,
+   "rsi": 35.0,
+   "pullbackRsi": 35.0,
    "pullbackTo": "SMA50",
-   "sma50": 75.09,
-   "prevHigh": 76.77,
+   "sma50": 75.18,
+   "prevHigh": 76.53,
    "rr": null
   },
   {
    "asset": "WTS",
    "why": "no trigger",
-   "close": 347.92999267578125,
-   "rsi": 41.5,
+   "close": 352.75,
+   "rsi": 45.3,
    "pullbackRsi": 41.5,
    "pullbackTo": "SMA50",
-   "sma50": 357.4,
-   "prevHigh": 365.25,
+   "sma50": 357.27,
+   "prevHigh": 360.58,
+   "rr": null
+  },
+  {
+   "asset": "XYZ",
+   "why": "no trigger",
+   "close": 74.62999725341797,
+   "rsi": 43.4,
+   "pullbackRsi": 41.1,
+   "pullbackTo": "SMA50",
+   "sma50": 78.12,
+   "prevHigh": 77.37,
    "rr": null
   },
   {
    "asset": "ZBH",
    "why": "no trigger",
-   "close": 104.56999969482422,
-   "rsi": 49.4,
+   "close": 106.69000244140625,
+   "rsi": 53.9,
    "pullbackRsi": 49.4,
    "pullbackTo": "SMA20",
-   "sma50": 100.21,
-   "prevHigh": 108.21,
+   "sma50": 100.58,
+   "prevHigh": 106.83,
    "rr": null
   }
  ],
  "quotes": {
   "BTC": [
-   "2026-12-10",
-   50433.8008,
-   50433.8008,
-   46659.9297,
-   47107.7109
+   "2026-12-11",
+   46892.7695,
+   47401.9805,
+   45638.8008,
+   46880.0
   ],
   "A": [
-   "2026-12-10",
-   181.66,
-   182.29,
-   176.325,
-   176.63
+   "2026-12-11",
+   176.15,
+   177.845,
+   174.6601,
+   176.13
   ],
   "AA": [
-   "2026-12-10",
-   36.2,
-   36.8,
-   34.91,
-   34.96
+   "2026-12-11",
+   35.5,
+   36.04,
+   35.12,
+   35.73
   ],
   "AAL": [
-   "2026-12-10",
-   11.882,
-   12.36,
-   11.81,
-   11.82
+   "2026-12-11",
+   12.45,
+   13.07,
+   12.26,
+   12.92
   ],
   "AAON": [
-   "2026-12-10",
-   88.58,
-   89.552,
-   82.19,
-   82.69
+   "2026-12-11",
+   83.69,
+   86.95,
+   82.98,
+   85.62
   ],
   "AAPL": [
-   "2026-12-10",
-   348.2,
-   351.78,
-   340.91,
-   341.43
+   "2026-12-11",
+   341.13,
+   342.3525,
+   338.17,
+   338.65
   ],
   "ABBV": [
-   "2026-12-10",
-   290.3,
-   293.39,
-   287.67,
-   293.04
+   "2026-12-11",
+   292.98,
+   295.1099,
+   290.46,
+   290.78
   ],
   "ABNB": [
-   "2026-12-10",
-   188.0,
-   191.56,
-   182.975,
-   184.07
+   "2026-12-11",
+   189.18,
+   190.78,
+   186.61,
+   189.61
   ],
   "ABT": [
-   "2026-12-10",
-   104.12,
-   104.7482,
-   102.4201,
-   103.18
+   "2026-12-11",
+   103.82,
+   105.41,
+   103.455,
+   104.1
   ],
   "ACGL": [
-   "2026-12-10",
-   103.19,
-   103.79,
-   101.97,
-   102.33
+   "2026-12-11",
+   102.38,
+   102.655,
+   99.92,
+   100.17
   ],
   "ACI": [
-   "2026-12-10",
-   12.26,
-   12.38,
-   11.97,
-   12.04
+   "2026-12-11",
+   12.1,
+   12.3366,
+   11.83,
+   11.84
   ],
   "ACM": [
-   "2026-12-10",
-   85.0,
-   85.15,
-   81.79,
-   81.85
+   "2026-12-11",
+   82.54,
+   83.45,
+   81.16,
+   81.25
   ],
   "ACN": [
-   "2026-12-10",
-   241.12,
-   244.815,
-   238.415,
-   240.05
+   "2026-12-11",
+   239.48,
+   243.17,
+   233.13,
+   238.93
   ],
   "ADBE": [
-   "2026-12-10",
-   197.71,
-   206.66,
-   197.4201,
-   204.015
+   "2026-12-11",
+   201.245,
+   208.42,
+   198.895,
+   207.89
   ],
   "ADC": [
-   "2026-12-10",
-   72.7,
-   72.79,
-   71.86,
-   72.03
+   "2026-12-11",
+   72.52,
+   73.62,
+   72.16,
+   72.57
   ],
   "ADI": [
-   "2026-12-10",
-   337.97,
-   342.835,
-   327.41,
-   327.89
+   "2026-12-11",
+   330.565,
+   339.88,
+   327.68,
+   338.61
   ],
   "ADM": [
-   "2026-12-10",
-   63.36,
-   63.555,
-   62.065,
-   63.06
+   "2026-12-11",
+   62.575,
+   62.63,
+   61.69,
+   61.86
   ],
   "ADP": [
-   "2026-12-10",
-   319.82,
-   322.345,
-   315.21,
-   316.38
+   "2026-12-11",
+   310.96,
+   315.12,
+   310.585,
+   311.3
   ],
   "ADSK": [
-   "2026-12-10",
-   234.26,
-   237.18,
-   229.62,
-   230.95
+   "2026-12-11",
+   229.32,
+   232.66,
+   228.7175,
+   229.44
   ],
   "AEE": [
-   "2026-12-10",
-   109.91,
-   110.35,
-   109.05,
-   109.12
+   "2026-12-11",
+   109.48,
+   109.59,
+   105.121,
+   105.22
   ],
   "AEIS": [
-   "2026-12-10",
-   206.15,
-   212.32,
-   204.41,
-   206.33
+   "2026-12-11",
+   208.21,
+   211.29,
+   201.66,
+   209.96
   ],
   "AEP": [
-   "2026-12-10",
-   126.385,
-   127.0,
-   123.96,
-   124.07
+   "2026-12-11",
+   125.1271,
+   125.83,
+   121.09,
+   121.17
   ],
   "AFG": [
-   "2026-12-10",
-   150.99,
-   151.39,
-   149.46,
-   150.94
+   "2026-12-11",
+   150.43,
+   150.97,
+   146.16,
+   146.17
   ],
   "AFL": [
-   "2026-12-10",
-   123.55,
-   123.84,
-   119.16,
-   119.77
+   "2026-12-11",
+   118.87,
+   119.175,
+   117.01,
+   117.03
   ],
   "AGCO": [
-   "2026-12-10",
-   98.23,
-   98.37,
-   95.58,
-   96.0
+   "2026-12-11",
+   96.27,
+   98.28,
+   96.2375,
+   97.3
   ],
   "AGNC": [
-   "2026-12-10",
-   7.77,
-   8.01,
-   7.75,
-   7.94
+   "2026-12-11",
+   7.966,
+   8.165,
+   7.95,
+   8.04
   ],
   "AHR": [
-   "2026-12-10",
-   61.01,
-   61.76,
-   60.27,
-   61.31
+   "2026-12-11",
+   61.26,
+   62.76,
+   60.97,
+   62.0
   ],
   "AIG": [
-   "2026-12-10",
-   78.02,
-   78.38,
-   75.48,
-   75.69
+   "2026-12-11",
+   75.09,
+   75.56,
+   74.35,
+   74.5
   ],
   "AIT": [
-   "2026-12-10",
-   292.2,
-   295.15,
-   282.18,
-   282.51
+   "2026-12-11",
+   283.33,
+   289.565,
+   284.121,
+   288.35
   ],
   "AIZ": [
-   "2026-12-10",
-   311.01,
-   312.55,
-   304.95,
-   305.79
+   "2026-12-11",
+   306.49,
+   306.33,
+   299.92,
+   300.1
   ],
   "AJG": [
-   "2026-12-10",
-   280.69,
-   283.13,
-   275.67,
-   278.65
+   "2026-12-11",
+   278.49,
+   281.17,
+   275.9087,
+   276.24
   ],
   "AKAM": [
-   "2026-12-10",
-   113.38,
-   113.61,
-   107.73,
-   107.94
+   "2026-12-11",
+   109.23,
+   112.86,
+   107.12,
+   109.33
   ],
   "ALB": [
-   "2026-12-10",
-   79.99,
-   81.5106,
-   77.63,
-   78.16
+   "2026-12-11",
+   78.74,
+   79.76,
+   78.1601,
+   78.61
   ],
   "ALGM": [
-   "2026-12-10",
-   29.21,
-   29.924,
-   28.6,
-   29.035
+   "2026-12-11",
+   29.16,
+   29.98,
+   28.59,
+   29.83
   ],
   "ALGN": [
-   "2026-12-10",
-   150.85,
-   152.428,
-   144.795,
-   144.96
+   "2026-12-11",
+   146.06,
+   149.59,
+   145.005,
+   147.63
   ],
   "ALK": [
-   "2026-12-10",
-   35.32,
-   36.5,
-   35.01,
-   35.06
+   "2026-12-11",
+   37.01,
+   40.165,
+   36.88,
+   39.09
   ],
   "ALL": [
-   "2026-12-10",
-   263.1,
-   266.665,
-   259.12,
-   260.53
+   "2026-12-11",
+   258.26,
+   259.23,
+   250.86,
+   251.04
   ],
   "ALLE": [
-   "2026-12-10",
-   187.13,
-   187.41,
-   181.985,
-   182.92
+   "2026-12-11",
+   184.31,
+   187.47,
+   183.11,
+   186.15
   ],
   "ALLY": [
-   "2026-12-10",
-   36.5,
-   36.765,
-   35.415,
-   35.55
+   "2026-12-11",
+   35.44,
+   36.445,
+   35.45,
+   36.05
   ],
   "ALSN": [
-   "2026-12-10",
-   127.76,
-   127.92,
-   122.87,
-   123.01
+   "2026-12-11",
+   123.23,
+   128.24,
+   123.23,
+   126.82
   ],
   "ALV": [
-   "2026-12-10",
-   119.95,
-   120.92,
-   119.155,
-   119.3
+   "2026-12-11",
+   119.72,
+   123.185,
+   119.81,
+   122.53
   ],
   "AM": [
-   "2026-12-10",
-   21.35,
-   21.391,
-   20.855,
-   20.93
+   "2026-12-11",
+   20.63,
+   20.6,
+   20.005,
+   20.07
   ],
   "AMAT": [
-   "2026-12-10",
-   315.07,
-   323.5,
-   296.29,
-   296.9
+   "2026-12-11",
+   301.95,
+   312.86,
+   298.1781,
+   309.87
   ],
   "AMCR": [
-   "2026-12-10",
-   43.47,
-   43.7387,
-   42.565,
-   42.59
+   "2026-12-11",
+   42.98,
+   43.885,
+   42.615,
+   42.69
   ],
   "AMD": [
-   "2026-12-10",
-   429.6,
-   446.5,
-   404.1,
-   407.45
+   "2026-12-11",
+   408.02,
+   424.4,
+   402.71,
+   420.28
   ],
   "AME": [
-   "2026-12-10",
-   234.56,
-   235.5,
-   224.225,
-   224.42
+   "2026-12-11",
+   224.52,
+   230.84,
+   223.75,
+   228.97
   ],
   "AMG": [
-   "2026-12-10",
-   407.92,
-   416.54,
-   395.91,
-   398.05
+   "2026-12-11",
+   395.25,
+   404.87,
+   393.05,
+   397.15
   ],
   "AMGN": [
-   "2026-12-10",
-   474.28,
-   480.1,
-   469.78,
-   471.67
+   "2026-12-11",
+   471.63,
+   478.89,
+   470.885,
+   472.32
   ],
   "AMH": [
-   "2026-12-10",
-   32.93,
-   33.075,
-   32.67,
-   32.9
+   "2026-12-11",
+   33.09,
+   33.445,
+   32.92,
+   33.16
   ],
   "AMKR": [
-   "2026-12-10",
-   31.03,
-   32.15,
-   29.94,
-   29.98
+   "2026-12-11",
+   30.14,
+   31.02,
+   29.8,
+   30.55
   ],
   "AMP": [
-   "2026-12-10",
-   484.79,
-   491.48,
-   473.975,
-   475.03
+   "2026-12-11",
+   477.56,
+   474.89,
+   466.38,
+   466.84
   ],
   "AMT": [
-   "2026-12-10",
-   190.4,
-   191.0,
-   187.68,
-   188.02
+   "2026-12-11",
+   189.49,
+   190.51,
+   187.125,
+   189.2
   ],
   "AMZN": [
-   "2026-12-10",
-   254.78,
-   258.53,
-   249.185,
-   249.89
+   "2026-12-11",
+   251.0,
+   255.895,
+   250.6,
+   252.39
   ],
   "AN": [
-   "2026-12-10",
-   176.0,
-   179.86,
-   174.4,
-   179.17
+   "2026-12-11",
+   179.83,
+   186.385,
+   179.75,
+   182.03
   ],
   "ANET": [
-   "2026-12-10",
-   193.25,
-   201.75,
-   187.7,
-   188.07
+   "2026-12-11",
+   187.33,
+   192.0,
+   184.59,
+   189.56
   ],
   "ANF": [
-   "2026-12-10",
-   173.13,
-   178.41,
-   170.55,
-   178.24
+   "2026-12-11",
+   178.14,
+   185.26,
+   177.86,
+   178.66
   ],
   "AON": [
-   "2026-12-10",
-   329.81,
-   330.545,
-   319.25,
-   321.5
+   "2026-12-11",
+   321.96,
+   325.62,
+   319.58,
+   321.61
   ],
   "AOS": [
-   "2026-12-10",
-   64.71,
-   65.055,
-   63.5,
-   63.58
+   "2026-12-11",
+   64.06,
+   65.58,
+   63.444,
+   64.28
   ],
   "APA": [
-   "2026-12-10",
-   44.82,
-   45.165,
-   43.125,
-   43.58
+   "2026-12-11",
+   40.99,
+   41.0968,
+   39.85,
+   39.98
   ],
   "APD": [
-   "2026-12-10",
-   305.31,
-   307.75,
-   296.945,
-   297.83
+   "2026-12-11",
+   296.18,
+   298.44,
+   293.83,
+   294.32
   ],
   "APG": [
-   "2026-12-10",
-   44.55,
-   45.076,
-   43.145,
-   43.15
+   "2026-12-11",
+   43.18,
+   44.15,
+   42.8201,
+   43.94
   ],
   "APH": [
-   "2026-12-10",
-   75.91,
-   77.7765,
-   73.0,
-   73.26
+   "2026-12-11",
+   73.08,
+   74.8925,
+   73.07,
+   74.54
   ],
   "APO": [
-   "2026-12-10",
-   116.81,
-   118.78,
-   112.19,
-   112.24
+   "2026-12-11",
+   111.71,
+   114.22,
+   110.825,
+   110.85
   ],
   "APP": [
-   "2026-12-10",
-   435.83,
-   454.7999,
-   431.5,
-   438.37
+   "2026-12-11",
+   452.42,
+   455.9,
+   438.19,
+   448.53
   ],
   "APPF": [
-   "2026-12-10",
-   211.03,
-   213.21,
-   204.38,
-   206.16
+   "2026-12-11",
+   203.68,
+   207.19,
+   201.53,
+   204.67
   ],
   "APTV": [
-   "2026-12-10",
-   36.27,
-   36.455,
-   35.4,
-   35.87
+   "2026-12-11",
+   36.14,
+   37.075,
+   36.11,
+   36.34
   ],
   "AR": [
-   "2026-12-10",
-   36.76,
-   36.97,
-   35.605,
-   36.06
+   "2026-12-11",
+   35.0,
+   35.7,
+   33.82,
+   33.83
   ],
   "ARE": [
-   "2026-12-10",
-   37.93,
-   38.25,
-   37.4,
-   37.45
+   "2026-12-11",
+   37.68,
+   38.865,
+   37.5,
+   37.63
   ],
   "ARES": [
-   "2026-12-10",
-   132.45,
-   134.0,
-   128.24,
-   128.25
+   "2026-12-11",
+   128.21,
+   132.2,
+   127.51,
+   129.74
   ],
   "ARMK": [
-   "2026-12-10",
-   58.65,
-   58.77,
-   57.58,
-   57.79
+   "2026-12-11",
+   58.02,
+   58.87,
+   57.39,
+   58.65
   ],
   "ARW": [
-   "2026-12-10",
-   177.89,
-   180.14,
-   172.27,
-   172.44
+   "2026-12-11",
+   169.87,
+   174.5978,
+   169.5304,
+   172.59
   ],
   "ARWR": [
-   "2026-12-10",
-   49.24,
-   49.37,
-   47.0,
-   47.09
+   "2026-12-11",
+   47.23,
+   49.0,
+   46.79,
+   46.85
   ],
   "ASB": [
-   "2026-12-10",
-   27.07,
-   27.25,
-   26.535,
-   26.57
+   "2026-12-11",
+   26.45,
+   26.565,
+   26.01,
+   26.04
   ],
   "ASH": [
-   "2026-12-10",
-   72.26,
-   72.33,
-   71.53,
-   71.64
+   "2026-12-11",
+   71.7,
+   71.95,
+   71.645,
+   71.7
   ],
   "ATI": [
-   "2026-12-10",
-   207.93,
-   210.5,
-   199.0,
-   199.59
+   "2026-12-11",
+   200.19,
+   211.99,
+   200.22,
+   204.74
   ],
   "ATO": [
-   "2026-12-10",
-   168.63,
-   169.63,
-   167.76,
-   168.17
+   "2026-12-11",
+   168.51,
+   169.705,
+   164.525,
+   164.54
   ],
   "ATR": [
-   "2026-12-10",
-   139.37,
-   139.32,
-   136.7289,
-   138.26
+   "2026-12-11",
+   139.41,
+   140.81,
+   137.895,
+   138.65
   ],
   "AVAV": [
-   "2026-12-10",
-   140.01,
-   147.6,
-   137.07,
-   139.84
+   "2026-12-11",
+   140.93,
+   141.1051,
+   134.3,
+   135.82
   ],
   "AVGO": [
-   "2026-12-10",
-   323.96,
-   345.7,
-   322.03,
-   322.66
+   "2026-12-11",
+   330.16,
+   353.22,
+   329.5,
+   350.8
   ],
   "AVNT": [
-   "2026-12-10",
-   44.5,
-   44.56,
-   42.82,
-   42.83
+   "2026-12-11",
+   42.79,
+   43.79,
+   42.585,
+   43.1
   ],
   "AVT": [
-   "2026-12-10",
-   75.27,
-   76.4505,
-   73.81,
-   73.89
+   "2026-12-11",
+   74.945,
+   75.11,
+   73.25,
+   74.71
   ],
   "AVTR": [
-   "2026-12-10",
-   13.94,
-   14.04,
-   13.445,
-   13.53
+   "2026-12-11",
+   13.47,
+   13.52,
+   13.26,
+   13.41
   ],
   "AVY": [
-   "2026-12-10",
-   182.29,
-   182.7,
-   179.68,
-   179.69
+   "2026-12-11",
+   180.49,
+   184.7125,
+   180.075,
+   181.7
   ],
   "AWK": [
-   "2026-12-10",
-   156.46,
-   158.5,
-   155.3714,
-   158.11
+   "2026-12-11",
+   158.91,
+   160.015,
+   157.68,
+   157.89
   ],
   "AXON": [
-   "2026-12-10",
-   407.6,
-   409.5,
-   377.86,
-   385.31
+   "2026-12-11",
+   393.64,
+   405.4,
+   390.585,
+   394.08
   ],
   "AXP": [
-   "2026-12-10",
-   308.89,
-   311.63,
-   301.735,
-   302.18
+   "2026-12-11",
+   301.28,
+   305.415,
+   300.2,
+   300.52
   ],
   "AXTA": [
-   "2026-12-10",
-   38.06,
-   38.185,
-   36.9425,
-   37.08
+   "2026-12-11",
+   37.67,
+   38.79,
+   37.64,
+   38.05
   ],
   "AYI": [
-   "2026-12-10",
-   323.92,
-   324.46,
-   308.72,
-   308.86
+   "2026-12-11",
+   312.59,
+   319.61,
+   310.62,
+   315.4
   ],
   "AZO": [
-   "2026-12-10",
-   3050.0,
-   3172.3149,
-   3052.4651,
-   3162.05
+   "2026-12-11",
+   3172.99,
+   3229.0,
+   3165.5901,
+   3165.5901
   ],
   "BA": [
-   "2026-12-10",
-   160.75,
-   160.845,
-   157.31,
-   158.04
+   "2026-12-11",
+   159.18,
+   162.4,
+   158.81,
+   159.87
   ],
   "BAC": [
-   "2026-12-10",
-   45.9,
-   46.91,
-   45.25,
-   45.32
+   "2026-12-11",
+   45.08,
+   45.935,
+   45.0279,
+   45.33
   ],
   "BAH": [
-   "2026-12-10",
-   107.99,
-   112.25,
-   107.45,
-   109.76
+   "2026-12-11",
+   109.21,
+   109.99,
+   107.36,
+   107.48
   ],
   "BALL": [
-   "2026-12-10",
-   64.75,
-   64.84,
-   63.515,
-   63.97
+   "2026-12-11",
+   64.61,
+   66.18,
+   64.47,
+   64.75
   ],
   "BAX": [
-   "2026-12-10",
-   26.15,
-   25.7468,
-   25.075,
-   25.11
+   "2026-12-11",
+   25.2,
+   26.075,
+   25.21,
+   25.59
   ],
   "BBWI": [
-   "2026-12-10",
-   16.5,
-   16.64,
-   15.885,
-   15.92
+   "2026-12-11",
+   16.045,
+   16.1901,
+   15.62,
+   15.88
   ],
   "BBY": [
-   "2026-12-10",
-   100.0,
-   101.575,
-   98.91,
-   99.23
+   "2026-12-11",
+   99.96,
+   100.99,
+   97.37,
+   97.54
   ],
   "BC": [
-   "2026-12-10",
-   72.53,
-   73.11,
-   69.88,
-   69.93
+   "2026-12-11",
+   70.54,
+   71.53,
+   70.08,
+   70.09
   ],
   "BCO": [
-   "2026-12-10",
-   125.62,
-   126.26,
-   123.335,
-   123.91
+   "2026-12-11",
+   123.77,
+   126.03,
+   123.21,
+   124.19
   ],
   "BDC": [
-   "2026-12-10",
-   104.64,
-   106.41,
-   99.91,
-   101.21
+   "2026-12-11",
+   101.37,
+   103.06,
+   100.082,
+   101.38
   ],
   "BDX": [
-   "2026-12-10",
-   208.71,
-   208.67,
-   203.711,
-   205.3
+   "2026-12-11",
+   206.29,
+   212.1375,
+   205.69,
+   209.73
   ],
   "BE": [
-   "2026-12-10",
-   189.315,
-   194.8,
-   179.82,
-   180.31
+   "2026-12-11",
+   180.0,
+   181.332,
+   170.91,
+   175.94
   ],
   "BEN": [
-   "2026-12-10",
-   33.41,
-   33.82,
-   32.3,
-   32.34
+   "2026-12-11",
+   32.25,
+   32.51,
+   31.575,
+   31.72
   ],
   "BF-B": [
-   "2026-12-10",
-   28.64,
-   28.97,
-   28.24,
-   28.97
+   "2026-12-11",
+   29.01,
+   29.2,
+   28.68,
+   28.84
   ],
   "BG": [
-   "2026-12-10",
-   87.86,
-   90.6,
-   87.28,
-   90.21
+   "2026-12-11",
+   89.2,
+   89.16,
+   86.64,
+   87.86
   ],
   "BHF": [
-   "2026-12-10",
-   35.97,
-   36.215,
-   31.57,
-   31.91
+   "2026-12-11",
+   31.0,
+   31.0,
+   26.805,
+   26.835
   ],
   "BIIB": [
-   "2026-12-10",
-   304.8,
-   305.0,
-   298.55,
-   301.41
+   "2026-12-11",
+   298.82,
+   307.685,
+   298.44,
+   301.84
   ],
   "BILL": [
-   "2026-12-10",
-   61.89,
-   61.96,
-   61.7,
-   61.7
+   "2026-12-11",
+   61.75,
+   61.87,
+   61.74,
+   61.75
   ],
   "BIO": [
-   "2026-12-10",
-   364.83,
-   369.96,
-   350.825,
-   351.0
+   "2026-12-11",
+   351.41,
+   356.625,
+   346.955,
+   348.98
   ],
   "BJ": [
-   "2026-12-10",
-   101.52,
-   103.36,
-   101.025,
-   103.23
+   "2026-12-11",
+   103.75,
+   104.15,
+   102.18,
+   102.21
   ],
   "BKNG": [
-   "2026-12-10",
-   154.82,
-   156.69,
-   151.465,
-   151.58
+   "2026-12-11",
+   154.5,
+   158.915,
+   153.99,
+   155.47
   ],
   "BKR": [
-   "2026-12-10",
-   48.02,
-   48.33,
-   46.53,
-   46.72
+   "2026-12-11",
+   45.68,
+   46.91,
+   45.38,
+   46.39
   ],
   "BLK": [
-   "2026-12-10",
-   1123.35,
-   1142.12,
-   1089.34,
-   1091.0601
+   "2026-12-11",
+   1086.14,
+   1103.99,
+   1084.96,
+   1087.12
   ],
   "BMRN": [
-   "2026-12-10",
-   67.38,
-   67.64,
-   66.37,
-   66.62
+   "2026-12-11",
+   66.34,
+   69.15,
+   65.8,
+   68.09
   ],
   "BMY": [
-   "2026-12-10",
-   61.66,
-   62.36,
-   60.73,
-   61.0
+   "2026-12-11",
+   60.94,
+   61.57,
+   59.69,
+   59.9
   ],
   "BNY": [
-   "2026-12-10",
-   140.9,
-   144.46,
-   139.575,
-   139.85
+   "2026-12-11",
+   138.39,
+   140.16,
+   137.9489,
+   138.22
   ],
   "BR": [
-   "2026-12-10",
-   193.71,
-   196.0,
-   193.03,
-   194.54
+   "2026-12-11",
+   193.32,
+   199.9,
+   193.93,
+   196.97
   ],
   "BRK-B": [
-   "2026-12-10",
-   568.62,
-   572.55,
-   561.76,
-   563.55
+   "2026-12-11",
+   562.665,
+   565.14,
+   559.62,
+   560.72
   ],
   "BRKR": [
-   "2026-12-10",
-   56.15,
-   56.2945,
-   54.38,
-   54.61
+   "2026-12-11",
+   54.55,
+   55.87,
+   53.74,
+   53.77
   ],
   "BRO": [
-   "2026-12-10",
-   74.46,
-   74.63,
-   72.885,
-   73.75
+   "2026-12-11",
+   73.99,
+   74.5,
+   73.085,
+   73.1
   ],
   "BROS": [
-   "2026-12-10",
-   34.99,
-   35.242,
-   33.06,
-   33.13
+   "2026-12-11",
+   34.5,
+   35.05,
+   33.5,
+   33.83
   ],
   "BRX": [
-   "2026-12-10",
-   30.2,
-   30.31,
-   29.865,
-   29.87
+   "2026-12-11",
+   29.91,
+   30.385,
+   29.86,
+   29.9
   ],
   "BSX": [
-   "2026-12-10",
-   43.06,
-   43.4,
-   42.555,
-   42.72
+   "2026-12-11",
+   43.09,
+   44.88,
+   43.04,
+   43.96
   ],
   "BSY": [
-   "2026-12-10",
-   41.15,
-   41.325,
-   40.23,
-   40.72
+   "2026-12-11",
+   40.72,
+   40.83,
+   39.995,
+   40.18
   ],
   "BTSG": [
-   "2026-12-10",
-   67.25,
-   68.59,
-   67.01,
-   68.06
+   "2026-12-11",
+   68.47,
+   71.685,
+   65.0,
+   66.18
   ],
   "BURL": [
-   "2026-12-10",
-   218.96,
-   220.47,
-   212.12,
-   213.71
+   "2026-12-11",
+   215.55,
+   229.88,
+   215.55,
+   220.25
   ],
   "BWA": [
-   "2026-12-10",
-   48.8,
-   49.45,
-   47.95,
-   48.56
+   "2026-12-11",
+   48.7,
+   49.43,
+   48.52,
+   48.97
   ],
   "BWXT": [
-   "2026-12-10",
-   131.77,
-   134.75,
-   125.985,
-   126.24
+   "2026-12-11",
+   128.01,
+   128.85,
+   125.1525,
+   125.85
   ],
   "BX": [
-   "2026-12-10",
-   116.85,
-   117.22,
-   112.39,
-   112.44
+   "2026-12-11",
+   112.29,
+   115.285,
+   112.29,
+   113.25
   ],
   "BXP": [
-   "2026-12-10",
-   63.04,
-   63.67,
-   62.07,
-   62.21
+   "2026-12-11",
+   62.54,
+   64.0,
+   62.1,
+   63.02
   ],
   "BYD": [
-   "2026-12-10",
-   75.45,
-   76.18,
-   74.71,
-   76.09
+   "2026-12-11",
+   76.41,
+   78.36,
+   76.565,
+   77.42
   ],
   "C": [
-   "2026-12-10",
-   110.86,
-   113.77,
-   108.89,
-   108.99
+   "2026-12-11",
+   108.2,
+   109.0701,
+   107.01,
+   107.68
   ],
   "CACI": [
-   "2026-12-10",
-   728.41,
-   734.646,
-   721.47,
-   723.49
+   "2026-12-11",
+   714.33,
+   734.98,
+   706.66,
+   722.9
   ],
   "CAH": [
-   "2026-12-10",
-   265.63,
-   268.18,
-   264.86,
-   267.83
+   "2026-12-11",
+   268.65,
+   270.99,
+   267.0301,
+   267.29
   ],
   "CAR": [
-   "2026-12-10",
-   139.9,
-   139.92,
-   135.86,
-   136.57
+   "2026-12-11",
+   135.13,
+   139.02,
+   133.305,
+   137.67
   ],
   "CARR": [
-   "2026-12-10",
-   53.48,
-   53.72,
-   51.03,
-   51.2
+   "2026-12-11",
+   50.67,
+   51.36,
+   50.15,
+   50.17
   ],
   "CART": [
-   "2026-12-10",
-   56.455,
-   56.71,
-   55.96,
-   56.36
+   "2026-12-11",
+   56.29,
+   56.95,
+   56.29,
+   56.6
   ],
   "CASY": [
-   "2026-12-10",
-   740.82,
-   756.99,
-   730.46,
-   741.32
+   "2026-12-11",
+   744.24,
+   748.53,
+   734.53,
+   739.94
   ],
   "CAT": [
-   "2026-12-10",
-   551.5,
-   555.89,
-   528.75,
-   530.2
+   "2026-12-11",
+   533.05,
+   536.9358,
+   528.0,
+   530.0
   ],
   "CAVA": [
-   "2026-12-10",
-   61.23,
-   61.675,
-   59.04,
-   60.12
+   "2026-12-11",
+   61.33,
+   63.36,
+   60.91,
+   61.22
   ],
   "CB": [
-   "2026-12-10",
-   368.88,
-   372.11,
-   365.49,
-   366.34
+   "2026-12-11",
+   362.19,
+   363.73,
+   356.02,
+   356.23
   ],
   "CBOE": [
-   "2026-12-10",
-   379.91,
-   382.45,
-   373.06,
-   373.58
+   "2026-12-11",
+   372.03,
+   376.785,
+   370.05,
+   374.47
   ],
   "CBRE": [
-   "2026-12-10",
-   138.63,
-   139.465,
-   132.0,
-   132.66
+   "2026-12-11",
+   134.53,
+   138.17,
+   133.63,
+   135.02
   ],
   "CBSH": [
-   "2026-12-10",
-   47.75,
-   48.05,
-   47.09,
-   47.12
+   "2026-12-11",
+   46.88,
+   47.16,
+   46.471,
+   46.5
   ],
   "CBT": [
-   "2026-12-10",
-   71.38,
-   71.415,
-   68.29,
-   68.31
+   "2026-12-11",
+   68.7,
+   68.64,
+   67.205,
+   67.24
   ],
   "CCI": [
-   "2026-12-10",
-   87.26,
-   87.53,
-   85.51,
-   86.18
+   "2026-12-11",
+   86.43,
+   87.015,
+   85.17,
+   85.61
   ],
   "CCK": [
-   "2026-12-10",
-   122.47,
-   122.75,
-   120.365,
-   121.23
+   "2026-12-11",
+   124.54,
+   126.25,
+   123.065,
+   123.38
   ],
   "CCL": [
-   "2026-12-10",
-   29.41,
-   29.6324,
-   28.995,
-   29.11
+   "2026-12-11",
+   30.08,
+   30.51,
+   29.385,
+   29.46
   ],
   "CDE": [
-   "2026-12-10",
-   13.42,
-   13.41,
-   12.585,
-   12.59
+   "2026-12-11",
+   12.92,
+   12.92,
+   12.275,
+   12.67
   ],
   "CDNS": [
-   "2026-12-10",
-   306.46,
-   313.885,
-   296.97,
-   297.33
+   "2026-12-11",
+   297.0,
+   305.575,
+   294.03,
+   300.29
   ],
   "CDP": [
-   "2026-12-10",
-   31.08,
-   31.23,
-   30.915,
-   31.11
+   "2026-12-11",
+   31.21,
+   31.385,
+   30.82,
+   30.82
   ],
   "CDW": [
-   "2026-12-10",
-   182.93,
-   182.93,
-   171.1,
-   171.6
+   "2026-12-11",
+   169.03,
+   170.06,
+   166.28,
+   167.82
   ],
   "CEG": [
-   "2026-12-10",
-   236.375,
-   240.91,
-   232.91,
-   233.16
+   "2026-12-11",
+   237.07,
+   239.0,
+   225.44,
+   225.93
   ],
   "CELH": [
-   "2026-12-10",
-   36.03,
-   36.0775,
-   33.85,
-   34.83
+   "2026-12-11",
+   35.325,
+   36.72,
+   35.21,
+   35.405
   ],
   "CF": [
-   "2026-12-10",
-   117.15,
-   117.36,
-   114.42,
-   115.57
+   "2026-12-11",
+   112.43,
+   114.64,
+   106.51,
+   107.03
   ],
   "CFG": [
-   "2026-12-10",
-   57.39,
-   57.995,
-   55.715,
-   55.73
+   "2026-12-11",
+   55.31,
+   55.72,
+   54.69,
+   54.75
   ],
   "CFR": [
-   "2026-12-10",
-   133.62,
-   132.605,
-   128.53,
-   128.64
+   "2026-12-11",
+   127.78,
+   129.44,
+   126.69,
+   127.42
   ],
   "CG": [
-   "2026-12-10",
-   38.79,
-   39.025,
-   37.39,
-   37.45
+   "2026-12-11",
+   37.45,
+   38.345,
+   37.33,
+   37.35
   ],
   "CGNX": [
-   "2026-12-10",
-   47.87,
-   49.05,
-   46.23,
-   46.32
+   "2026-12-11",
+   46.61,
+   47.25,
+   45.97,
+   46.76
   ],
   "CHD": [
-   "2026-12-10",
-   110.91,
-   111.72,
-   110.34,
-   111.66
+   "2026-12-11",
+   111.45,
+   113.15,
+   111.435,
+   111.59
   ],
   "CHDN": [
-   "2026-12-10",
-   94.84,
-   95.25,
-   93.275,
-   94.21
+   "2026-12-11",
+   94.7,
+   94.7,
+   92.45,
+   92.5
   ],
   "CHE": [
-   "2026-12-10",
-   521.62,
-   525.0,
-   506.96,
-   520.5
+   "2026-12-11",
+   520.7,
+   523.95,
+   512.61,
+   519.6
   ],
   "CHH": [
-   "2026-12-10",
-   123.55,
-   124.045,
-   121.36,
-   121.48
+   "2026-12-11",
+   122.07,
+   126.3362,
+   122.89,
+   125.11
   ],
   "CHRD": [
-   "2026-12-10",
-   128.68,
-   129.18,
-   122.88,
-   123.93
+   "2026-12-11",
+   117.36,
+   118.54,
+   114.15,
+   114.24
   ],
   "CHRW": [
-   "2026-12-10",
-   145.015,
-   147.055,
-   137.975,
-   139.93
+   "2026-12-11",
+   140.1,
+   144.64,
+   139.89,
+   142.94
   ],
   "CHTR": [
-   "2026-12-10",
-   181.35,
-   183.33,
-   174.265,
-   174.56
+   "2026-12-11",
+   175.77,
+   181.74,
+   175.155,
+   175.76
   ],
   "CHWY": [
-   "2026-12-10",
-   26.6,
-   26.8799,
-   25.53,
-   25.78
+   "2026-12-11",
+   25.13,
+   27.21,
+   24.8,
+   26.72
   ],
   "CHYM": [
-   "2026-12-10",
-   36.235,
-   36.585,
-   33.08,
-   33.43
+   "2026-12-11",
+   33.43,
+   34.75,
+   33.205,
+   33.84
   ],
   "CI": [
-   "2026-12-10",
-   266.27,
-   268.44,
-   263.661,
-   265.29
+   "2026-12-11",
+   264.67,
+   265.61,
+   258.8,
+   258.95
   ],
   "CIEN": [
-   "2026-12-10",
-   247.0,
-   258.93,
-   227.4,
-   233.57
+   "2026-12-11",
+   232.1,
+   245.5899,
+   232.0,
+   243.01
   ],
   "CINF": [
-   "2026-12-10",
-   183.95,
-   184.68,
-   180.09,
-   180.66
+   "2026-12-11",
+   181.21,
+   181.21,
+   176.21,
+   176.46
   ],
   "CL": [
-   "2026-12-10",
-   98.55,
-   99.4682,
-   97.17,
-   98.18
+   "2026-12-11",
+   98.62,
+   99.6,
+   96.41,
+   96.65
   ],
   "CLF": [
-   "2026-12-10",
-   11.19,
-   11.425,
-   10.8105,
-   10.84
+   "2026-12-11",
+   10.98,
+   10.9942,
+   10.29,
+   10.42
   ],
   "CLH": [
-   "2026-12-10",
-   286.51,
-   287.85,
-   280.375,
-   280.59
+   "2026-12-11",
+   281.41,
+   287.16,
+   278.09,
+   282.44
   ],
   "CLX": [
-   "2026-12-10",
-   115.0,
-   115.08,
-   111.7195,
-   112.37
+   "2026-12-11",
+   113.81,
+   115.62,
+   112.5291,
+   113.39
   ],
   "CMC": [
-   "2026-12-10",
-   58.96,
-   59.3,
-   55.62,
-   55.77
+   "2026-12-11",
+   56.22,
+   56.49,
+   55.43,
+   55.46
   ],
   "CMCSA": [
-   "2026-12-10",
-   27.12,
-   27.13,
-   26.19,
-   26.28
+   "2026-12-11",
+   26.23,
+   26.91,
+   26.135,
+   26.38
   ],
   "CME": [
-   "2026-12-10",
-   321.175,
-   323.32,
-   319.58,
-   320.43
+   "2026-12-11",
+   318.53,
+   318.53,
+   314.38,
+   314.63
   ],
   "CMG": [
-   "2026-12-10",
-   40.23,
-   40.27,
-   39.035,
-   39.4
+   "2026-12-11",
+   40.33,
+   41.03,
+   39.935,
+   40.01
   ],
   "CMI": [
-   "2026-12-10",
-   431.38,
-   433.46,
-   420.24,
-   422.62
+   "2026-12-11",
+   423.05,
+   429.98,
+   421.705,
+   425.55
   ],
   "CMS": [
-   "2026-12-10",
-   70.11,
-   70.87,
-   69.69,
-   70.3
+   "2026-12-11",
+   70.58,
+   70.67,
+   69.18,
+   69.19
   ],
   "CNC": [
-   "2026-12-10",
-   64.11,
-   64.54,
-   61.3013,
-   61.85
+   "2026-12-11",
+   61.52,
+   62.355,
+   60.715,
+   60.89
   ],
   "CNH": [
-   "2026-12-10",
-   11.85,
-   11.995,
-   11.4,
-   11.42
+   "2026-12-11",
+   11.55,
+   11.8793,
+   11.52,
+   11.69
   ],
   "CNM": [
-   "2026-12-10",
-   39.12,
-   39.425,
-   37.84,
-   38.14
+   "2026-12-11",
+   38.38,
+   39.22,
+   38.39,
+   38.8
   ],
   "CNO": [
-   "2026-12-10",
-   54.54,
-   54.68,
-   51.605,
-   52.1
+   "2026-12-11",
+   51.55,
+   51.99,
+   50.475,
+   50.48
   ],
   "CNP": [
-   "2026-12-10",
-   41.39,
-   41.6,
-   41.12,
-   41.15
+   "2026-12-11",
+   41.47,
+   41.59,
+   39.53,
+   39.54
   ],
   "CNX": [
-   "2026-12-10",
-   35.88,
-   35.8,
-   34.82,
-   35.1
+   "2026-12-11",
+   34.45,
+   34.69,
+   33.17,
+   33.47
   ],
   "COF": [
-   "2026-12-10",
-   172.6,
-   174.23,
-   168.79,
-   170.0
+   "2026-12-11",
+   169.76,
+   173.1,
+   169.38,
+   169.67
   ],
   "COHR": [
-   "2026-12-10",
-   239.845,
-   253.5679,
-   236.6675,
-   239.19
+   "2026-12-11",
+   236.86,
+   259.41,
+   235.4532,
+   255.83
   ],
   "COIN": [
-   "2026-12-10",
-   104.422,
-   106.9599,
-   98.901,
-   100.59
+   "2026-12-11",
+   99.55,
+   100.415,
+   97.05,
+   97.53
   ],
   "COKE": [
-   "2026-12-10",
-   216.32,
-   216.47,
-   203.0,
-   206.99
+   "2026-12-11",
+   208.8,
+   212.74,
+   208.21,
+   208.21
   ],
   "COLB": [
-   "2026-12-10",
-   26.76,
-   26.93,
-   26.23,
-   26.24
+   "2026-12-11",
+   26.0,
+   26.25,
+   25.74,
+   25.77
   ],
   "COLM": [
-   "2026-12-10",
-   70.66,
-   70.7344,
-   69.52,
-   69.79
+   "2026-12-11",
+   69.82,
+   71.42,
+   69.79,
+   69.94
   ],
   "COO": [
-   "2026-12-10",
-   60.77,
-   61.02,
-   59.73,
-   60.52
+   "2026-12-11",
+   60.89,
+   62.1,
+   60.59,
+   60.74
   ],
   "COP": [
-   "2026-12-10",
-   136.62,
-   137.53,
-   134.82,
-   135.2
+   "2026-12-11",
+   129.04,
+   130.55,
+   127.51,
+   128.37
   ],
   "COR": [
-   "2026-12-10",
-   355.71,
-   359.14,
-   354.015,
-   358.71
+   "2026-12-11",
+   359.54,
+   364.97,
+   357.3125,
+   361.72
   ],
   "CORT": [
-   "2026-12-10",
-   72.48,
-   73.98,
-   68.745,
-   69.05
+   "2026-12-11",
+   76.565,
+   79.5,
+   72.65,
+   74.55
   ],
   "COST": [
-   "2026-12-10",
-   1074.34,
-   1082.9698,
-   1061.98,
-   1066.3199
+   "2026-12-11",
+   1072.01,
+   1072.9799,
+   1048.015,
+   1048.88
   ],
   "CPAY": [
-   "2026-12-10",
-   456.24,
-   460.665,
-   447.135,
-   447.43
+   "2026-12-11",
+   451.9,
+   449.07,
+   435.245,
+   436.07
   ],
   "CPRT": [
-   "2026-12-10",
-   30.305,
-   32.215,
-   30.255,
-   31.95
+   "2026-12-11",
+   31.84,
+   32.585,
+   31.77,
+   32.02
   ],
   "CPT": [
-   "2026-12-10",
-   96.76,
-   97.385,
-   95.9,
-   96.64
+   "2026-12-11",
+   97.14,
+   97.77,
+   96.58,
+   96.65
   ],
   "CR": [
-   "2026-12-10",
-   222.0,
-   223.03,
-   215.23,
-   215.37
+   "2026-12-11",
+   217.27,
+   222.07,
+   213.77,
+   219.09
   ],
   "CRBG": [
-   "2026-12-10",
-   33.26,
-   33.855,
-   30.965,
-   31.04
+   "2026-12-11",
+   30.83,
+   30.86,
+   29.44,
+   30.16
   ],
   "CRH": [
-   "2026-12-10",
-   94.31,
-   94.9899,
-   89.36,
-   89.52
+   "2026-12-11",
+   90.38,
+   92.815,
+   90.11,
+   90.43
   ],
   "CRL": [
-   "2026-12-10",
-   339.0,
-   341.0,
-   326.07,
-   327.65
+   "2026-12-11",
+   327.65,
+   331.38,
+   323.04,
+   326.71
   ],
   "CRM": [
-   "2026-12-10",
-   172.4,
-   174.43,
-   166.85,
-   169.42
+   "2026-12-11",
+   167.03,
+   168.6585,
+   163.75,
+   164.55
   ],
   "CROX": [
-   "2026-12-10",
-   152.82,
-   154.88,
-   150.0269,
-   153.67
+   "2026-12-11",
+   153.89,
+   158.46,
+   153.52,
+   153.76
   ],
   "CRS": [
-   "2026-12-10",
-   309.0,
-   313.52,
-   301.61,
-   302.23
+   "2026-12-11",
+   302.33,
+   318.41,
+   300.92,
+   312.26
   ],
   "CRUS": [
-   "2026-12-10",
-   103.71,
-   104.72,
-   102.32,
-   103.02
+   "2026-12-11",
+   103.97,
+   106.99,
+   103.11,
+   106.61
   ],
   "CRWD": [
-   "2026-12-10",
-   246.475,
-   249.87,
-   233.33,
-   234.57
+   "2026-12-11",
+   233.5325,
+   239.5,
+   229.75,
+   231.4
   ],
   "CSCO": [
-   "2026-12-10",
-   119.5,
-   121.24,
-   115.8892,
-   116.08
+   "2026-12-11",
+   115.245,
+   120.42,
+   114.66,
+   117.58
   ],
   "CSGP": [
-   "2026-12-10",
-   33.36,
-   33.555,
-   32.07,
-   32.17
+   "2026-12-11",
+   32.17,
+   32.96,
+   32.125,
+   32.58
   ],
   "CSL": [
-   "2026-12-10",
-   403.92,
-   409.89,
-   400.91,
-   401.03
+   "2026-12-11",
+   407.17,
+   422.23,
+   406.54,
+   414.63
   ],
   "CSX": [
-   "2026-12-10",
-   48.718,
-   49.38,
-   48.1501,
-   48.21
+   "2026-12-11",
+   48.15,
+   49.305,
+   47.83,
+   48.37
   ],
   "CTAS": [
-   "2026-12-10",
-   222.77,
-   223.365,
-   220.27,
-   220.3
+   "2026-12-11",
+   219.71,
+   224.24,
+   219.71,
+   223.09
   ],
   "CTRE": [
-   "2026-12-10",
-   38.48,
-   38.815,
-   38.25,
-   38.4
+   "2026-12-11",
+   38.36,
+   39.49,
+   38.345,
+   38.91
   ],
   "CTSH": [
-   "2026-12-10",
-   62.775,
-   63.8,
-   62.29,
-   62.67
+   "2026-12-11",
+   62.67,
+   63.51,
+   61.17,
+   61.42
   ],
   "CTVA": [
-   "2026-12-10",
-   7.98,
-   8.09,
+   "2026-12-11",
    7.75,
-   7.81
+   7.88,
+   7.58,
+   7.75
   ],
   "CUBE": [
-   "2026-12-10",
-   44.12,
-   44.28,
-   43.6825,
-   43.69
+   "2026-12-11",
+   43.72,
+   44.33,
+   43.69,
+   43.8
   ],
   "CUZ": [
-   "2026-12-10",
-   29.47,
-   29.81,
-   29.07,
-   29.11
+   "2026-12-11",
+   29.0,
+   29.74,
+   29.13,
+   29.47
   ],
   "CVLT": [
-   "2026-12-10",
-   173.06,
-   173.705,
-   168.085,
-   168.75
+   "2026-12-11",
+   167.69,
+   174.23,
+   165.22,
+   169.3
   ],
   "CVNA": [
-   "2026-12-10",
-   75.34,
-   77.095,
-   73.6113,
-   74.27
+   "2026-12-11",
+   76.27,
+   79.4,
+   76.08,
+   77.97
   ],
   "CVS": [
-   "2026-12-10",
-   83.4,
-   83.74,
-   81.945,
-   82.05
-  ],
-  "CVX": [
-   "2026-12-10",
-   212.27,
-   213.345,
-   209.68,
-   210.08
-  ],
-  "CW": [
-   "2026-12-10",
-   474.69,
-   480.36,
-   470.525,
-   472.2
-  ],
-  "CXT": [
-   "2026-12-10",
-   55.26,
-   56.78,
-   54.54,
-   54.54
-  ],
-  "CYTK": [
-   "2026-12-10",
-   52.5,
-   53.39,
-   52.07,
-   52.32
-  ],
-  "D": [
-   "2026-12-10",
-   66.75,
-   67.1,
-   65.42,
-   65.67
-  ],
-  "DAL": [
-   "2026-12-10",
-   80.97,
-   82.815,
-   80.06,
+   "2026-12-11",
+   81.89,
+   81.8478,
+   80.09,
    80.16
   ],
+  "CVX": [
+   "2026-12-11",
+   201.3,
+   202.155,
+   198.095,
+   198.47
+  ],
+  "CW": [
+   "2026-12-11",
+   473.11,
+   486.21,
+   471.74,
+   480.83
+  ],
+  "CXT": [
+   "2026-12-11",
+   54.73,
+   57.26,
+   54.88,
+   56.64
+  ],
+  "CYTK": [
+   "2026-12-11",
+   52.4,
+   52.61,
+   49.36,
+   49.64
+  ],
+  "D": [
+   "2026-12-11",
+   65.84,
+   65.8875,
+   63.62,
+   63.72
+  ],
+  "DAL": [
+   "2026-12-11",
+   83.5,
+   87.08,
+   83.06,
+   85.58
+  ],
   "DAR": [
-   "2026-12-10",
-   48.14,
-   49.11,
-   47.37,
-   48.66
+   "2026-12-11",
+   47.22,
+   47.62,
+   46.6,
+   47.06
   ],
   "DASH": [
-   "2026-12-10",
-   168.57,
-   171.73,
-   164.22,
-   166.38
+   "2026-12-11",
+   169.19,
+   175.21,
+   168.89,
+   172.37
   ],
   "DBX": [
-   "2026-12-10",
-   37.382,
-   38.07,
+   "2026-12-11",
    36.76,
-   37.05
+   37.33,
+   36.51,
+   36.56
   ],
   "DCI": [
-   "2026-12-10",
-   89.27,
-   89.17,
-   86.295,
-   86.33
+   "2026-12-11",
+   86.44,
+   88.41,
+   86.44,
+   87.74
   ],
   "DD": [
-   "2026-12-10",
-   157.01,
-   157.67,
-   151.93,
-   152.06
+   "2026-12-11",
+   153.19,
+   155.49,
+   152.89,
+   154.78
   ],
   "DDOG": [
-   "2026-12-10",
-   183.95,
-   188.6111,
-   174.14,
-   174.41
+   "2026-12-11",
+   170.6,
+   172.75,
+   163.21,
+   165.35
   ],
   "DE": [
-   "2026-12-10",
-   654.97,
-   659.14,
-   633.92,
-   634.52
+   "2026-12-11",
+   636.06,
+   641.4075,
+   627.64,
+   629.22
   ],
   "DECK": [
-   "2026-12-10",
-   75.63,
-   75.95,
-   74.125,
-   74.63
+   "2026-12-11",
+   75.12,
+   77.15,
+   75.1,
+   75.66
   ],
   "DELL": [
-   "2026-12-10",
-   347.98,
-   360.67,
-   328.9,
-   329.99
+   "2026-12-11",
+   302.225,
+   311.85,
+   295.01,
+   300.8
   ],
   "DG": [
-   "2026-12-10",
-   133.18,
-   136.0463,
-   133.05,
-   134.83
+   "2026-12-11",
+   136.8,
+   140.85,
+   136.86,
+   138.26
   ],
   "DGX": [
-   "2026-12-10",
-   269.13,
-   269.765,
-   264.34,
-   265.94
+   "2026-12-11",
+   266.73,
+   268.83,
+   264.39,
+   264.44
   ],
   "DHI": [
-   "2026-12-10",
-   145.66,
-   146.05,
-   142.46,
-   143.23
+   "2026-12-11",
+   145.5,
+   148.205,
+   143.67,
+   143.67
   ],
   "DHR": [
-   "2026-12-10",
-   228.73,
-   229.9204,
-   221.845,
-   222.15
+   "2026-12-11",
+   221.55,
+   223.58,
+   220.69,
+   222.37
   ],
   "DINO": [
-   "2026-12-10",
-   86.91,
-   87.91,
-   84.447,
-   86.16
+   "2026-12-11",
+   82.95,
+   83.73,
+   81.24,
+   82.0
   ],
   "DIS": [
-   "2026-12-10",
-   132.145,
-   133.25,
-   131.79,
-   132.41
+   "2026-12-11",
+   132.51,
+   133.74,
+   131.545,
+   131.7
   ],
   "DKS": [
-   "2026-12-10",
-   137.33,
-   138.1354,
-   130.05,
-   130.07
+   "2026-12-11",
+   129.93,
+   135.8,
+   130.0,
+   133.66
   ],
   "DLB": [
-   "2026-12-10",
-   54.85,
-   55.98,
-   54.86,
-   55.53
+   "2026-12-11",
+   55.78,
+   56.895,
+   54.89,
+   54.97
   ],
   "DLR": [
-   "2026-12-10",
-   168.75,
-   170.22,
-   161.72,
-   161.8
+   "2026-12-11",
+   161.74,
+   164.84,
+   160.85,
+   162.65
   ],
   "DLTR": [
-   "2026-12-10",
-   145.84,
-   147.03,
-   143.505,
-   144.59
+   "2026-12-11",
+   145.53,
+   150.67,
+   145.5,
+   147.88
   ],
   "DOC": [
-   "2026-12-10",
-   20.16,
-   20.255,
-   19.695,
-   19.72
+   "2026-12-11",
+   19.82,
+   20.37,
+   19.76,
+   20.04
   ],
   "DOCN": [
-   "2026-12-10",
-   79.55,
-   81.27,
-   75.12,
-   75.82
+   "2026-12-11",
+   75.17,
+   75.545,
+   72.525,
+   74.01
   ],
   "DOCS": [
-   "2026-12-10",
-   29.19,
-   29.61,
-   28.79,
-   29.23
+   "2026-12-11",
+   30.39,
+   30.865,
+   29.83,
+   30.37
   ],
   "DOCU": [
-   "2026-12-10",
-   83.53,
-   84.725,
-   82.12,
-   83.27
+   "2026-12-11",
+   82.86,
+   83.0,
+   81.77,
+   81.94
   ],
   "DOV": [
-   "2026-12-10",
-   205.07,
-   206.285,
-   195.46,
-   195.63
+   "2026-12-11",
+   195.01,
+   200.33,
+   193.7,
+   195.6
   ],
   "DOW": [
-   "2026-12-10",
-   28.02,
-   28.18,
-   26.96,
-   27.01
+   "2026-12-11",
+   26.55,
+   26.8604,
+   25.605,
+   25.61
   ],
   "DPZ": [
-   "2026-12-10",
-   369.87,
-   370.515,
-   362.85,
-   366.04
+   "2026-12-11",
+   368.0,
+   371.825,
+   367.22,
+   368.7
   ],
   "DRI": [
-   "2026-12-10",
-   233.52,
-   233.855,
-   230.54,
-   233.13
+   "2026-12-11",
+   233.84,
+   236.45,
+   231.79,
+   231.92
   ],
   "DT": [
-   "2026-12-10",
-   48.68,
-   49.47,
-   46.68,
-   46.68
+   "2026-12-11",
+   46.27,
+   46.89,
+   45.75,
+   45.93
   ],
   "DTE": [
-   "2026-12-10",
-   136.38,
-   137.055,
-   135.3593,
-   135.73
+   "2026-12-11",
+   135.96,
+   136.49,
+   131.975,
+   132.18
   ],
   "DTM": [
-   "2026-12-10",
-   120.55,
-   121.84,
-   118.09,
-   118.31
+   "2026-12-11",
+   117.3,
+   117.7,
+   113.92,
+   114.08
   ],
   "DUK": [
-   "2026-12-10",
-   129.3,
-   129.77,
-   128.585,
-   129.09
+   "2026-12-11",
+   129.53,
+   129.81,
+   126.72,
+   126.85
   ],
   "DUOL": [
-   "2026-12-10",
-   165.0,
-   167.5,
-   155.56,
-   157.59
+   "2026-12-11",
+   167.38,
+   170.99,
+   164.7,
+   166.38
   ],
   "DVA": [
-   "2026-12-10",
-   159.72,
-   161.23,
-   158.895,
-   160.49
+   "2026-12-11",
+   160.92,
+   162.2251,
+   160.18,
+   160.51
   ],
   "DVN": [
-   "2026-12-10",
-   43.43,
-   43.96,
-   42.9,
-   43.08
+   "2026-12-11",
+   41.37,
+   41.58,
+   40.64,
+   40.91
   ],
   "DXCM": [
-   "2026-12-10",
-   76.935,
-   77.395,
-   75.87,
-   76.08
+   "2026-12-11",
+   76.66,
+   78.07,
+   76.0716,
+   77.64
   ],
   "DY": [
-   "2026-12-10",
-   174.44,
-   178.205,
-   167.8592,
-   169.9
+   "2026-12-11",
+   171.62,
+   174.7099,
+   169.97,
+   172.73
   ],
   "EAT": [
-   "2026-12-10",
-   200.2,
-   206.965,
-   196.76,
-   206.26
+   "2026-12-11",
+   206.38,
+   216.1599,
+   207.0275,
+   214.76
   ],
   "EBAY": [
-   "2026-12-10",
-   106.44,
-   107.01,
-   100.575,
-   101.42
+   "2026-12-11",
+   104.435,
+   105.96,
+   102.74,
+   105.62
   ],
   "ECHO": [
-   "2026-12-10",
-   95.61,
-   97.67,
-   93.49,
-   94.19
+   "2026-12-11",
+   95.08,
+   95.945,
+   92.01,
+   94.14
   ],
   "ECL": [
-   "2026-12-10",
-   305.4,
-   308.0348,
-   299.45,
-   300.0
+   "2026-12-11",
+   302.52,
+   308.0,
+   300.7602,
+   303.04
   ],
   "ED": [
-   "2026-12-10",
-   118.34,
-   118.91,
-   117.44,
-   118.77
+   "2026-12-11",
+   118.94,
+   119.43,
+   116.395,
+   116.56
   ],
   "EEFT": [
-   "2026-12-10",
-   67.83,
-   69.56,
-   66.61,
-   67.07
+   "2026-12-11",
+   67.12,
+   68.47,
+   66.335,
+   67.91
   ],
   "EFX": [
-   "2026-12-10",
-   177.32,
-   179.53,
-   174.19,
-   174.22
+   "2026-12-11",
+   174.98,
+   178.4,
+   172.78,
+   175.83
   ],
   "EG": [
-   "2026-12-10",
-   409.82,
-   412.2525,
-   400.77,
-   402.44
+   "2026-12-11",
+   400.06,
+   401.095,
+   387.59,
+   388.3
   ],
   "EGP": [
-   "2026-12-10",
-   195.57,
-   195.27,
-   192.58,
-   192.58
+   "2026-12-11",
+   192.88,
+   195.93,
+   192.34,
+   192.53
   ],
   "EHC": [
-   "2026-12-10",
-   133.32,
-   134.215,
-   132.475,
-   134.03
+   "2026-12-11",
+   135.37,
+   136.05,
+   131.645,
+   132.02
   ],
   "EIX": [
-   "2026-12-10",
-   63.41,
-   63.7,
-   62.36,
-   62.57
+   "2026-12-11",
+   62.91,
+   63.25,
+   60.61,
+   60.62
   ],
   "EL": [
-   "2026-12-10",
-   110.94,
-   110.81,
-   106.845,
-   107.24
+   "2026-12-11",
+   107.66,
+   111.58,
+   107.03,
+   109.16
   ],
   "ELAN": [
-   "2026-12-10",
+   "2026-12-11",
    28.31,
-   28.49,
-   27.76,
-   28.03
+   28.67,
+   28.04,
+   28.11
   ],
   "ELF": [
-   "2026-12-10",
-   121.53,
-   122.135,
-   112.37,
-   113.82
+   "2026-12-11",
+   114.51,
+   119.24,
+   114.49,
+   114.96
   ],
   "ELS": [
-   "2026-12-10",
-   61.59,
-   62.355,
-   61.7,
-   61.87
+   "2026-12-11",
+   62.03,
+   62.935,
+   61.98,
+   62.27
   ],
   "ELV": [
-   "2026-12-10",
-   386.01,
-   387.055,
-   376.57,
-   377.63
+   "2026-12-11",
+   377.0,
+   379.5165,
+   368.92,
+   369.68
   ],
   "EME": [
-   "2026-12-10",
-   656.25,
-   662.195,
-   630.23,
-   631.23
+   "2026-12-11",
+   633.51,
+   644.2,
+   629.31,
+   639.48
   ],
   "EMR": [
-   "2026-12-10",
-   159.09,
-   159.63,
-   152.67,
-   152.84
+   "2026-12-11",
+   152.87,
+   155.285,
+   152.1,
+   154.38
   ],
   "ENS": [
-   "2026-12-10",
-   134.91,
-   137.9639,
-   130.37,
-   130.52
+   "2026-12-11",
+   130.99,
+   134.37,
+   131.4,
+   132.67
   ],
   "ENSG": [
-   "2026-12-10",
-   191.98,
-   193.11,
-   189.095,
-   192.82
+   "2026-12-11",
+   193.71,
+   196.75,
+   192.6,
+   196.19
   ],
   "ENTG": [
-   "2026-12-10",
-   143.09,
-   144.56,
-   134.38,
-   134.61
+   "2026-12-11",
+   136.14,
+   142.01,
+   132.47,
+   141.39
   ],
   "EOG": [
-   "2026-12-10",
-   149.49,
-   151.15,
-   147.29,
-   147.93
+   "2026-12-11",
+   140.74,
+   141.12,
+   138.91,
+   140.0
   ],
   "EPR": [
-   "2026-12-10",
-   60.5,
-   60.62,
-   59.6375,
-   59.73
+   "2026-12-11",
+   60.08,
+   60.625,
+   59.68,
+   59.7
   ],
   "EQH": [
-   "2026-12-10",
-   51.42,
-   52.27,
+   "2026-12-11",
    47.8,
-   47.95
+   47.7,
+   45.42,
+   46.6
   ],
   "EQIX": [
-   "2026-12-10",
-   1008.15,
-   1019.9,
-   977.7,
-   978.38
+   "2026-12-11",
+   987.65,
+   1002.07,
+   976.4,
+   985.81
   ],
   "EQT": [
-   "2026-12-10",
-   51.0,
-   51.3361,
-   49.9,
-   50.93
+   "2026-12-11",
+   50.3,
+   50.89,
+   48.92,
+   49.23
   ],
   "ERIE": [
-   "2026-12-10",
-   274.1,
-   274.1,
-   263.44,
-   268.43
+   "2026-12-11",
+   272.46,
+   275.04,
+   267.53,
+   267.88
   ],
   "ES": [
-   "2026-12-10",
-   70.78,
-   71.03,
-   70.12,
-   70.36
+   "2026-12-11",
+   70.7,
+   70.81,
+   68.99,
+   69.04
   ],
   "ESAB": [
-   "2026-12-10",
-   77.75,
-   78.48,
-   73.685,
-   74.59
+   "2026-12-11",
+   75.35,
+   80.29,
+   75.2,
+   77.08
   ],
   "ESNT": [
-   "2026-12-10",
-   62.73,
-   63.37,
-   62.4388,
-   62.77
+   "2026-12-11",
+   62.58,
+   63.35,
+   62.365,
+   62.56
   ],
   "ESS": [
-   "2026-12-10",
-   269.53,
-   271.44,
-   267.07,
-   268.65
+   "2026-12-11",
+   269.09,
+   271.885,
+   268.12,
+   268.45
   ],
   "ETN": [
-   "2026-12-10",
-   331.22,
-   335.13,
-   319.57,
-   319.93
+   "2026-12-11",
+   320.72,
+   324.42,
+   318.77,
+   320.37
   ],
   "ETR": [
-   "2026-12-10",
-   106.12,
-   107.369,
-   104.485,
-   104.49
+   "2026-12-11",
+   104.8,
+   104.72,
+   100.195,
+   100.44
   ],
   "EVR": [
-   "2026-12-10",
-   281.67,
-   286.86,
-   273.54,
-   274.06
+   "2026-12-11",
+   273.0,
+   281.0,
+   271.13,
+   275.44
   ],
   "EVRG": [
-   "2026-12-10",
-   85.43,
-   85.77,
-   83.33,
-   83.56
+   "2026-12-11",
+   83.85,
+   84.11,
+   81.33,
+   81.48
   ],
   "EW": [
-   "2026-12-10",
-   105.16,
-   106.06,
-   104.92,
-   105.06
+   "2026-12-11",
+   105.43,
+   106.73,
+   105.25,
+   105.83
   ],
   "EWBC": [
-   "2026-12-10",
-   116.06,
-   117.15,
-   113.1,
-   113.31
+   "2026-12-11",
+   112.76,
+   113.61,
+   111.14,
+   111.2
   ],
   "EXC": [
-   "2026-12-10",
-   45.05,
-   45.11,
-   44.41,
-   44.44
+   "2026-12-11",
+   44.69,
+   44.73,
+   43.58,
+   43.6
   ],
   "EXE": [
-   "2026-12-10",
-   85.005,
-   85.61,
-   83.335,
-   84.66
+   "2026-12-11",
+   83.27,
+   84.4,
+   81.39,
+   81.61
   ],
   "EXEL": [
-   "2026-12-10",
-   68.86,
-   69.4113,
-   67.82,
-   68.49
+   "2026-12-11",
+   68.53,
+   69.19,
+   67.44,
+   67.78
   ],
   "EXLS": [
-   "2026-12-10",
-   45.08,
-   45.255,
-   44.565,
-   44.63
+   "2026-12-11",
+   44.5,
+   44.82,
+   44.01,
+   44.25
   ],
   "EXP": [
-   "2026-12-10",
-   184.22,
-   184.4425,
-   179.14,
-   179.76
+   "2026-12-11",
+   181.33,
+   188.6692,
+   182.43,
+   182.63
   ],
   "EXPD": [
-   "2026-12-10",
-   202.54,
-   202.91,
-   199.24,
-   200.59
+   "2026-12-11",
+   199.45,
+   203.17,
+   199.0201,
+   201.22
   ],
   "EXPE": [
-   "2026-12-10",
-   258.98,
-   260.27,
-   247.11,
-   248.29
+   "2026-12-11",
+   252.44,
+   258.67,
+   250.04,
+   256.17
   ],
   "EXPO": [
-   "2026-12-10",
-   93.04,
-   93.375,
-   91.72,
-   91.9
+   "2026-12-11",
+   91.49,
+   93.895,
+   90.54,
+   93.28
   ],
   "EXR": [
-   "2026-12-10",
-   158.96,
-   159.585,
-   157.535,
+   "2026-12-11",
+   158.12,
+   159.325,
+   157.52,
    157.63
   ],
   "F": [
-   "2026-12-10",
-   11.46,
-   11.56,
-   11.31,
-   11.41
+   "2026-12-11",
+   11.51,
+   11.89,
+   11.49,
+   11.67
   ],
   "FAF": [
-   "2026-12-10",
-   60.13,
-   60.375,
-   58.86,
-   60.23
+   "2026-12-11",
+   60.14,
+   60.455,
+   58.52,
+   58.65
   ],
   "FANG": [
-   "2026-12-10",
-   182.37,
-   183.16,
-   179.8,
-   180.5
+   "2026-12-11",
+   173.32,
+   173.56,
+   169.89,
+   170.04
   ],
   "FAST": [
-   "2026-12-10",
-   52.99,
-   53.195,
-   51.61,
-   51.69
+   "2026-12-11",
+   51.88,
+   52.705,
+   51.71,
+   52.41
   ],
   "FBIN": [
-   "2026-12-10",
-   48.15,
-   48.48,
-   46.38,
-   46.57
+   "2026-12-11",
+   47.09,
+   48.96,
+   46.99,
+   47.79
   ],
   "FCFS": [
-   "2026-12-10",
-   173.13,
-   175.93,
-   171.25,
-   173.0
+   "2026-12-11",
+   173.82,
+   181.33,
+   173.55,
+   180.63
   ],
   "FCN": [
-   "2026-12-10",
-   212.76,
-   214.22,
-   211.41,
-   211.93
+   "2026-12-11",
+   211.48,
+   214.47,
+   210.94,
+   212.06
   ],
   "FCX": [
-   "2026-12-10",
-   53.22,
-   53.64,
-   51.155,
-   51.36
+   "2026-12-11",
+   52.09,
+   52.09,
+   49.97,
+   51.04
   ],
   "FDS": [
-   "2026-12-10",
-   327.69,
-   330.88,
-   315.56,
-   315.58
+   "2026-12-11",
+   315.0,
+   315.5,
+   307.47,
+   308.14
   ],
   "FDX": [
-   "2026-12-10",
-   302.37,
-   303.805,
-   296.89,
-   300.02
+   "2026-12-11",
+   298.73,
+   302.4599,
+   296.914,
+   297.66
   ],
   "FDXF": [
-   "2026-12-10",
-   121.23,
-   121.785,
-   117.4,
-   117.9
+   "2026-12-11",
+   118.0,
+   121.4,
+   114.71,
+   121.21
   ],
   "FE": [
-   "2026-12-10",
-   46.22,
-   46.32,
-   45.47,
-   45.57
+   "2026-12-11",
+   45.71,
+   45.97,
+   44.63,
+   44.64
   ],
   "FERG": [
-   "2026-12-10",
-   255.91,
-   256.68,
-   243.9,
-   244.35
+   "2026-12-11",
+   245.88,
+   251.62,
+   245.51,
+   248.33
   ],
   "FFIN": [
-   "2026-12-10",
-   26.9,
-   27.19,
-   26.805,
-   26.845
+   "2026-12-11",
+   26.75,
+   26.965,
+   26.54,
+   26.58
   ],
   "FFIV": [
-   "2026-12-10",
-   400.29,
-   406.495,
-   386.08,
-   387.27
+   "2026-12-11",
+   386.125,
+   408.16,
+   385.63,
+   398.95
   ],
   "FHI": [
-   "2026-12-10",
-   60.62,
-   61.76,
-   59.72,
-   59.82
+   "2026-12-11",
+   59.61,
+   60.95,
+   59.47,
+   60.52
   ],
   "FHN": [
-   "2026-12-10",
-   21.32,
-   21.645,
-   20.83,
-   20.83
+   "2026-12-11",
+   20.59,
+   20.6,
+   20.215,
+   20.24
   ],
   "FICO": [
-   "2026-12-10",
-   628.11,
-   639.23,
-   607.0,
-   624.11
+   "2026-12-11",
+   620.57,
+   629.49,
+   611.01,
+   611.59
   ],
   "FIS": [
-   "2026-12-10",
-   24.55,
-   24.51,
-   23.31,
-   23.32
+   "2026-12-11",
+   23.3,
+   23.44,
+   22.9,
+   22.91
   ],
   "FISV": [
-   "2026-12-10",
-   51.125,
-   51.88,
-   48.74,
-   48.78
+   "2026-12-11",
+   48.76,
+   48.89,
+   47.92,
+   48.66
   ],
   "FITB": [
-   "2026-12-10",
-   48.42,
-   48.945,
-   47.01,
-   47.05
+   "2026-12-11",
+   46.8,
+   47.18,
+   46.24,
+   46.32
   ],
   "FIVE": [
-   "2026-12-10",
-   196.55,
-   204.2,
-   191.65,
-   192.16
+   "2026-12-11",
+   191.81,
+   195.76,
+   189.71,
+   192.58
   ],
   "FIX": [
-   "2026-12-10",
-   1131.15,
-   1140.36,
-   1076.38,
-   1078.59
+   "2026-12-11",
+   1078.99,
+   1104.2069,
+   1066.22,
+   1098.47
   ],
   "FLEX": [
-   "2026-12-10",
-   69.7,
-   72.0,
-   66.46,
-   66.63
+   "2026-12-11",
+   67.84,
+   71.98,
+   67.766,
+   70.91
   ],
   "FLG": [
-   "2026-12-10",
-   9.43,
-   9.665,
-   9.31,
-   9.34
+   "2026-12-11",
+   9.36,
+   9.4,
+   9.12,
+   9.13
   ],
   "FLR": [
-   "2026-12-10",
-   50.7,
-   50.82,
-   48.01,
-   48.12
+   "2026-12-11",
+   48.42,
+   49.845,
+   47.735,
+   49.78
   ],
   "FLS": [
-   "2026-12-10",
-   84.77,
-   85.285,
-   81.01,
-   81.01
+   "2026-12-11",
+   81.59,
+   82.21,
+   80.46,
+   81.11
   ],
   "FN": [
-   "2026-12-10",
-   328.04,
-   338.2175,
-   322.44,
-   325.8
+   "2026-12-11",
+   324.51,
+   339.145,
+   320.455,
+   332.9
   ],
   "FNB": [
-   "2026-12-10",
-   15.81,
-   15.95,
-   15.51,
-   15.54
+   "2026-12-11",
+   15.44,
+   15.635,
+   15.265,
+   15.34
   ],
   "FND": [
-   "2026-12-10",
-   47.64,
-   47.84,
-   45.75,
-   46.21
+   "2026-12-11",
+   47.27,
+   48.84,
+   47.02,
+   47.22
   ],
   "FNF": [
-   "2026-12-10",
-   42.42,
-   42.625,
-   41.61,
-   42.07
+   "2026-12-11",
+   42.04,
+   42.39,
+   41.26,
+   41.28
   ],
   "FORM": [
-   "2026-12-10",
-   76.03,
-   78.0,
-   72.69,
-   72.8
+   "2026-12-11",
+   73.78,
+   77.025,
+   72.6201,
+   76.67
   ],
   "FOUR": [
-   "2026-12-10",
-   40.81,
-   41.295,
-   39.75,
-   39.9
+   "2026-12-11",
+   40.0,
+   40.88,
+   39.1172,
+   40.19
   ],
   "FOX": [
-   "2026-12-10",
-   63.45,
-   64.23,
-   62.87,
-   63.46
+   "2026-12-11",
+   63.5,
+   63.91,
+   62.93,
+   63.19
   ],
   "FOXA": [
-   "2026-12-10",
-   70.55,
-   71.785,
-   70.21,
-   70.79
+   "2026-12-11",
+   70.63,
+   71.4999,
+   70.24,
+   70.47
   ],
   "FR": [
-   "2026-12-10",
-   54.57,
-   54.94,
-   53.65,
-   53.65
+   "2026-12-11",
+   53.75,
+   54.98,
+   53.55,
+   53.91
   ],
   "FRT": [
-   "2026-12-10",
-   111.5,
-   111.8999,
-   110.13,
-   110.27
+   "2026-12-11",
+   110.41,
+   111.23,
+   109.585,
+   109.67
   ],
   "FSLR": [
-   "2026-12-10",
-   143.66,
-   147.025,
-   140.52,
-   140.74
+   "2026-12-11",
+   141.65,
+   144.8,
+   140.4,
+   144.56
   ],
   "FTI": [
-   "2026-12-10",
-   62.57,
-   62.765,
-   60.295,
-   60.38
+   "2026-12-11",
+   58.76,
+   59.125,
+   57.54,
+   58.0
   ],
   "FTNT": [
-   "2026-12-10",
-   179.93,
-   181.115,
-   170.49,
-   171.39
+   "2026-12-11",
+   169.62,
+   181.94,
+   169.04,
+   173.11
   ],
   "FTV": [
-   "2026-12-10",
-   66.15,
-   66.98,
-   63.64,
-   63.95
+   "2026-12-11",
+   63.96,
+   64.94,
+   63.63,
+   63.91
   ],
   "G": [
-   "2026-12-10",
-   44.72,
-   45.01,
-   44.135,
-   44.35
+   "2026-12-11",
+   44.09,
+   44.5917,
+   43.68,
+   43.99
   ],
   "GAP": [
-   "2026-12-10",
-   20.08,
-   20.16,
-   19.7225,
-   19.87
+   "2026-12-11",
+   20.04,
+   20.62,
+   20.03,
+   20.25
   ],
   "GATX": [
-   "2026-12-10",
-   189.65,
-   192.05,
-   184.4,
-   184.41
+   "2026-12-11",
+   185.12,
+   189.205,
+   185.105,
+   185.78
   ],
   "GBCI": [
-   "2026-12-10",
-   41.77,
-   42.14,
-   41.36,
-   41.42
+   "2026-12-11",
+   41.04,
+   41.38,
+   40.12,
+   40.16
   ],
   "GD": [
-   "2026-12-10",
-   377.93,
-   378.84,
-   374.96,
-   377.08
+   "2026-12-11",
+   375.63,
+   377.0781,
+   371.35,
+   372.24
   ],
   "GDDY": [
-   "2026-12-10",
-   100.16,
-   103.905,
-   99.01,
-   99.5
+   "2026-12-11",
+   99.62,
+   103.6599,
+   99.12,
+   102.85
   ],
   "GE": [
-   "2026-12-10",
-   341.86,
-   343.9,
-   334.71,
-   335.0
+   "2026-12-11",
+   341.0,
+   349.15,
+   340.005,
+   346.19
   ],
   "GEF": [
-   "2026-12-10",
-   64.6,
-   65.26,
-   62.61,
-   62.69
+   "2026-12-11",
+   63.46,
+   65.46,
+   62.58,
+   62.6
   ],
   "GEHC": [
-   "2026-12-10",
-   79.4,
-   79.74,
-   77.54,
-   77.84
+   "2026-12-11",
+   78.0,
+   79.07,
+   77.84,
+   78.41
   ],
   "GEN": [
-   "2026-12-10",
-   32.4,
-   32.735,
-   31.76,
-   31.83
+   "2026-12-11",
+   31.71,
+   32.43,
+   31.31,
+   31.32
   ],
   "GEV": [
-   "2026-12-10",
-   721.89,
-   738.265,
-   689.91,
-   691.76
+   "2026-12-11",
+   691.39,
+   700.88,
+   681.8,
+   684.93
   ],
   "GGG": [
-   "2026-12-10",
-   70.8,
-   71.16,
-   69.44,
-   69.52
+   "2026-12-11",
+   69.67,
+   71.04,
+   69.885,
+   70.21
   ],
   "GHC": [
-   "2026-12-10",
-   1215.0,
-   1214.98,
-   1175.01,
-   1187.4399
+   "2026-12-11",
+   1185.27,
+   1204.33,
+   1179.63,
+   1194.86
   ],
   "GILD": [
-   "2026-12-10",
-   169.91,
-   170.55,
-   168.78,
-   169.39
+   "2026-12-11",
+   168.73,
+   170.295,
+   166.09,
+   166.23
   ],
   "GIS": [
-   "2026-12-10",
-   31.8,
-   31.935,
-   31.2,
-   31.91
+   "2026-12-11",
+   31.9,
+   32.6,
+   31.525,
+   31.54
   ],
   "GKOS": [
-   "2026-12-10",
-   260.77,
-   268.69,
-   253.44,
-   254.74
+   "2026-12-11",
+   250.92,
+   265.135,
+   248.64,
+   255.85
   ],
   "GL": [
-   "2026-12-10",
-   152.73,
-   154.06,
-   147.48,
-   147.82
+   "2026-12-11",
+   146.74,
+   149.9375,
+   144.04,
+   147.35
   ],
   "GLPI": [
-   "2026-12-10",
-   37.0,
-   37.2,
-   36.46,
-   36.47
+   "2026-12-11",
+   36.69,
+   37.5683,
+   36.64,
+   36.93
   ],
   "GLW": [
-   "2026-12-10",
-   106.26,
-   108.05,
-   100.04,
-   101.04
+   "2026-12-11",
+   100.62,
+   103.41,
+   99.24,
+   101.88
   ],
   "GM": [
-   "2026-12-10",
-   82.08,
-   82.37,
-   80.77,
-   81.73
+   "2026-12-11",
+   82.12,
+   85.785,
+   81.5822,
+   84.13
   ],
   "GME": [
-   "2026-12-10",
-   25.3,
-   25.56,
-   24.83,
-   25.23
+   "2026-12-11",
+   21.67,
+   22.98,
+   20.745,
+   20.8
   ],
   "GMED": [
-   "2026-12-10",
-   74.48,
-   75.25,
-   72.58,
-   73.57
+   "2026-12-11",
+   74.43,
+   78.205,
+   74.26,
+   78.14
   ],
   "GNRC": [
-   "2026-12-10",
-   217.03,
-   216.78,
-   202.27,
-   203.26
+   "2026-12-11",
+   204.87,
+   209.88,
+   203.51,
+   205.56
   ],
   "GNTX": [
-   "2026-12-10",
-   19.68,
-   19.92,
-   19.6,
-   19.62
+   "2026-12-11",
+   19.735,
+   20.305,
+   19.735,
+   20.06
   ],
   "GOOG": [
-   "2026-12-10",
-   275.385,
-   278.45,
-   267.1034,
-   268.34
+   "2026-12-11",
+   262.97,
+   266.09,
+   259.08,
+   264.8
   ],
   "GOOGL": [
-   "2026-12-10",
-   279.425,
-   282.29,
-   270.56,
-   271.98
+   "2026-12-11",
+   266.02,
+   269.72,
+   262.07,
+   268.85
   ],
   "GPC": [
-   "2026-12-10",
-   125.39,
-   126.62,
-   122.49,
-   123.41
+   "2026-12-11",
+   124.46,
+   126.23,
+   121.42,
+   121.91
   ],
   "GPK": [
-   "2026-12-10",
-   10.99,
-   11.066,
-   10.545,
-   10.57
+   "2026-12-11",
+   10.7,
+   11.165,
+   10.66,
+   10.85
   ],
   "GPN": [
-   "2026-12-10",
-   90.66,
-   90.97,
-   86.4,
-   86.48
+   "2026-12-11",
+   86.7,
+   88.5,
+   86.218,
+   86.78
   ],
   "GRMN": [
-   "2026-12-10",
-   285.18,
-   287.98,
-   277.82,
-   277.92
+   "2026-12-11",
+   278.32,
+   280.45,
+   274.55,
+   275.48
   ],
   "GS": [
-   "2026-12-10",
-   803.5,
-   824.59,
-   790.08,
-   790.64
+   "2026-12-11",
+   788.0,
+   804.65,
+   786.11,
+   792.53
   ],
   "GWRE": [
-   "2026-12-10",
-   133.0,
-   135.99,
-   130.53,
-   132.5
+   "2026-12-11",
+   132.5,
+   135.01,
+   129.9275,
+   129.96
   ],
   "GWW": [
-   "2026-12-10",
-   1448.03,
-   1459.5699,
-   1424.0701,
-   1428.65
+   "2026-12-11",
+   1429.49,
+   1443.0551,
+   1417.9399,
+   1425.41
   ],
   "GXO": [
-   "2026-12-10",
-   57.71,
-   57.895,
-   56.045,
-   56.16
+   "2026-12-11",
+   56.25,
+   57.465,
+   56.09,
+   56.58
   ],
   "H": [
-   "2026-12-10",
-   194.43,
-   195.13,
-   191.01,
-   191.09
+   "2026-12-11",
+   192.17,
+   196.615,
+   191.74,
+   191.77
   ],
   "HAE": [
-   "2026-12-10",
-   125.16,
-   125.77,
-   124.505,
-   124.96
+   "2026-12-11",
+   125.65,
+   127.02,
+   124.675,
+   125.48
   ],
   "HAL": [
-   "2026-12-10",
-   31.23,
-   31.36,
-   30.1775,
-   30.23
+   "2026-12-11",
+   29.03,
+   29.1225,
+   27.815,
+   27.82
   ],
   "HALO": [
-   "2026-12-10",
-   101.31,
-   102.25,
-   100.02,
-   100.88
+   "2026-12-11",
+   101.02,
+   102.9,
+   100.2,
+   100.24
   ],
   "HAS": [
-   "2026-12-10",
-   119.63,
-   120.1,
-   116.655,
-   117.33
+   "2026-12-11",
+   117.695,
+   120.39,
+   117.6703,
+   118.85
   ],
   "HBAN": [
-   "2026-12-10",
-   13.92,
-   14.01,
-   13.52,
-   13.54
+   "2026-12-11",
+   13.03,
+   13.325,
+   12.59,
+   12.64
   ],
   "HCA": [
-   "2026-12-10",
-   471.46,
-   478.3924,
-   470.0,
-   477.13
+   "2026-12-11",
+   479.86,
+   485.27,
+   478.0,
+   481.3
   ],
   "HD": [
-   "2026-12-10",
-   349.25,
-   349.25,
-   342.0,
-   345.15
+   "2026-12-11",
+   347.86,
+   351.475,
+   345.725,
+   346.02
   ],
   "HGV": [
-   "2026-12-10",
-   43.96,
-   44.21,
-   43.18,
-   43.31
+   "2026-12-11",
+   43.71,
+   44.075,
+   42.88,
+   42.94
   ],
   "HIG": [
-   "2026-12-10",
-   131.58,
-   132.6951,
-   129.3,
-   130.17
+   "2026-12-11",
+   129.59,
+   129.73,
+   125.81,
+   126.02
   ],
   "HII": [
-   "2026-12-10",
-   306.32,
-   310.985,
-   304.05,
-   309.38
+   "2026-12-11",
+   310.07,
+   313.1,
+   306.57,
+   308.67
   ],
   "HIMS": [
-   "2026-12-10",
-   13.92,
-   14.18,
-   13.1605,
-   13.32
+   "2026-12-11",
+   13.31,
+   13.4,
+   12.89,
+   12.91
   ],
   "HL": [
-   "2026-12-10",
-   13.01,
-   13.09,
-   12.31,
-   12.33
+   "2026-12-11",
+   12.53,
+   12.54,
+   11.925,
+   12.14
   ],
   "HLI": [
-   "2026-12-10",
-   133.01,
-   135.225,
-   128.775,
-   128.82
+   "2026-12-11",
+   129.16,
+   134.52,
+   128.8757,
+   131.72
   ],
   "HLNE": [
-   "2026-12-10",
-   80.55,
-   82.155,
-   76.79,
-   77.16
+   "2026-12-11",
+   77.16,
+   79.74,
+   76.96,
+   77.48
   ],
   "HLT": [
-   "2026-12-10",
-   368.51,
-   370.54,
-   365.155,
-   365.64
+   "2026-12-11",
+   366.38,
+   371.37,
+   364.86,
+   365.18
   ],
   "HOG": [
-   "2026-12-10",
-   31.35,
-   31.825,
-   30.575,
-   30.88
+   "2026-12-11",
+   30.61,
+   30.88,
+   29.73,
+   29.75
   ],
   "HOMB": [
-   "2026-12-10",
-   26.96,
-   27.18,
-   26.61,
-   26.65
+   "2026-12-11",
+   26.49,
+   26.68,
+   26.26,
+   26.31
   ],
   "HON": [
-   "2026-12-10",
-   232.29,
-   233.42,
-   227.065,
-   227.16
+   "2026-12-11",
+   228.08,
+   231.95,
+   227.69,
+   227.76
   ],
   "HONA": [
-   "2026-12-10",
-   168.36,
-   169.79,
-   163.12,
-   163.62
+   "2026-12-11",
+   161.0,
+   166.94,
+   160.35,
+   162.01
   ],
   "HOOD": [
-   "2026-12-10",
-   73.025,
-   75.3,
-   69.0801,
-   69.2
+   "2026-12-11",
+   67.69,
+   68.69,
+   66.48,
+   67.13
   ],
   "HPE": [
-   "2026-12-10",
-   46.27,
-   47.65,
-   43.64,
-   43.76
+   "2026-12-11",
+   42.29,
+   43.235,
+   41.5301,
+   42.14
   ],
   "HPQ": [
-   "2026-12-10",
-   30.66,
-   30.77,
-   29.03,
-   29.35
+   "2026-12-11",
+   29.09,
+   29.34,
+   28.2831,
+   28.39
   ],
   "HQY": [
-   "2026-12-10",
-   99.63,
-   100.73,
-   97.41,
-   99.39
+   "2026-12-11",
+   99.0,
+   99.3,
+   96.56,
+   96.89
   ],
   "HR": [
-   "2026-12-10",
-   20.54,
-   20.6406,
-   20.385,
-   20.41
+   "2026-12-11",
+   20.41,
+   20.765,
+   20.31,
+   20.4
   ],
   "HRB": [
-   "2026-12-10",
-   51.65,
-   51.98,
-   49.5401,
-   49.72
+   "2026-12-11",
+   50.13,
+   50.195,
+   48.525,
+   48.62
   ],
   "HRL": [
-   "2026-12-10",
-   19.345,
-   19.36,
-   18.905,
-   19.06
+   "2026-12-11",
+   19.14,
+   19.425,
+   18.59,
+   18.62
   ],
   "HSIC": [
-   "2026-12-10",
+   "2026-12-11",
    85.1,
-   85.635,
-   84.47,
-   84.92
+   87.42,
+   85.1,
+   86.68
   ],
   "HST": [
-   "2026-12-10",
-   25.47,
-   25.555,
-   25.13,
-   25.28
+   "2026-12-11",
+   25.29,
+   25.49,
+   24.981,
+   25.06
   ],
   "HSY": [
-   "2026-12-10",
-   176.75,
-   178.71,
-   174.22,
-   178.69
+   "2026-12-11",
+   180.05,
+   183.43,
+   178.215,
+   179.65
   ],
   "HUBB": [
-   "2026-12-10",
-   434.52,
-   437.5807,
-   418.07,
-   418.48
+   "2026-12-11",
+   419.59,
+   433.6,
+   418.52,
+   429.44
   ],
   "HUBS": [
-   "2026-12-10",
-   175.91,
-   179.57,
-   171.74,
-   173.48
+   "2026-12-11",
+   171.0,
+   174.28,
+   166.71,
+   167.28
   ],
   "HUM": [
-   "2026-12-10",
-   428.19,
-   436.5,
-   415.0128,
-   425.25
+   "2026-12-11",
+   425.08,
+   427.385,
+   410.61,
+   414.77
   ],
   "HWC": [
-   "2026-12-10",
-   54.94,
-   55.3,
-   53.77,
-   53.82
+   "2026-12-11",
+   53.37,
+   53.605,
+   52.44,
+   52.5
   ],
   "HWM": [
-   "2026-12-10",
-   230.73,
-   232.015,
-   221.69,
-   222.01
+   "2026-12-11",
+   226.28,
+   236.31,
+   226.14,
+   234.27
   ],
   "HXL": [
-   "2026-12-10",
-   77.97,
-   78.19,
-   75.07,
-   75.13
+   "2026-12-11",
+   74.73,
+   77.2,
+   73.13,
+   75.98
   ],
   "HZN": [
-   "2026-12-10",
-   78.1,
-   78.37,
-   76.965,
-   77.15
+   "2026-12-11",
+   77.39,
+   77.73,
+   75.78,
+   77.45
   ],
   "IBKR": [
-   "2026-12-10",
-   78.64,
-   80.275,
-   76.86,
-   77.33
+   "2026-12-11",
+   76.78,
+   77.77,
+   76.08,
+   77.12
   ],
   "IBM": [
-   "2026-12-10",
-   286.09,
-   289.66,
-   273.38,
-   278.38
+   "2026-12-11",
+   280.31,
+   282.735,
+   272.4015,
+   275.3
   ],
   "IBOC": [
-   "2026-12-10",
-   59.89,
-   61.235,
-   59.13,
-   59.13
+   "2026-12-11",
+   59.0,
+   59.85,
+   58.205,
+   58.95
   ],
   "ICE": [
-   "2026-12-10",
-   182.99,
-   183.83,
-   180.64,
-   181.1
+   "2026-12-11",
+   180.3,
+   181.4325,
+   179.75,
+   180.04
   ],
   "IDA": [
-   "2026-12-10",
-   140.05,
-   140.54,
-   138.38,
-   138.38
+   "2026-12-11",
+   139.17,
+   139.135,
+   134.25,
+   134.34
   ],
   "IDCC": [
-   "2026-12-10",
-   261.03,
-   267.09,
-   257.0,
-   259.04
+   "2026-12-11",
+   260.63,
+   262.72,
+   256.51,
+   260.0
   ],
   "IDXX": [
-   "2026-12-10",
-   709.47,
-   712.835,
-   701.8801,
-   707.59
+   "2026-12-11",
+   710.24,
+   718.7357,
+   708.765,
+   710.58
   ],
   "IESC": [
-   "2026-12-10",
-   186.85,
-   189.575,
-   177.92,
-   178.05
+   "2026-12-11",
+   180.37,
+   182.21,
+   172.5,
+   175.86
   ],
   "IEX": [
-   "2026-12-10",
-   231.98,
-   232.49,
-   223.45,
-   223.53
+   "2026-12-11",
+   223.28,
+   227.29,
+   223.75,
+   226.04
   ],
   "IFF": [
-   "2026-12-10",
-   81.83,
-   82.025,
-   80.54,
-   81.13
+   "2026-12-11",
+   81.48,
+   83.21,
+   80.96,
+   81.7
   ],
   "ILMN": [
-   "2026-12-10",
-   209.32,
-   211.035,
-   201.14,
-   201.6
+   "2026-12-11",
+   200.52,
+   203.92,
+   196.36,
+   198.65
   ],
   "INCY": [
-   "2026-12-10",
-   117.98,
-   118.05,
-   115.6408,
-   116.45
+   "2026-12-11",
+   116.59,
+   117.55,
+   115.95,
+   116.58
   ],
   "INGR": [
-   "2026-12-10",
-   86.8,
-   88.42,
-   85.15,
-   85.61
+   "2026-12-11",
+   85.85,
+   86.83,
+   85.63,
+   85.66
   ],
   "INTC": [
-   "2026-12-10",
-   55.76,
-   56.99,
-   53.195,
-   53.28
+   "2026-12-11",
+   53.67,
+   55.22,
+   52.9,
+   54.65
   ],
   "INTU": [
-   "2026-12-10",
-   279.91,
-   282.94,
-   272.5126,
-   279.31
+   "2026-12-11",
+   274.98,
+   281.6,
+   274.02,
+   277.49
   ],
   "INVH": [
-   "2026-12-10",
-   27.04,
-   27.2178,
-   26.815,
-   26.99
+   "2026-12-11",
+   27.23,
+   27.505,
+   27.05,
+   27.24
   ],
   "IP": [
-   "2026-12-10",
-   30.64,
-   30.822,
-   29.49,
-   29.52
+   "2026-12-11",
+   30.03,
+   30.94,
+   29.915,
+   30.31
   ],
   "IPGP": [
-   "2026-12-10",
-   66.38,
-   67.97,
-   65.755,
-   66.74
+   "2026-12-11",
+   67.08,
+   69.39,
+   66.895,
+   68.75
   ],
   "IQV": [
-   "2026-12-10",
-   258.39,
-   261.659,
-   254.33,
-   254.99
+   "2026-12-11",
+   255.97,
+   260.41,
+   254.53,
+   255.74
   ],
   "IR": [
-   "2026-12-10",
-   87.04,
-   87.09,
-   82.79,
-   83.11
+   "2026-12-11",
+   83.43,
+   85.65,
+   83.31,
+   85.06
   ],
   "IRM": [
-   "2026-12-10",
-   105.45,
-   106.2,
-   101.95,
-   102.16
+   "2026-12-11",
+   102.15,
+   104.43,
+   101.66,
+   102.46
   ],
   "IRT": [
-   "2026-12-10",
-   14.76,
-   14.835,
-   14.645,
-   14.66
+   "2026-12-11",
+   14.63,
+   14.8408,
+   14.62,
+   14.62
   ],
   "ISRG": [
-   "2026-12-10",
-   406.49,
-   409.62,
-   394.47,
-   395.64
+   "2026-12-11",
+   397.03,
+   407.02,
+   396.99,
+   402.67
   ],
   "IT": [
-   "2026-12-10",
-   184.0,
-   185.5587,
-   180.64,
-   181.69
+   "2026-12-11",
+   182.48,
+   184.03,
+   178.07,
+   178.99
   ],
   "ITT": [
-   "2026-12-10",
-   226.87,
-   228.16,
-   220.66,
-   221.07
+   "2026-12-11",
+   220.84,
+   226.5499,
+   220.98,
+   224.82
   ],
   "ITW": [
-   "2026-12-10",
-   282.58,
-   283.525,
-   275.44,
-   275.96
+   "2026-12-11",
+   274.5,
+   278.11,
+   273.75,
+   274.45
   ],
   "IVZ": [
-   "2026-12-10",
-   28.49,
-   28.935,
-   27.88,
-   27.93
+   "2026-12-11",
+   27.81,
+   28.34,
+   27.545,
+   27.75
   ],
   "J": [
-   "2026-12-10",
-   150.51,
-   152.39,
-   149.14,
-   149.14
+   "2026-12-11",
+   149.37,
+   151.41,
+   149.23,
+   149.75
   ],
   "JAZZ": [
-   "2026-12-10",
-   258.39,
-   258.39,
-   247.4336,
-   247.67
+   "2026-12-11",
+   248.49,
+   253.395,
+   245.42,
+   245.63
   ],
   "JBHT": [
-   "2026-12-10",
-   232.69,
-   232.69,
-   221.185,
-   223.45
+   "2026-12-11",
+   220.53,
+   225.0,
+   216.76,
+   221.88
   ],
   "JBL": [
-   "2026-12-10",
-   235.78,
-   240.9387,
-   229.76,
-   231.06
+   "2026-12-11",
+   231.99,
+   234.7934,
+   228.4,
+   233.01
   ],
   "JCI": [
-   "2026-12-10",
-   138.64,
-   139.64,
-   133.415,
-   133.64
+   "2026-12-11",
+   132.44,
+   134.84,
+   132.02,
+   134.19
   ],
   "JEF": [
-   "2026-12-10",
-   40.58,
-   41.165,
-   38.6,
+   "2026-12-11",
+   38.61,
+   39.67,
+   38.09,
    38.69
   ],
   "JHX": [
-   "2026-12-10",
-   26.19,
-   26.375,
-   24.93,
-   24.93
+   "2026-12-11",
+   25.29,
+   26.585,
+   25.35,
+   25.85
   ],
   "JKHY": [
-   "2026-12-10",
-   160.66,
-   162.67,
-   158.66,
-   161.93
+   "2026-12-11",
+   161.01,
+   161.82,
+   152.1,
+   153.46
   ],
   "JLL": [
-   "2026-12-10",
-   374.06,
-   376.12,
-   357.2175,
-   357.83
+   "2026-12-11",
+   363.17,
+   369.9,
+   361.135,
+   361.32
   ],
   "JNJ": [
-   "2026-12-10",
-   264.305,
-   265.4,
-   256.73,
-   257.19
+   "2026-12-11",
+   257.58,
+   261.8899,
+   257.035,
+   258.48
   ],
   "JPM": [
-   "2026-12-10",
-   310.0,
-   315.3,
-   303.03,
-   303.18
+   "2026-12-11",
+   301.35,
+   307.18,
+   301.0,
+   302.9
   ],
   "KBH": [
-   "2026-12-10",
-   45.38,
-   46.0,
-   43.56,
-   43.63
+   "2026-12-11",
+   44.29,
+   45.43,
+   43.89,
+   43.89
   ],
   "KBR": [
-   "2026-12-10",
-   37.31,
-   38.155,
-   37.31,
-   37.65
+   "2026-12-11",
+   37.52,
+   37.68,
+   36.7404,
+   36.84
   ],
   "KD": [
-   "2026-12-10",
-   16.82,
-   16.83,
-   16.04,
-   16.43
+   "2026-12-11",
+   16.43,
+   16.685,
+   16.13,
+   16.24
   ],
   "KDP": [
-   "2026-12-10",
-   33.9,
-   33.9,
-   32.735,
-   33.09
+   "2026-12-11",
+   33.11,
+   33.535,
+   32.88,
+   32.94
   ],
   "KEX": [
-   "2026-12-10",
-   132.43,
-   132.67,
-   127.5,
-   127.59
+   "2026-12-11",
+   125.92,
+   127.015,
+   124.11,
+   124.41
   ],
   "KEY": [
-   "2026-12-10",
-   18.84,
-   19.026,
-   18.26,
-   18.28
+   "2026-12-11",
+   18.2,
+   18.31,
+   17.91,
+   17.91
   ],
   "KEYS": [
-   "2026-12-10",
-   295.95,
-   301.68,
-   286.73,
-   287.78
+   "2026-12-11",
+   288.5,
+   296.66,
+   285.895,
+   295.84
   ],
   "KHC": [
-   "2026-12-10",
-   24.47,
-   25.01,
-   24.18,
-   25.0
-  ],
-  "KIM": [
-   "2026-12-10",
-   25.06,
-   25.2,
-   24.925,
-   25.0
-  ],
-  "KKR": [
-   "2026-12-10",
-   91.6,
-   92.47,
-   87.88,
-   87.98
-  ],
-  "KLAC": [
-   "2026-12-10",
-   140.035,
-   144.0,
-   135.76,
-   136.25
-  ],
-  "KMB": [
-   "2026-12-10",
-   106.285,
-   106.92,
-   103.62,
-   103.77
-  ],
-  "KMI": [
-   "2026-12-10",
-   32.79,
-   33.0,
-   32.02,
-   32.03
-  ],
-  "KNF": [
-   "2026-12-10",
-   53.94,
-   54.925,
-   52.53,
-   52.6
-  ],
-  "KNSL": [
-   "2026-12-10",
-   404.38,
-   404.64,
-   396.21,
-   401.19
-  ],
-  "KNX": [
-   "2026-12-10",
-   60.52,
-   60.885,
-   59.16,
-   59.22
-  ],
-  "KO": [
-   "2026-12-10",
-   95.86,
-   95.88,
-   93.96,
-   95.18
-  ],
-  "KR": [
-   "2026-12-10",
-   67.54,
-   67.85,
-   67.05,
-   67.63
-  ],
-  "KRC": [
-   "2026-12-10",
-   34.38,
-   34.73,
-   33.52,
-   33.6
-  ],
-  "KRG": [
-   "2026-12-10",
-   24.93,
-   25.0,
-   24.57,
+   "2026-12-11",
+   25.1,
+   25.63,
+   24.495,
    24.57
   ],
-  "KRYS": [
-   "2026-12-10",
-   357.55,
-   358.155,
-   350.45,
-   351.4
+  "KIM": [
+   "2026-12-11",
+   24.98,
+   25.325,
+   24.91,
+   24.91
   ],
-  "KTOS": [
-   "2026-12-10",
-   32.48,
-   33.3,
-   32.3,
-   32.93
+  "KKR": [
+   "2026-12-11",
+   87.63,
+   90.33,
+   87.5522,
+   90.1
   ],
-  "L": [
-   "2026-12-10",
-   108.35,
-   108.96,
-   107.12,
-   107.31
+  "KLAC": [
+   "2026-12-11",
+   138.75,
+   143.155,
+   136.4,
+   142.1
   ],
-  "LAD": [
-   "2026-12-10",
-   281.89,
-   290.0675,
-   278.865,
-   285.52
+  "KMB": [
+   "2026-12-11",
+   104.54,
+   106.69,
+   104.36,
+   104.65
   ],
-  "LAMR": [
-   "2026-12-10",
-   157.42,
-   157.76,
-   154.2701,
-   155.65
+  "KMI": [
+   "2026-12-11",
+   31.51,
+   31.66,
+   31.01,
+   31.03
   ],
-  "LDOS": [
-   "2026-12-10",
-   141.36,
-   143.54,
-   141.535,
-   143.3
+  "KNF": [
+   "2026-12-11",
+   53.34,
+   55.595,
+   53.34,
+   54.57
   ],
-  "LEA": [
-   "2026-12-10",
-   99.4,
-   100.89,
-   98.93,
-   99.18
+  "KNSL": [
+   "2026-12-11",
+   401.71,
+   403.4054,
+   393.285,
+   393.78
   ],
-  "LECO": [
-   "2026-12-10",
-   265.46,
-   265.46,
-   252.04,
-   252.22
+  "KNX": [
+   "2026-12-11",
+   59.01,
+   60.16,
+   57.81,
+   59.35
   ],
-  "LEN": [
-   "2026-12-10",
-   77.94,
-   77.945,
-   75.72,
-   75.84
-  ],
-  "LFUS": [
-   "2026-12-10",
-   378.96,
-   383.35,
-   365.91,
-   366.93
-  ],
-  "LH": [
-   "2026-12-10",
-   382.79,
-   384.6599,
-   374.53,
-   378.08
-  ],
-  "LHX": [
-   "2026-12-10",
-   262.61,
-   266.6499,
-   260.86,
-   265.06
-  ],
-  "LII": [
-   "2026-12-10",
-   362.99,
-   362.76,
-   353.065,
-   354.55
-  ],
-  "LIN": [
-   "2026-12-10",
-   512.55,
-   517.91,
-   507.3675,
-   507.98
-  ],
-  "LITE": [
-   "2026-12-10",
-   575.415,
-   598.84,
-   552.0,
-   552.6
-  ],
-  "LIVN": [
-   "2026-12-10",
-   98.71,
-   98.74,
-   97.17,
-   97.47
-  ],
-  "LLY": [
-   "2026-12-10",
-   1396.5,
-   1413.6801,
-   1363.96,
-   1369.98
-  ],
-  "LMT": [
-   "2026-12-10",
-   620.0,
-   624.99,
-   616.63,
-   618.35
-  ],
-  "LNT": [
-   "2026-12-10",
-   72.3,
-   72.64,
-   71.58,
-   71.66
-  ],
-  "LNTH": [
-   "2026-12-10",
-   102.04,
-   102.2,
-   101.93,
-   102.05
-  ],
-  "LOPE": [
-   "2026-12-10",
-   110.57,
-   112.02,
-   106.33,
-   106.52
-  ],
-  "LOW": [
-   "2026-12-10",
-   231.68,
-   233.205,
-   227.48,
-   228.39
-  ],
-  "LPX": [
-   "2026-12-10",
-   76.86,
-   77.47,
-   74.465,
-   74.57
-  ],
-  "LRCX": [
-   "2026-12-10",
-   185.9,
-   192.75,
-   177.54,
-   177.87
-  ],
-  "LSCC": [
-   "2026-12-10",
-   137.34,
-   145.87,
-   135.87,
-   136.75
-  ],
-  "LSTR": [
-   "2026-12-10",
-   157.165,
-   157.34,
-   150.73,
-   151.11
-  ],
-  "LULU": [
-   "2026-12-10",
-   97.52,
-   98.9995,
-   93.19,
+  "KO": [
+   "2026-12-11",
+   94.93,
+   95.65,
+   94.135,
    94.18
   ],
+  "KR": [
+   "2026-12-11",
+   67.91,
+   68.3169,
+   66.725,
+   66.92
+  ],
+  "KRC": [
+   "2026-12-11",
+   33.4,
+   34.375,
+   33.54,
+   33.99
+  ],
+  "KRG": [
+   "2026-12-11",
+   24.63,
+   25.005,
+   24.63,
+   24.64
+  ],
+  "KRYS": [
+   "2026-12-11",
+   352.8,
+   361.0,
+   350.99,
+   353.03
+  ],
+  "KTOS": [
+   "2026-12-11",
+   33.278,
+   33.35,
+   32.25,
+   32.41
+  ],
+  "L": [
+   "2026-12-11",
+   106.88,
+   106.9,
+   105.2,
+   105.33
+  ],
+  "LAD": [
+   "2026-12-11",
+   287.84,
+   298.62,
+   286.62,
+   293.69
+  ],
+  "LAMR": [
+   "2026-12-11",
+   155.65,
+   156.71,
+   153.26,
+   153.47
+  ],
+  "LDOS": [
+   "2026-12-11",
+   142.13,
+   143.32,
+   140.71,
+   141.58
+  ],
+  "LEA": [
+   "2026-12-11",
+   99.51,
+   103.115,
+   99.99,
+   102.02
+  ],
+  "LECO": [
+   "2026-12-11",
+   252.8,
+   259.95,
+   251.2481,
+   255.74
+  ],
+  "LEN": [
+   "2026-12-11",
+   76.62,
+   78.422,
+   75.85,
+   75.91
+  ],
+  "LFUS": [
+   "2026-12-11",
+   365.61,
+   373.37,
+   362.305,
+   368.43
+  ],
+  "LH": [
+   "2026-12-11",
+   378.49,
+   381.8499,
+   377.51,
+   377.94
+  ],
+  "LHX": [
+   "2026-12-11",
+   264.32,
+   266.22,
+   262.66,
+   265.89
+  ],
+  "LII": [
+   "2026-12-11",
+   357.2,
+   366.72,
+   357.52,
+   358.58
+  ],
+  "LIN": [
+   "2026-12-11",
+   508.67,
+   511.969,
+   504.0,
+   504.56
+  ],
+  "LITE": [
+   "2026-12-11",
+   548.52,
+   577.35,
+   539.63,
+   574.78
+  ],
+  "LIVN": [
+   "2026-12-11",
+   97.88,
+   100.25,
+   97.225,
+   98.61
+  ],
+  "LLY": [
+   "2026-12-11",
+   1368.0,
+   1389.33,
+   1361.0,
+   1374.86
+  ],
+  "LMT": [
+   "2026-12-11",
+   614.115,
+   619.4899,
+   608.91,
+   610.34
+  ],
+  "LNT": [
+   "2026-12-11",
+   71.86,
+   72.085,
+   69.602,
+   69.66
+  ],
+  "LNTH": [
+   "2026-12-11",
+   102.03,
+   102.255,
+   101.99,
+   102.1
+  ],
+  "LOPE": [
+   "2026-12-11",
+   107.12,
+   108.5099,
+   106.475,
+   106.64
+  ],
+  "LOW": [
+   "2026-12-11",
+   231.94,
+   234.54,
+   228.48,
+   228.63
+  ],
+  "LPX": [
+   "2026-12-11",
+   75.51,
+   79.26,
+   74.755,
+   76.87
+  ],
+  "LRCX": [
+   "2026-12-11",
+   179.775,
+   183.74,
+   177.0416,
+   182.15
+  ],
+  "LSCC": [
+   "2026-12-11",
+   138.5,
+   151.66,
+   136.01,
+   149.03
+  ],
+  "LSTR": [
+   "2026-12-11",
+   151.14,
+   153.75,
+   148.98,
+   151.76
+  ],
+  "LULU": [
+   "2026-12-11",
+   94.775,
+   100.75,
+   94.775,
+   95.68
+  ],
   "LUV": [
-   "2026-12-10",
-   42.02,
-   42.99,
-   40.61,
-   40.94
+   "2026-12-11",
+   42.89,
+   44.98,
+   42.65,
+   43.74
   ],
   "LVS": [
-   "2026-12-10",
-   36.9,
-   37.02,
-   36.3,
-   36.91
+   "2026-12-11",
+   37.19,
+   38.04,
+   37.1,
+   37.85
   ],
   "LYB": [
-   "2026-12-10",
-   52.65,
-   52.92,
-   50.315,
-   50.4
+   "2026-12-11",
+   49.5,
+   49.765,
+   47.33,
+   47.41
   ],
   "LYV": [
-   "2026-12-10",
-   192.87,
-   194.295,
-   191.51,
-   193.38
+   "2026-12-11",
+   193.87,
+   197.55,
+   193.615,
+   195.93
   ],
   "M": [
-   "2026-12-10",
-   19.35,
-   19.45,
-   18.7889,
-   18.87
+   "2026-12-11",
+   19.06,
+   19.126,
+   18.38,
+   18.41
   ],
   "MA": [
-   "2026-12-10",
-   669.03,
-   674.74,
-   660.47,
-   663.34
+   "2026-12-11",
+   658.72,
+   667.16,
+   656.5576,
+   661.33
   ],
   "MAA": [
-   "2026-12-10",
-   115.16,
-   115.95,
-   114.53,
-   115.04
+   "2026-12-11",
+   115.55,
+   116.63,
+   114.97,
+   115.14
   ],
   "MANH": [
-   "2026-12-10",
-   253.42,
-   255.71,
-   245.3951,
-   248.5
+   "2026-12-11",
+   246.18,
+   246.94,
+   240.46,
+   244.01
   ],
   "MAR": [
-   "2026-12-10",
-   419.756,
-   424.51,
-   418.385,
-   421.29
+   "2026-12-11",
+   421.29,
+   427.15,
+   417.27,
+   417.82
   ],
   "MAS": [
-   "2026-12-10",
-   84.17,
-   84.405,
-   82.38,
-   82.6
+   "2026-12-11",
+   83.43,
+   85.04,
+   83.075,
+   83.09
   ],
   "MAT": [
-   "2026-12-10",
-   14.51,
-   14.64,
-   14.245,
-   14.33
+   "2026-12-11",
+   14.47,
+   14.79,
+   14.47,
+   14.54
   ],
   "MCD": [
-   "2026-12-10",
-   281.32,
-   283.85,
-   279.35,
-   283.32
+   "2026-12-11",
+   285.29,
+   287.39,
+   283.67,
+   283.78
   ],
   "MCHP": [
-   "2026-12-10",
-   59.4,
-   60.0,
-   57.11,
-   57.2
+   "2026-12-11",
+   57.91,
+   59.79,
+   57.3,
+   59.5
   ],
   "MCK": [
-   "2026-12-10",
-   1064.33,
-   1083.04,
-   1064.6,
-   1081.65
+   "2026-12-11",
+   1078.1899,
+   1082.05,
+   1070.04,
+   1071.0
   ],
   "MCO": [
-   "2026-12-10",
-   491.64,
-   496.48,
-   476.0,
-   476.13
+   "2026-12-11",
+   473.99,
+   482.71,
+   472.0455,
+   474.99
   ],
   "MDLZ": [
-   "2026-12-10",
-   66.235,
-   66.235,
-   65.165,
-   65.34
+   "2026-12-11",
+   65.59,
+   66.45,
+   64.34,
+   64.59
   ],
   "MDT": [
-   "2026-12-10",
-   92.2,
-   92.6787,
-   89.65,
-   89.86
+   "2026-12-11",
+   89.64,
+   93.5387,
+   89.64,
+   91.3
   ],
   "MEDP": [
-   "2026-12-10",
-   622.53,
-   628.73,
-   602.9,
-   608.55
+   "2026-12-11",
+   608.44,
+   609.195,
+   594.5301,
+   600.01
   ],
   "MET": [
-   "2026-12-10",
-   97.71,
-   98.97,
-   91.46,
-   91.56
+   "2026-12-11",
+   90.29,
+   91.19,
+   88.5,
+   88.72
   ],
   "META": [
-   "2026-12-10",
-   656.77,
-   673.42,
-   642.8,
-   649.34
+   "2026-12-11",
+   667.14,
+   688.0,
+   660.5301,
+   687.34
   ],
   "MGM": [
-   "2026-12-10",
-   32.98,
-   33.1249,
-   32.62,
-   32.96
+   "2026-12-11",
+   33.13,
+   33.45,
+   32.94,
+   33.26
   ],
   "MIDD": [
-   "2026-12-10",
-   128.95,
-   129.1199,
-   125.995,
-   126.16
+   "2026-12-11",
+   126.93,
+   133.275,
+   126.93,
+   130.44
   ],
   "MKC": [
-   "2026-12-10",
-   48.02,
-   48.155,
-   47.2,
-   48.12
+   "2026-12-11",
+   48.5,
+   49.805,
+   48.44,
+   48.46
   ],
   "MKSI": [
-   "2026-12-10",
-   197.31,
-   203.39,
-   191.12,
-   191.76
+   "2026-12-11",
+   194.58,
+   200.58,
+   191.77,
+   198.93
   ],
   "MLI": [
-   "2026-12-10",
-   51.74,
-   52.005,
-   50.44,
-   50.54
+   "2026-12-11",
+   50.57,
+   51.9412,
+   50.3101,
+   51.06
   ],
   "MLM": [
-   "2026-12-10",
-   545.86,
-   551.81,
-   540.02,
-   542.9
+   "2026-12-11",
+   552.23,
+   566.71,
+   549.57,
+   561.0
   ],
   "MMM": [
-   "2026-12-10",
-   190.04,
-   191.07,
-   184.36,
-   184.46
+   "2026-12-11",
+   184.63,
+   189.525,
+   184.415,
+   186.55
   ],
   "MMS": [
-   "2026-12-10",
-   63.83,
-   64.44,
-   63.395,
-   64.31
+   "2026-12-11",
+   64.34,
+   64.775,
+   62.96,
+   63.19
   ],
   "MNST": [
-   "2026-12-10",
-   43.69,
-   43.8,
-   42.6401,
-   42.82
+   "2026-12-11",
+   42.9,
+   43.19,
+   42.69,
+   42.74
   ],
   "MO": [
-   "2026-12-10",
-   78.13,
-   78.6282,
-   77.1,
-   77.32
+   "2026-12-11",
+   77.33,
+   77.42,
+   75.39,
+   75.41
   ],
   "MOG-A": [
-   "2026-12-10",
-   338.42,
-   337.41,
-   326.46,
-   329.5
+   "2026-12-11",
+   328.05,
+   338.5899,
+   327.86,
+   331.23
   ],
   "MOH": [
-   "2026-12-10",
-   219.05,
-   217.62,
-   209.54,
-   211.65
+   "2026-12-11",
+   211.04,
+   214.0,
+   209.22,
+   209.83
   ],
   "MORN": [
-   "2026-12-10",
-   240.41,
-   242.05,
-   235.94,
-   236.28
+   "2026-12-11",
+   236.0,
+   236.0,
+   228.79,
+   229.07
   ],
   "MOS": [
-   "2026-12-10",
-   20.83,
-   20.9912,
-   20.3806,
-   20.69
+   "2026-12-11",
+   20.9,
+   21.587,
+   20.45,
+   20.67
   ],
   "MP": [
-   "2026-12-10",
-   38.07,
-   39.03,
-   35.85,
-   36.29
+   "2026-12-11",
+   36.54,
+   36.7652,
+   34.6201,
+   35.23
   ],
   "MPC": [
-   "2026-12-10",
-   361.91,
-   364.585,
-   354.35,
-   358.23
+   "2026-12-11",
+   350.99,
+   350.99,
+   339.555,
+   347.71
   ],
   "MPWR": [
-   "2026-12-10",
-   1326.41,
-   1350.3724,
-   1285.86,
-   1289.46
+   "2026-12-11",
+   1303.265,
+   1370.63,
+   1285.0,
+   1361.21
   ],
   "MRK": [
-   "2026-12-10",
-   140.8,
-   141.94,
-   139.28,
-   139.48
+   "2026-12-11",
+   140.0,
+   140.77,
+   139.02,
+   139.17
   ],
   "MRNA": [
-   "2026-12-10",
-   247.0,
-   252.3,
-   235.5001,
-   238.7
+   "2026-12-11",
+   239.89,
+   245.195,
+   233.06,
+   235.11
   ],
   "MRSH": [
-   "2026-12-10",
-   211.89,
-   213.34,
-   207.573,
-   208.75
+   "2026-12-11",
+   206.51,
+   211.96,
+   206.565,
+   210.65
   ],
   "MRVL": [
-   "2026-12-10",
-   151.8575,
-   157.3569,
-   145.0,
-   145.17
+   "2026-12-11",
+   144.96,
+   150.98,
+   142.34,
+   148.86
   ],
   "MS": [
-   "2026-12-10",
-   166.97,
-   169.55,
-   162.2,
-   162.37
+   "2026-12-11",
+   160.96,
+   164.2299,
+   160.66,
+   162.16
   ],
   "MSA": [
-   "2026-12-10",
-   188.04,
-   188.56,
-   182.95,
-   182.99
+   "2026-12-11",
+   182.99,
+   187.32,
+   182.35,
+   185.41
   ],
   "MSCI": [
-   "2026-12-10",
-   655.14,
-   661.6542,
-   646.9,
-   647.19
+   "2026-12-11",
+   642.7,
+   645.8299,
+   635.53,
+   640.46
   ],
   "MSFT": [
-   "2026-12-10",
-   453.413,
-   463.36,
-   440.85,
-   441.6
+   "2026-12-11",
+   436.36,
+   443.25,
+   435.701,
+   439.91
   ],
   "MSI": [
-   "2026-12-10",
-   549.09,
-   552.9,
-   542.5,
-   544.66
+   "2026-12-11",
+   539.45,
+   553.3899,
+   539.66,
+   549.02
   ],
   "MSM": [
-   "2026-12-10",
-   117.65,
-   117.7,
-   113.4,
-   113.68
+   "2026-12-11",
+   114.76,
+   116.39,
+   113.29,
+   114.69
   ],
   "MTB": [
-   "2026-12-10",
-   199.23,
-   200.445,
-   194.72,
-   195.01
+   "2026-12-11",
+   193.55,
+   195.405,
+   190.71,
+   190.81
   ],
   "MTD": [
-   "2026-12-10",
-   1697.54,
-   1707.905,
-   1662.4301,
-   1665.34
+   "2026-12-11",
+   1671.58,
+   1691.5699,
+   1656.48,
+   1669.49
   ],
   "MTDR": [
-   "2026-12-10",
-   48.22,
-   48.63,
-   46.81,
-   47.18
+   "2026-12-11",
+   44.62,
+   45.04,
+   42.53,
+   42.61
   ],
   "MTG": [
-   "2026-12-10",
-   26.37,
-   26.645,
-   25.92,
-   26.0
+   "2026-12-11",
+   25.93,
+   26.175,
+   25.62,
+   25.63
   ],
   "MTN": [
-   "2026-12-10",
-   137.39,
-   140.06,
-   131.905,
-   131.91
+   "2026-12-11",
+   133.5,
+   137.42,
+   132.05,
+   132.21
   ],
   "MTSI": [
-   "2026-12-10",
-   226.34,
-   229.19,
-   214.59,
-   217.4
+   "2026-12-11",
+   218.69,
+   231.88,
+   215.09,
+   228.48
   ],
   "MTZ": [
-   "2026-12-10",
-   174.34,
-   177.97,
-   165.31,
-   165.69
+   "2026-12-11",
+   167.01,
+   171.42,
+   164.515,
+   168.63
   ],
   "MU": [
-   "2026-12-10",
-   726.705,
-   776.73,
-   706.5001,
-   709.77
+   "2026-12-11",
+   727.86,
+   764.42,
+   719.57,
+   756.75
   ],
   "MUR": [
-   "2026-12-10",
-   31.25,
-   31.61,
-   30.07,
-   30.33
+   "2026-12-11",
+   28.59,
+   29.045,
+   27.43,
+   27.44
   ],
   "MUSA": [
-   "2026-12-10",
-   500.26,
-   510.95,
-   493.17,
-   504.03
+   "2026-12-11",
+   494.83,
+   498.9,
+   484.685,
+   488.47
   ],
   "MZTI": [
-   "2026-12-10",
-   113.35,
-   113.74,
-   111.15,
-   112.83
+   "2026-12-11",
+   112.95,
+   116.37,
+   112.95,
+   113.82
   ],
   "NBIX": [
-   "2026-12-10",
-   166.92,
-   171.8343,
-   163.86,
-   165.35
+   "2026-12-11",
+   165.1,
+   169.3386,
+   163.09,
+   166.64
   ],
   "NCLH": [
-   "2026-12-10",
-   18.84,
-   19.1,
-   18.65,
-   18.74
+   "2026-12-11",
+   19.43,
+   19.57,
+   19.045,
+   19.09
   ],
   "NDAQ": [
-   "2026-12-10",
-   115.06,
-   116.04,
-   112.11,
-   112.17
+   "2026-12-11",
+   111.75,
+   112.94,
+   111.21,
+   111.33
   ],
   "NDSN": [
-   "2026-12-10",
-   328.365,
-   328.46,
-   316.54,
-   317.29
+   "2026-12-11",
+   320.25,
+   326.83,
+   320.25,
+   325.99
   ],
   "NEE": [
-   "2026-12-10",
-   84.01,
-   84.635,
-   82.28,
-   82.43
+   "2026-12-11",
+   82.92,
+   82.92,
+   79.975,
+   80.04
   ],
   "NEM": [
-   "2026-12-10",
-   112.65,
-   113.295,
-   107.35,
-   107.53
+   "2026-12-11",
+   110.06,
+   110.34,
+   106.62,
+   108.16
   ],
   "NEU": [
-   "2026-12-10",
-   699.14,
-   705.43,
-   689.405,
-   692.74
+   "2026-12-11",
+   693.27,
+   700.4197,
+   685.92,
+   693.14
   ],
   "NFG": [
-   "2026-12-10",
-   73.48,
-   73.85,
-   72.43,
-   72.43
+   "2026-12-11",
+   71.67,
+   72.33,
+   70.35,
+   70.35
   ],
   "NFLX": [
-   "2026-12-10",
-   59.565,
-   61.255,
-   59.21,
-   59.99
+   "2026-12-11",
+   59.305,
+   62.71,
+   58.81,
+   61.89
   ],
   "NI": [
-   "2026-12-10",
-   44.34,
-   44.69,
-   43.815,
-   43.88
+   "2026-12-11",
+   43.96,
+   44.125,
+   41.98,
+   42.02
   ],
   "NJR": [
-   "2026-12-10",
-   54.91,
-   55.01,
-   54.41,
-   54.76
+   "2026-12-11",
+   55.06,
+   55.105,
+   53.72,
+   53.72
   ],
   "NKE": [
-   "2026-12-10",
-   34.75,
-   35.425,
-   34.085,
-   34.09
+   "2026-12-11",
+   34.29,
+   34.91,
+   34.155,
+   34.16
   ],
   "NLY": [
-   "2026-12-10",
-   17.26,
-   17.65,
-   17.19,
-   17.55
+   "2026-12-11",
+   17.58,
+   17.92,
+   17.5711,
+   17.66
   ],
   "NNN": [
-   "2026-12-10",
-   40.57,
-   40.46,
-   40.115,
-   40.28
+   "2026-12-11",
+   40.72,
+   40.92,
+   40.31,
+   40.42
   ],
   "NOC": [
-   "2026-12-10",
-   571.29,
-   578.6,
-   565.66,
-   573.97
+   "2026-12-11",
+   574.0,
+   576.95,
+   565.0701,
+   568.49
   ],
   "NOV": [
-   "2026-12-10",
-   18.47,
-   18.48,
-   17.7315,
-   17.76
+   "2026-12-11",
+   17.25,
+   17.44,
+   16.69,
+   16.7
   ],
   "NOVT": [
-   "2026-12-10",
-   122.21,
-   124.05,
-   118.1,
-   120.04
+   "2026-12-11",
+   119.75,
+   122.11,
+   117.17,
+   121.1
   ],
   "NOW": [
-   "2026-12-10",
-   83.13,
-   84.52,
-   79.79,
-   79.95
+   "2026-12-11",
+   79.18,
+   79.26,
+   75.48,
+   75.55
   ],
   "NRG": [
-   "2026-12-10",
-   99.84,
-   102.77,
-   98.18,
-   98.23
+   "2026-12-11",
+   101.93,
+   101.81,
+   96.31,
+   96.77
   ],
   "NSC": [
-   "2026-12-10",
-   326.92,
-   328.115,
-   321.06,
-   321.31
+   "2026-12-11",
+   320.49,
+   325.55,
+   319.84,
+   320.57
   ],
   "NTAP": [
-   "2026-12-10",
-   180.52,
-   183.46,
-   172.39,
-   172.75
+   "2026-12-11",
+   172.3,
+   172.49,
+   163.8,
+   164.13
   ],
   "NTNX": [
-   "2026-12-10",
-   47.12,
-   48.125,
-   46.225,
-   46.25
+   "2026-12-11",
+   45.545,
+   46.11,
+   44.46,
+   44.78
   ],
   "NTRS": [
-   "2026-12-10",
-   157.5,
-   159.395,
-   155.18,
-   155.9
+   "2026-12-11",
+   155.79,
+   156.07,
+   153.81,
+   154.38
   ],
   "NUE": [
-   "2026-12-10",
-   262.57,
-   265.665,
-   252.68,
-   252.93
+   "2026-12-11",
+   253.0,
+   253.95,
+   248.48,
+   251.41
   ],
   "NVDA": [
-   "2026-12-10",
-   130.77,
-   132.8896,
-   125.08,
-   125.57
+   "2026-12-11",
+   125.33,
+   128.92,
+   123.88,
+   127.53
   ],
   "NVR": [
-   "2026-12-10",
-   5498.0,
-   5480.0,
-   5280.0098,
-   5353.8901
+   "2026-12-11",
+   5405.0,
+   5547.5898,
+   5318.4302,
+   5318.7798
   ],
   "NVST": [
-   "2026-12-10",
-   23.78,
-   24.14,
-   22.815,
-   22.99
+   "2026-12-11",
+   23.07,
+   23.67,
+   23.08,
+   23.22
   ],
   "NVT": [
-   "2026-12-10",
-   111.48,
-   114.83,
-   108.88,
-   109.13
+   "2026-12-11",
+   109.4,
+   111.11,
+   108.53,
+   110.49
   ],
   "NWS": [
-   "2026-12-10",
-   30.01,
-   30.245,
-   29.4208,
-   29.58
+   "2026-12-11",
+   29.45,
+   29.84,
+   29.285,
+   29.32
   ],
   "NWSA": [
-   "2026-12-10",
-   26.73,
-   26.82,
-   26.105,
-   26.36
+   "2026-12-11",
+   26.34,
+   26.58,
+   26.06,
+   26.12
   ],
   "NXPI": [
-   "2026-12-10",
-   257.39,
-   258.695,
-   248.025,
-   251.26
+   "2026-12-11",
+   254.0,
+   258.15,
+   250.575,
+   252.0
   ],
   "NXST": [
-   "2026-12-10",
-   207.76,
+   "2026-12-11",
    212.99,
-   205.88,
-   212.77
+   215.95,
+   201.49,
+   203.295
   ],
   "NXT": [
-   "2026-12-10",
-   70.112,
-   73.2936,
-   67.64,
-   68.25
+   "2026-12-11",
+   69.01,
+   70.485,
+   68.235,
+   70.07
   ],
   "NYT": [
-   "2026-12-10",
-   73.82,
-   74.24,
-   72.24,
-   73.07
+   "2026-12-11",
+   73.25,
+   74.79,
+   73.34,
+   73.87
   ],
   "O": [
-   "2026-12-10",
-   59.18,
-   59.28,
-   58.465,
-   58.59
+   "2026-12-11",
+   58.88,
+   59.505,
+   58.6563,
+   58.79
   ],
   "OC": [
-   "2026-12-10",
-   134.78,
-   136.97,
-   129.91,
-   130.18
+   "2026-12-11",
+   132.0,
+   135.11,
+   130.36,
+   130.6
   ],
   "ODFL": [
-   "2026-12-10",
-   174.52,
-   175.665,
-   168.605,
-   168.76
+   "2026-12-11",
+   166.6,
+   170.4099,
+   166.33,
+   169.13
   ],
   "OGE": [
-   "2026-12-10",
-   51.35,
-   51.51,
-   50.9,
-   50.98
+   "2026-12-11",
+   51.1,
+   51.23,
+   49.51,
+   49.58
   ],
   "OGS": [
-   "2026-12-10",
-   85.08,
-   85.61,
-   84.685,
-   85.41
+   "2026-12-11",
+   86.01,
+   85.99,
+   83.53,
+   83.53
   ],
   "OHI": [
-   "2026-12-10",
-   48.3,
-   48.35,
-   47.662,
+   "2026-12-11",
+   47.58,
+   48.38,
+   47.58,
    47.68
   ],
   "OKE": [
-   "2026-12-10",
-   93.42,
-   94.52,
-   91.76,
-   92.15
+   "2026-12-11",
+   89.85,
+   90.325,
+   87.085,
+   87.23
   ],
   "OKTA": [
-   "2026-12-10",
-   211.42,
-   213.0,
-   194.36,
-   196.28
+   "2026-12-11",
+   193.35,
+   199.98,
+   191.3633,
+   195.5
   ],
   "OLED": [
-   "2026-12-10",
-   73.15,
-   74.1851,
-   71.295,
-   72.45
+   "2026-12-11",
+   72.66,
+   76.415,
+   72.57,
+   75.26
   ],
   "OLLI": [
-   "2026-12-10",
-   96.33,
-   97.71,
-   94.47,
-   95.2
+   "2026-12-11",
+   95.17,
+   100.835,
+   95.17,
+   98.26
   ],
   "OMC": [
-   "2026-12-10",
-   93.66,
-   93.75,
-   91.36,
-   91.79
+   "2026-12-11",
+   91.7,
+   92.47,
+   89.91,
+   89.95
   ],
   "ON": [
-   "2026-12-10",
-   63.265,
-   64.4,
-   61.415,
-   61.67
+   "2026-12-11",
+   62.08,
+   64.085,
+   61.35,
+   63.77
   ],
   "ONB": [
-   "2026-12-10",
-   22.09,
-   22.285,
-   21.69,
-   21.71
+   "2026-12-11",
+   21.59,
+   21.7833,
+   21.3,
+   21.32
   ],
   "ONTO": [
-   "2026-12-10",
-   175.61,
-   179.454,
-   167.49,
-   167.99
+   "2026-12-11",
+   167.425,
+   173.37,
+   164.71,
+   172.33
   ],
   "OPCH": [
-   "2026-12-10",
+   "2026-12-11",
    31.55,
-   31.56,
-   31.51,
-   31.54
+   31.58,
+   31.46,
+   31.56
   ],
   "ORA": [
-   "2026-12-10",
-   80.89,
-   81.95,
-   79.105,
-   80.54
+   "2026-12-11",
+   82.0,
+   82.0,
+   80.53,
+   81.46
   ],
   "ORCL": [
-   "2026-12-10",
-   99.07,
-   103.845,
-   96.42,
-   96.76
+   "2026-12-11",
+   96.01,
+   99.33,
+   95.525,
+   97.18
   ],
   "ORI": [
-   "2026-12-10",
-   39.6,
-   39.87,
-   38.38,
-   38.56
+   "2026-12-11",
+   38.51,
+   38.645,
+   37.85,
+   37.86
   ],
   "ORLY": [
-   "2026-12-10",
-   90.59,
-   91.89,
-   90.24,
-   90.95
+   "2026-12-11",
+   90.98,
+   92.36,
+   90.38,
+   90.59
   ],
   "OSK": [
-   "2026-12-10",
-   136.38,
-   136.7,
-   131.49,
-   131.56
+   "2026-12-11",
+   132.16,
+   135.525,
+   132.3,
+   132.53
   ],
   "OTIS": [
-   "2026-12-10",
-   72.71,
-   72.92,
-   71.34,
-   71.72
+   "2026-12-11",
+   71.94,
+   72.55,
+   70.895,
+   70.95
   ],
   "OVV": [
-   "2026-12-10",
-   61.38,
-   62.035,
-   59.62,
-   60.07
+   "2026-12-11",
+   57.7,
+   57.44,
+   55.46,
+   55.53
   ],
   "OXY": [
-   "2026-12-10",
-   53.95,
-   54.41,
-   52.53,
-   52.58
+   "2026-12-11",
+   50.575,
+   50.5493,
+   49.75,
+   50.11
   ],
   "OZK": [
-   "2026-12-10",
-   44.91,
-   45.275,
-   44.28,
-   44.31
+   "2026-12-11",
+   44.11,
+   44.72,
+   43.83,
+   43.86
   ],
   "P": [
-   "2026-12-10",
-   112.14,
-   114.68,
-   108.42,
-   109.08
+   "2026-12-11",
+   107.9,
+   108.32,
+   103.15,
+   105.23
   ],
   "PAG": [
-   "2026-12-10",
-   213.26,
-   213.315,
-   212.98,
-   213.2
+   "2026-12-11",
+   212.95,
+   213.37,
+   213.07,
+   213.14
   ],
   "PANW": [
-   "2026-12-10",
-   447.55,
-   461.15,
-   437.3,
-   439.12
+   "2026-12-11",
+   439.16,
+   458.42,
+   432.5,
+   439.82
   ],
   "PATH": [
-   "2026-12-10",
-   9.66,
-   9.87,
-   9.2801,
-   9.31
+   "2026-12-11",
+   9.15,
+   9.385,
+   9.03,
+   9.1
   ],
   "PAYC": [
-   "2026-12-10",
-   259.6,
-   262.075,
-   249.87,
-   252.79
+   "2026-12-11",
+   251.65,
+   256.11,
+   242.43,
+   244.16
   ],
   "PAYX": [
-   "2026-12-10",
-   114.43,
-   115.24,
-   112.39,
-   112.68
+   "2026-12-11",
+   112.55,
+   113.685,
+   110.55,
+   110.62
   ],
   "PB": [
-   "2026-12-10",
-   66.38,
-   66.92,
-   65.27,
-   65.36
+   "2026-12-11",
+   64.99,
+   65.65,
+   64.34,
+   64.42
   ],
   "PBF": [
-   "2026-12-10",
-   59.12,
-   59.99,
-   58.15,
-   59.56
+   "2026-12-11",
+   57.0,
+   58.09,
+   56.215,
+   56.3
   ],
   "PCAR": [
-   "2026-12-10",
-   109.15,
-   109.49,
-   106.18,
-   106.75
+   "2026-12-11",
+   107.08,
+   109.06,
+   107.02,
+   107.06
   ],
   "PCG": [
-   "2026-12-10",
-   14.24,
-   14.285,
-   13.97,
-   14.0
+   "2026-12-11",
+   14.07,
+   14.19,
+   13.58,
+   13.59
   ],
   "PCTY": [
-   "2026-12-10",
-   185.09,
-   189.65,
-   182.06,
-   182.64
+   "2026-12-11",
+   182.51,
+   184.5,
+   178.94,
+   180.05
   ],
   "PEG": [
-   "2026-12-10",
-   74.41,
-   74.69,
-   73.36,
-   73.7
+   "2026-12-11",
+   74.15,
+   74.175,
+   71.83,
+   71.92
   ],
   "PEGA": [
-   "2026-12-10",
-   28.47,
-   29.675,
-   27.575,
-   29.28
+   "2026-12-11",
+   29.05,
+   29.455,
+   27.28,
+   27.3
   ],
   "PEN": [
-   "2026-12-10",
-   321.82,
-   322.155,
-   321.395,
-   321.91
+   "2026-12-11",
+   321.65,
+   324.43,
+   322.65,
+   323.35
   ],
   "PEP": [
-   "2026-12-10",
-   134.87,
-   135.4102,
-   132.44,
-   134.17
+   "2026-12-11",
+   134.53,
+   135.5,
+   133.905,
+   133.97
   ],
   "PFE": [
-   "2026-12-10",
-   28.71,
-   28.9714,
-   28.01,
-   28.05
+   "2026-12-11",
+   28.04,
+   28.22,
+   27.81,
+   27.82
   ],
   "PFG": [
-   "2026-12-10",
-   106.1,
-   106.18,
-   97.955,
-   98.11
+   "2026-12-11",
+   95.03,
+   95.5,
+   89.08,
+   89.64
   ],
   "PFGC": [
-   "2026-12-10",
-   111.05,
-   112.085,
-   110.855,
-   111.09
+   "2026-12-11",
+   111.04,
+   115.17,
+   111.62,
+   113.17
   ],
   "PG": [
-   "2026-12-10",
-   175.67,
-   176.295,
-   173.5,
-   173.73
+   "2026-12-11",
+   174.06,
+   175.27,
+   172.99,
+   173.06
   ],
   "PGR": [
-   "2026-12-10",
-   229.68,
-   232.33,
-   226.72,
-   227.33
+   "2026-12-11",
+   225.57,
+   227.76,
+   222.765,
+   223.23
   ],
   "PH": [
-   "2026-12-10",
-   954.25,
-   957.42,
-   923.222,
-   924.22
+   "2026-12-11",
+   923.23,
+   948.4,
+   921.85,
+   935.62
   ],
   "PHM": [
-   "2026-12-10",
-   126.0,
-   126.45,
-   122.83,
-   123.69
+   "2026-12-11",
+   125.41,
+   128.35,
+   123.95,
+   123.96
   ],
   "PII": [
-   "2026-12-10",
-   60.43,
-   60.95,
-   58.16,
-   58.26
+   "2026-12-11",
+   58.26,
+   60.13,
+   58.4641,
+   58.88
   ],
   "PINS": [
-   "2026-12-10",
-   19.6,
-   21.07,
-   19.5487,
-   20.39
+   "2026-12-11",
+   20.43,
+   20.96,
+   20.1205,
+   20.5
   ],
   "PK": [
-   "2026-12-10",
-   16.96,
-   17.0,
-   16.69,
-   16.81
+   "2026-12-11",
+   16.75,
+   17.0251,
+   16.7188,
+   16.87
   ],
   "PKG": [
-   "2026-12-10",
-   242.85,
-   244.13,
-   238.245,
-   238.67
+   "2026-12-11",
+   240.25,
+   245.06,
+   240.44,
+   240.99
   ],
   "PLD": [
-   "2026-12-10",
-   126.76,
-   127.27,
-   124.445,
-   124.54
+   "2026-12-11",
+   124.5,
+   127.21,
+   124.315,
+   125.28
   ],
   "PLNT": [
-   "2026-12-10",
-   55.44,
-   55.64,
-   53.75,
-   54.26
+   "2026-12-11",
+   54.35,
+   54.62,
+   52.05,
+   52.39
   ],
   "PLTR": [
-   "2026-12-10",
-   187.19,
-   192.22,
-   180.38,
-   180.87
+   "2026-12-11",
+   178.285,
+   180.998,
+   173.11,
+   179.83
   ],
   "PM": [
-   "2026-12-10",
-   186.48,
-   187.7,
-   181.35,
-   181.91
+   "2026-12-11",
+   182.44,
+   183.67,
+   179.29,
+   179.46
   ],
   "PNC": [
-   "2026-12-10",
-   206.23,
-   208.33,
-   200.48,
-   200.75
+   "2026-12-11",
+   199.28,
+   201.03,
+   197.44,
+   197.44
   ],
   "PNFP": [
-   "2026-12-10",
-   88.02,
-   89.2875,
-   86.06,
-   86.13
+   "2026-12-11",
+   85.65,
+   86.13,
+   84.155,
+   84.65
   ],
   "PNR": [
-   "2026-12-10",
-   69.48,
-   69.84,
-   67.96,
-   68.21
+   "2026-12-11",
+   68.79,
+   70.09,
+   68.59,
+   68.68
   ],
   "PNW": [
-   "2026-12-10",
-   101.05,
-   101.3,
-   99.43,
-   99.54
+   "2026-12-11",
+   99.84,
+   100.265,
+   96.59,
+   96.95
   ],
   "PODD": [
-   "2026-12-10",
-   135.85,
-   135.85,
-   131.815,
-   133.89
+   "2026-12-11",
+   133.99,
+   137.15,
+   133.99,
+   134.8
   ],
   "POR": [
-   "2026-12-10",
-   45.55,
-   46.0,
-   45.195,
-   45.26
+   "2026-12-11",
+   45.44,
+   45.6294,
+   43.96,
+   43.97
   ],
   "POST": [
-   "2026-12-10",
-   77.69,
-   78.465,
-   76.595,
-   78.18
+   "2026-12-11",
+   78.24,
+   80.275,
+   77.7589,
+   78.32
   ],
   "PPC": [
-   "2026-12-10",
-   28.38,
-   28.98,
-   28.14,
-   28.75
+   "2026-12-11",
+   28.99,
+   29.89,
+   27.47,
+   27.51
   ],
   "PPG": [
-   "2026-12-10",
-   121.23,
-   122.42,
-   118.03,
-   118.14
+   "2026-12-11",
+   119.19,
+   123.76,
+   119.5275,
+   120.52
   ],
   "PPL": [
-   "2026-12-10",
-   34.29,
-   34.5,
-   33.705,
-   33.72
+   "2026-12-11",
+   33.85,
+   33.91,
+   32.765,
+   32.78
   ],
   "PR": [
-   "2026-12-10",
-   21.87,
-   22.12,
-   20.93,
-   21.08
+   "2026-12-11",
+   20.15,
+   20.17,
+   19.31,
+   19.32
   ],
   "PRI": [
-   "2026-12-10",
-   279.65,
-   280.39,
-   263.98,
-   265.58
+   "2026-12-11",
+   264.51,
+   268.345,
+   262.09,
+   262.31
   ],
   "PRU": [
-   "2026-12-10",
-   116.0,
-   117.03,
-   108.68,
-   109.08
+   "2026-12-11",
+   108.0,
+   108.54,
+   105.83,
+   105.94
   ],
   "PSA": [
-   "2026-12-10",
-   334.01,
-   335.015,
-   330.35,
-   330.53
+   "2026-12-11",
+   331.55,
+   333.77,
+   330.15,
+   330.56
   ],
   "PSN": [
-   "2026-12-10",
-   59.44,
-   60.65,
-   58.53,
-   60.32
+   "2026-12-11",
+   60.32,
+   60.69,
+   59.07,
+   60.37
   ],
   "PSX": [
-   "2026-12-10",
-   247.81,
-   249.2611,
-   243.0,
-   246.03
+   "2026-12-11",
+   237.85,
+   239.305,
+   232.77,
+   236.42
   ],
   "PTC": [
-   "2026-12-10",
-   196.49,
-   196.91,
-   196.12,
-   196.18
+   "2026-12-11",
+   196.2,
+   196.695,
+   196.2,
+   196.2
   ],
   "PVH": [
-   "2026-12-10",
-   93.4,
-   94.44,
-   92.3,
-   93.78
+   "2026-12-11",
+   94.48,
+   96.9999,
+   94.14,
+   94.23
   ],
   "PWR": [
-   "2026-12-10",
-   628.67,
-   635.215,
-   597.53,
-   598.57
+   "2026-12-11",
+   599.23,
+   608.95,
+   589.5,
+   596.07
   ],
   "PYPL": [
-   "2026-12-10",
-   56.125,
-   56.456,
-   53.9889,
-   54.56
+   "2026-12-11",
+   54.6,
+   55.91,
+   54.51,
+   55.49
   ],
   "Q": [
-   "2026-12-10",
-   110.13,
-   110.415,
-   103.1,
-   103.38
+   "2026-12-11",
+   103.5,
+   107.51,
+   103.18,
+   106.23
   ],
   "QCOM": [
-   "2026-12-10",
-   156.77,
-   159.7551,
-   151.75,
-   151.96
+   "2026-12-11",
+   153.19,
+   157.34,
+   151.62,
+   155.65
   ],
   "QLYS": [
-   "2026-12-10",
-   244.6,
-   247.35,
-   227.31,
-   228.33
+   "2026-12-11",
+   227.98,
+   238.74,
+   223.08,
+   232.44
   ],
   "R": [
-   "2026-12-10",
-   289.77,
-   289.46,
-   274.605,
-   275.74
+   "2026-12-11",
+   274.51,
+   282.15,
+   270.7377,
+   278.35
   ],
   "RBA": [
-   "2026-12-10",
-   92.7,
-   93.17,
-   91.52,
-   92.12
+   "2026-12-11",
+   92.4,
+   93.91,
+   92.16,
+   92.75
   ],
   "RBC": [
-   "2026-12-10",
-   501.63,
-   503.19,
-   484.38,
-   484.38
+   "2026-12-11",
+   487.03,
+   509.86,
+   485.0,
+   508.93
   ],
   "RCL": [
-   "2026-12-10",
-   330.69,
-   334.29,
-   325.98,
-   326.47
+   "2026-12-11",
+   339.54,
+   345.635,
+   328.03,
+   330.94
   ],
   "RDDT": [
-   "2026-12-10",
-   95.09,
-   97.9999,
-   93.19,
-   93.52
+   "2026-12-11",
+   93.46,
+   95.8051,
+   93.46,
+   94.78
   ],
   "REG": [
-   "2026-12-10",
-   75.12,
-   75.29,
-   74.45,
-   74.49
+   "2026-12-11",
+   74.49,
+   75.19,
+   73.92,
+   74.0
   ],
   "REGN": [
-   "2026-12-10",
-   1043.5699,
-   1054.8,
-   1034.96,
-   1035.6
+   "2026-12-11",
+   1031.74,
+   1056.22,
+   1031.74,
+   1041.1
   ],
   "REXR": [
-   "2026-12-10",
-   35.81,
-   35.915,
-   34.765,
-   34.8
+   "2026-12-11",
+   34.79,
+   35.72,
+   34.67,
+   35.33
   ],
   "RF": [
-   "2026-12-10",
-   25.56,
-   25.885,
-   24.94,
-   25.0
+   "2026-12-11",
+   24.82,
+   24.99,
+   24.385,
+   24.4
   ],
   "RGA": [
-   "2026-12-10",
-   265.14,
-   266.735,
-   247.56,
-   250.28
+   "2026-12-11",
+   247.8,
+   250.06,
+   242.16,
+   242.23
   ],
   "RGEN": [
-   "2026-12-10",
-   174.39,
-   175.145,
-   170.45,
-   172.16
+   "2026-12-11",
+   172.38,
+   173.735,
+   168.345,
+   171.47
   ],
   "RGLD": [
-   "2026-12-10",
-   266.5,
-   268.49,
-   260.77,
-   261.61
+   "2026-12-11",
+   267.01,
+   268.0,
+   255.01,
+   260.77
   ],
   "RH": [
-   "2026-12-10",
-   88.0,
-   88.265,
-   82.7,
-   83.29
+   "2026-12-11",
+   77.225,
+   78.585,
+   63.4,
+   64.46
   ],
   "RIG": [
-   "2026-12-10",
-   5.01,
-   5.08,
-   4.77,
-   4.8
+   "2026-12-11",
+   4.65,
+   4.66,
+   4.45,
+   4.47
   ],
   "RJF": [
-   "2026-12-10",
-   156.76,
-   159.96,
-   153.8,
-   154.01
+   "2026-12-11",
+   153.37,
+   154.925,
+   151.835,
+   151.92
   ],
   "RKT": [
-   "2026-12-10",
-   15.29,
-   15.595,
-   14.78,
-   14.87
+   "2026-12-11",
+   15.17,
+   15.9,
+   15.09,
+   15.54
   ],
   "RL": [
-   "2026-12-10",
-   382.71,
-   386.5,
-   376.4201,
-   381.82
+   "2026-12-11",
+   383.26,
+   399.06,
+   381.545,
+   390.64
   ],
   "RLI": [
-   "2026-12-10",
-   65.8,
-   65.8,
-   64.4,
-   64.66
+   "2026-12-11",
+   64.57,
+   64.95,
+   62.61,
+   62.61
   ],
   "RMBS": [
-   "2026-12-10",
-   80.0,
-   81.8,
-   77.74,
-   77.88
+   "2026-12-11",
+   77.93,
+   83.46,
+   77.93,
+   82.71
   ],
   "RMD": [
-   "2026-12-10",
-   236.0,
-   236.34,
-   231.15,
-   231.33
+   "2026-12-11",
+   232.95,
+   238.795,
+   232.6,
+   237.14
   ],
   "RNR": [
-   "2026-12-10",
-   327.21,
-   329.99,
-   322.395,
-   323.63
+   "2026-12-11",
+   323.21,
+   325.08,
+   319.19,
+   319.36
   ],
   "ROIV": [
-   "2026-12-10",
-   45.54,
-   45.6,
-   43.16,
-   43.25
+   "2026-12-11",
+   43.43,
+   44.53,
+   43.31,
+   43.69
   ],
   "ROK": [
-   "2026-12-10",
-   394.01,
-   397.33,
-   383.291,
-   384.37
+   "2026-12-11",
+   383.68,
+   387.42,
+   381.19,
+   386.16
   ],
   "ROL": [
-   "2026-12-10",
-   37.21,
-   37.19,
-   35.465,
-   36.46
+   "2026-12-11",
+   36.67,
+   37.615,
+   36.535,
+   37.26
   ],
   "ROP": [
-   "2026-12-10",
-   479.21,
-   485.955,
-   471.69,
-   472.56
+   "2026-12-11",
+   471.92,
+   474.47,
+   467.12,
+   467.47
   ],
   "ROST": [
-   "2026-12-10",
-   192.42,
-   193.83,
-   189.17,
-   189.96
+   "2026-12-11",
+   190.5,
+   195.38,
+   189.96,
+   190.33
   ],
   "RPM": [
-   "2026-12-10",
-   104.91,
-   105.74,
-   103.015,
-   103.27
+   "2026-12-11",
+   104.34,
+   106.74,
+   104.54,
+   105.94
   ],
   "RRC": [
-   "2026-12-10",
-   50.29,
-   50.678,
-   49.05,
-   50.05
+   "2026-12-11",
+   49.0,
+   49.97,
+   48.02,
+   48.24
   ],
   "RRX": [
-   "2026-12-10",
-   173.01,
-   175.41,
-   165.015,
-   165.3
+   "2026-12-11",
+   166.32,
+   173.47,
+   164.595,
+   170.37
   ],
   "RS": [
-   "2026-12-10",
-   403.89,
-   410.545,
-   393.83,
-   394.43
+   "2026-12-11",
+   394.02,
+   397.37,
+   389.94,
+   390.54
   ],
   "RSG": [
-   "2026-12-10",
-   247.97,
-   249.07,
-   245.6901,
-   246.58
+   "2026-12-11",
+   245.4,
+   247.795,
+   245.37,
+   245.81
   ],
   "RTX": [
-   "2026-12-10",
-   205.11,
-   205.7799,
-   202.77,
-   204.72
+   "2026-12-11",
+   206.01,
+   208.44,
+   204.89,
+   206.04
   ],
   "RVTY": [
-   "2026-12-10",
-   150.92,
-   151.86,
-   146.96,
-   147.52
+   "2026-12-11",
+   147.18,
+   149.1,
+   144.49,
+   147.57
   ],
   "RYAN": [
-   "2026-12-10",
-   48.38,
-   48.825,
-   46.685,
-   47.31
+   "2026-12-11",
+   47.59,
+   48.5,
+   46.82,
+   47.23
   ],
   "RYN": [
-   "2026-12-10",
-   20.69,
-   20.69,
-   19.88,
-   19.95
+   "2026-12-11",
+   20.1,
+   20.34,
+   19.81,
+   19.83
   ],
   "SAIA": [
-   "2026-12-10",
-   327.26,
-   329.16,
-   314.84,
-   315.28
+   "2026-12-11",
+   313.81,
+   322.05,
+   311.58,
+   320.23
   ],
   "SAIC": [
-   "2026-12-10",
-   161.01,
-   166.105,
-   160.89,
-   164.67
+   "2026-12-11",
+   162.76,
+   164.0,
+   159.55,
+   159.94
   ],
   "SANM": [
-   "2026-12-10",
-   156.31,
-   159.8,
-   153.52,
-   156.67
+   "2026-12-11",
+   157.28,
+   159.97,
+   152.875,
+   159.02
   ],
   "SARO": [
-   "2026-12-10",
-   28.22,
-   28.965,
-   27.96,
-   28.63
+   "2026-12-11",
+   28.9,
+   29.62,
+   28.51,
+   29.08
   ],
   "SBAC": [
-   "2026-12-10",
-   185.39,
-   185.445,
-   179.86,
-   180.14
+   "2026-12-11",
+   181.82,
+   184.27,
+   178.6601,
+   180.3
   ],
   "SBRA": [
-   "2026-12-10",
-   21.94,
-   22.04,
-   21.775,
-   21.805
+   "2026-12-11",
+   21.81,
+   22.125,
+   21.755,
+   21.76
   ],
   "SBUX": [
-   "2026-12-10",
-   106.54,
-   107.205,
-   103.715,
-   104.19
+   "2026-12-11",
+   104.975,
+   105.28,
+   102.5,
+   102.76
   ],
   "SCHW": [
-   "2026-12-10",
-   92.79,
-   94.78,
-   92.195,
-   92.46
+   "2026-12-11",
+   91.6,
+   92.33,
+   90.26,
+   90.36
   ],
   "SCI": [
-   "2026-12-10",
-   73.49,
-   74.395,
-   72.785,
-   73.85
+   "2026-12-11",
+   74.15,
+   74.54,
+   72.73,
+   72.76
   ],
   "SEIC": [
-   "2026-12-10",
-   105.1,
-   106.015,
-   102.43,
-   102.7
+   "2026-12-11",
+   102.615,
+   103.715,
+   101.26,
+   101.58
   ],
   "SF": [
-   "2026-12-10",
-   65.23,
-   65.92,
-   62.87,
-   62.89
+   "2026-12-11",
+   62.86,
+   63.214,
+   62.14,
+   62.51
   ],
   "SFM": [
-   "2026-12-10",
-   50.97,
-   51.72,
-   50.19,
-   50.28
+   "2026-12-11",
+   50.49,
+   51.29,
+   49.02,
+   49.04
   ],
   "SGI": [
-   "2026-12-10",
-   62.9,
-   63.5199,
-   60.76,
-   61.43
+   "2026-12-11",
+   62.7,
+   65.53,
+   62.7,
+   63.72
   ],
   "SHC": [
-   "2026-12-10",
-   16.53,
-   16.646,
-   16.135,
-   16.25
+   "2026-12-11",
+   16.31,
+   16.67,
+   16.19,
+   16.38
   ],
   "SHW": [
-   "2026-12-10",
-   352.59,
-   354.1348,
-   344.46,
-   344.7
+   "2026-12-11",
+   351.4,
+   358.21,
+   347.8,
+   351.96
   ],
   "SIGI": [
-   "2026-12-10",
-   102.85,
-   103.45,
-   100.71,
-   101.46
+   "2026-12-11",
+   101.82,
+   103.02,
+   99.84,
+   100.14
   ],
   "SIRI": [
-   "2026-12-10",
-   32.05,
-   32.315,
-   31.7,
-   32.25
+   "2026-12-11",
+   32.275,
+   32.95,
+   31.84,
+   31.86
   ],
   "SITM": [
-   "2026-12-10",
-   138.47,
-   143.24,
-   134.85,
-   135.91
+   "2026-12-11",
+   138.35,
+   147.86,
+   134.36,
+   147.71
   ],
   "SJM": [
-   "2026-12-10",
-   131.57,
-   132.48,
-   129.245,
-   132.15
+   "2026-12-11",
+   132.78,
+   135.17,
+   129.85,
+   130.23
   ],
   "SKYD": [
-   "2026-12-10",
-   6.5,
-   7.07,
-   6.53,
-   6.93
+   "2026-12-11",
+   6.97,
+   7.21,
+   6.95,
+   7.06
   ],
   "SLAB": [
-   "2026-12-10",
-   222.52,
-   225.52,
-   222.52,
-   225.2
+   "2026-12-11",
+   225.04,
+   225.23,
+   224.68,
+   224.76
   ],
   "SLB": [
-   "2026-12-10",
-   48.04,
-   48.4699,
-   46.52,
-   46.58
+   "2026-12-11",
+   45.2,
+   45.19,
+   44.01,
+   44.11
   ],
   "SLGN": [
-   "2026-12-10",
-   39.49,
-   39.67,
-   38.79,
-   39.06
+   "2026-12-11",
+   39.45,
+   40.145,
+   38.87,
+   38.93
   ],
   "SLM": [
-   "2026-12-10",
-   15.62,
-   15.84,
-   14.871,
-   14.9
+   "2026-12-11",
+   14.93,
+   15.73,
+   14.91,
+   15.21
   ],
   "SMCI": [
-   "2026-12-10",
-   23.37,
-   24.0923,
-   22.04,
-   22.37
+   "2026-12-11",
+   22.33,
+   22.49,
+   21.3401,
+   21.58
   ],
   "SMG": [
-   "2026-12-10",
-   58.29,
-   58.535,
-   56.315,
-   56.45
+   "2026-12-11",
+   57.03,
+   58.56,
+   55.93,
+   55.95
   ],
   "SMTC": [
-   "2026-12-10",
-   102.25,
-   105.28,
-   98.7,
-   99.38
+   "2026-12-11",
+   100.22,
+   104.92,
+   97.68,
+   104.2
   ],
   "SN": [
-   "2026-12-10",
-   251.46,
-   252.365,
-   245.2,
-   246.83
+   "2026-12-11",
+   246.2,
+   247.87,
+   236.79,
+   241.23
   ],
   "SNA": [
-   "2026-12-10",
-   351.56,
-   353.12,
-   344.65,
-   344.95
-  ],
-  "SNDK": [
-   "2026-12-10",
-   91.34,
-   96.3,
-   84.92,
-   85.43
-  ],
-  "SNPS": [
-   "2026-12-10",
-   454.0,
-   461.0,
-   441.03,
-   442.37
-  ],
-  "SNX": [
-   "2026-12-10",
-   233.05,
-   237.64,
-   224.72,
-   226.25
-  ],
-  "SO": [
-   "2026-12-10",
-   94.16,
-   95.0596,
-   93.56,
-   93.93
-  ],
-  "SOLS": [
-   "2026-12-10",
-   70.64,
-   71.11,
-   67.22,
-   67.43
-  ],
-  "SOLV": [
-   "2026-12-10",
-   86.01,
-   86.12,
-   84.01,
-   84.18
-  ],
-  "SON": [
-   "2026-12-10",
-   47.35,
-   47.705,
-   45.96,
-   45.97
-  ],
-  "SPG": [
-   "2026-12-10",
-   228.34,
-   229.5229,
-   226.05,
-   226.16
-  ],
-  "SPGI": [
-   "2026-12-10",
-   470.14,
-   473.75,
-   460.165,
-   460.61
-  ],
-  "SPXC": [
-   "2026-12-10",
-   143.44,
-   144.71,
-   138.27,
-   139.53
-  ],
-  "SR": [
-   "2026-12-10",
-   82.81,
-   83.865,
-   82.605,
-   83.12
-  ],
-  "SRE": [
-   "2026-12-10",
-   80.6,
-   81.2068,
-   78.74,
-   78.89
-  ],
-  "SSB": [
-   "2026-12-10",
-   92.28,
-   93.0732,
-   90.74,
-   90.83
-  ],
-  "SSD": [
-   "2026-12-10",
-   192.88,
-   195.27,
-   186.85,
-   187.1
-  ],
-  "ST": [
-   "2026-12-10",
-   38.15,
-   38.455,
-   36.97,
-   36.97
-  ],
-  "STAG": [
-   "2026-12-10",
-   36.29,
-   36.43,
-   35.9,
-   35.9
-  ],
-  "STE": [
-   "2026-12-10",
-   253.87,
-   252.985,
-   248.425,
-   249.15
-  ],
-  "STLD": [
-   "2026-12-10",
-   220.1,
-   222.855,
-   212.72,
-   212.94
-  ],
-  "STRL": [
-   "2026-12-10",
-   291.74,
-   293.6548,
-   273.06,
-   274.62
-  ],
-  "STT": [
-   "2026-12-10",
-   157.35,
-   160.975,
-   155.41,
-   155.58
-  ],
-  "STWD": [
-   "2026-12-10",
-   11.0,
-   11.055,
-   10.75,
-   10.78
-  ],
-  "STX": [
-   "2026-12-10",
-   523.4,
-   547.0,
-   503.92,
-   504.57
-  ],
-  "STZ": [
-   "2026-12-10",
-   143.64,
-   144.565,
-   141.6,
-   142.65
-  ],
-  "SUI": [
-   "2026-12-10",
-   119.28,
-   119.79,
-   118.11,
-   118.19
-  ],
-  "SW": [
-   "2026-12-10",
-   40.6,
-   40.91,
-   38.04,
-   38.04
-  ],
-  "SWK": [
-   "2026-12-10",
-   105.63,
-   105.955,
-   100.15,
-   100.16
-  ],
-  "SWKS": [
-   "2026-12-10",
-   76.63,
-   77.81,
-   75.21,
-   75.41
-  ],
-  "SWX": [
-   "2026-12-10",
-   87.6,
-   87.81,
-   85.29,
-   85.62
-  ],
-  "SYF": [
-   "2026-12-10",
-   65.01,
-   65.6,
-   63.23,
-   63.32
-  ],
-  "SYK": [
-   "2026-12-10",
-   301.45,
-   305.2,
-   294.525,
-   294.97
-  ],
-  "SYNA": [
-   "2026-12-10",
-   115.65,
-   115.9,
-   115.07,
-   115.49
-  ],
-  "SYY": [
-   "2026-12-10",
-   79.73,
-   80.0,
-   78.625,
-   79.15
-  ],
-  "T": [
-   "2026-12-10",
-   22.38,
-   22.53,
-   22.07,
-   22.47
-  ],
-  "TDG": [
-   "2026-12-10",
-   1270.0,
-   1286.52,
-   1259.15,
-   1261.72
-  ],
-  "TDY": [
-   "2026-12-10",
-   655.99,
-   660.0,
-   644.91,
-   645.98
-  ],
-  "TEL": [
-   "2026-12-10",
-   207.01,
-   208.88,
-   198.88,
-   198.97
-  ],
-  "TER": [
-   "2026-12-10",
-   223.0,
-   231.0,
-   210.88,
-   211.44
-  ],
-  "TEX": [
-   "2026-12-10",
-   59.42,
-   59.58,
-   56.295,
-   56.37
-  ],
-  "TFC": [
-   "2026-12-10",
-   44.07,
-   44.47,
-   42.885,
-   42.93
-  ],
-  "TGT": [
-   "2026-12-10",
-   166.0,
-   168.0,
-   164.58,
-   164.99
-  ],
-  "THC": [
-   "2026-12-10",
-   275.55,
-   278.68,
-   272.665,
-   278.48
-  ],
-  "THG": [
-   "2026-12-10",
-   238.0,
-   239.2549,
-   234.0,
-   235.61
-  ],
-  "THO": [
-   "2026-12-10",
-   69.9,
-   70.375,
-   68.05,
-   68.51
-  ],
-  "TJX": [
-   "2026-12-10",
-   136.0,
-   136.585,
-   132.82,
-   133.01
-  ],
-  "TKO": [
-   "2026-12-10",
-   211.92,
-   213.59,
-   199.64,
-   208.36
-  ],
-  "TKR": [
-   "2026-12-10",
-   108.64,
-   110.27,
-   105.07,
-   105.35
-  ],
-  "TLN": [
-   "2026-12-10",
-   371.22,
-   375.4,
-   357.59,
-   357.98
-  ],
-  "TMO": [
-   "2026-12-10",
-   692.27,
-   695.68,
-   671.83,
-   673.88
-  ],
-  "TMUS": [
-   "2026-12-10",
-   161.91,
-   163.26,
-   159.7386,
-   161.43
-  ],
-  "TNL": [
-   "2026-12-10",
-   82.82,
-   83.775,
-   81.96,
-   82.02
-  ],
-  "TOL": [
-   "2026-12-10",
-   140.32,
-   141.19,
-   138.32,
-   138.51
-  ],
-  "TOST": [
-   "2026-12-10",
-   34.24,
-   34.495,
-   32.355,
-   32.41
-  ],
-  "TPL": [
-   "2026-12-10",
-   272.82,
-   275.9397,
-   261.88,
-   267.78
-  ],
-  "TPR": [
-   "2026-12-10",
-   124.03,
-   124.5,
-   119.68,
-   119.97
-  ],
-  "TREX": [
-   "2026-12-10",
-   52.73,
-   52.455,
-   51.14,
-   51.45
-  ],
-  "TRGP": [
-   "2026-12-10",
-   311.5,
-   314.24,
-   307.02,
-   307.6
-  ],
-  "TRMB": [
-   "2026-12-10",
-   53.67,
-   53.995,
-   52.89,
-   53.2
-  ],
-  "TROW": [
-   "2026-12-10",
-   100.02,
-   101.22,
-   97.365,
-   97.44
-  ],
-  "TRU": [
-   "2026-12-10",
-   75.17,
-   75.98,
-   73.23,
-   73.61
-  ],
-  "TRV": [
-   "2026-12-10",
-   401.34,
-   404.33,
-   389.6,
-   390.8
-  ],
-  "TSCO": [
-   "2026-12-10",
-   34.75,
-   35.03,
-   34.1569,
-   34.61
-  ],
-  "TSLA": [
-   "2026-12-10",
-   349.348,
-   362.4499,
-   345.7505,
-   347.87
-  ],
-  "TSN": [
-   "2026-12-10",
-   62.22,
-   63.3,
-   62.12,
-   63.29
-  ],
-  "TT": [
-   "2026-12-10",
-   407.84,
-   409.55,
-   394.0775,
-   394.93
-  ],
-  "TTC": [
-   "2026-12-10",
-   104.77,
-   105.04,
-   101.68,
-   101.71
-  ],
-  "TTEK": [
-   "2026-12-10",
-   37.5,
-   37.8499,
-   36.82,
-   36.85
-  ],
-  "TTMI": [
-   "2026-12-10",
-   61.92,
-   64.54,
-   59.605,
-   59.75
-  ],
-  "TTWO": [
-   "2026-12-10",
-   236.8,
-   236.8,
-   224.4,
-   225.8
-  ],
-  "TWLO": [
-   "2026-12-10",
-   180.18,
-   185.33,
-   168.81,
-   169.13
-  ],
-  "TXN": [
-   "2026-12-10",
-   278.51,
-   282.26,
-   269.52,
-   269.79
-  ],
-  "TXNM": [
-   "2026-12-10",
-   59.23,
-   59.43,
-   59.27,
-   59.36
-  ],
-  "TXRH": [
-   "2026-12-10",
-   189.24,
-   189.24,
-   185.83,
-   187.36
-  ],
-  "TXT": [
-   "2026-12-10",
-   81.49,
-   81.62,
-   80.61,
-   80.87
-  ],
-  "TYL": [
-   "2026-12-10",
-   418.88,
-   422.3,
-   414.1,
-   418.65
-  ],
-  "UAL": [
-   "2026-12-10",
-   104.55,
-   106.99,
-   102.09,
-   102.15
-  ],
-  "UBER": [
-   "2026-12-10",
-   60.925,
-   62.405,
-   60.47,
-   60.55
-  ],
-  "UBSI": [
-   "2026-12-10",
-   43.13,
-   43.39,
-   42.515,
-   42.58
-  ],
-  "UDR": [
-   "2026-12-10",
-   36.44,
-   36.595,
-   36.13,
-   36.36
-  ],
-  "UFPI": [
-   "2026-12-10",
-   78.75,
-   79.07,
-   76.33,
-   76.45
-  ],
-  "UGI": [
-   "2026-12-10",
-   33.07,
-   33.31,
-   32.39,
-   32.55
-  ],
-  "UHS": [
-   "2026-12-10",
-   173.42,
-   178.37,
-   172.61,
-   178.3
-  ],
-  "ULS": [
-   "2026-12-10",
-   82.72,
-   82.935,
-   78.97,
-   79.19
-  ],
-  "ULTA": [
-   "2026-12-10",
-   650.99,
-   653.5,
-   630.86,
-   636.55
-  ],
-  "UMBF": [
-   "2026-12-10",
-   119.59,
-   120.97,
-   118.205,
-   118.45
-  ],
-  "UNH": [
-   "2026-12-10",
-   358.3,
-   359.225,
-   345.48,
-   346.02
-  ],
-  "UNM": [
-   "2026-12-10",
-   76.3,
-   77.545,
-   73.45,
-   73.85
-  ],
-  "UNP": [
-   "2026-12-10",
-   291.28,
-   292.16,
-   284.47,
-   284.58
-  ],
-  "UPS": [
-   "2026-12-10",
-   111.1,
-   111.4931,
-   108.445,
-   109.23
-  ],
-  "URI": [
-   "2026-12-10",
-   1150.63,
-   1152.55,
-   1047.61,
-   1048.8199
-  ],
-  "USB": [
-   "2026-12-10",
-   54.88,
-   55.51,
-   53.35,
-   53.42
-  ],
-  "USFD": [
-   "2026-12-10",
-   112.61,
-   113.5,
-   112.22,
-   112.36
-  ],
-  "UTHR": [
-   "2026-12-10",
-   550.08,
-   553.845,
-   540.33,
-   545.08
-  ],
-  "V": [
-   "2026-12-10",
-   436.29,
-   438.1226,
-   428.53,
-   430.51
-  ],
-  "VC": [
-   "2026-12-10",
-   89.17,
-   91.13,
-   87.605,
-   87.95
-  ],
-  "VEEV": [
-   "2026-12-10",
-   273.23,
-   276.77,
-   270.0,
-   270.39
-  ],
-  "VFC": [
-   "2026-12-10",
-   18.39,
-   18.4,
-   17.815,
-   17.97
-  ],
-  "VIAV": [
-   "2026-12-10",
-   31.78,
-   32.74,
-   30.295,
-   30.3
-  ],
-  "VICI": [
-   "2026-12-10",
-   24.28,
-   24.3752,
-   23.87,
-   23.88
-  ],
-  "VICR": [
-   "2026-12-10",
-   130.2,
-   132.04,
-   122.31,
-   122.94
-  ],
-  "VLO": [
-   "2026-12-10",
-   345.0,
-   348.57,
-   338.24,
+   "2026-12-11",
+   345.6,
+   349.985,
+   344.33,
    345.05
   ],
+  "SNDK": [
+   "2026-12-11",
+   86.59,
+   87.56,
+   82.62,
+   85.59
+  ],
+  "SNPS": [
+   "2026-12-11",
+   439.71,
+   446.3,
+   430.1501,
+   435.0
+  ],
+  "SNX": [
+   "2026-12-11",
+   224.09,
+   226.41,
+   217.8,
+   219.36
+  ],
+  "SO": [
+   "2026-12-11",
+   94.23,
+   94.58,
+   92.33,
+   92.47
+  ],
+  "SOLS": [
+   "2026-12-11",
+   68.49,
+   70.27,
+   67.385,
+   69.79
+  ],
+  "SOLV": [
+   "2026-12-11",
+   84.98,
+   84.99,
+   83.62,
+   83.65
+  ],
+  "SON": [
+   "2026-12-11",
+   46.34,
+   47.85,
+   46.31,
+   46.6
+  ],
+  "SPG": [
+   "2026-12-11",
+   226.25,
+   230.83,
+   226.2,
+   227.78
+  ],
+  "SPGI": [
+   "2026-12-11",
+   458.74,
+   464.74,
+   458.45,
+   459.89
+  ],
+  "SPXC": [
+   "2026-12-11",
+   139.86,
+   143.495,
+   139.485,
+   141.63
+  ],
+  "SR": [
+   "2026-12-11",
+   82.68,
+   82.54,
+   80.14,
+   80.26
+  ],
+  "SRE": [
+   "2026-12-11",
+   79.67,
+   80.515,
+   76.25,
+   76.66
+  ],
+  "SSB": [
+   "2026-12-11",
+   90.32,
+   90.9885,
+   87.89,
+   87.99
+  ],
+  "SSD": [
+   "2026-12-11",
+   188.58,
+   194.75,
+   188.78,
+   190.21
+  ],
+  "ST": [
+   "2026-12-11",
+   37.09,
+   37.8,
+   37.075,
+   37.3
+  ],
+  "STAG": [
+   "2026-12-11",
+   35.84,
+   36.58,
+   35.77,
+   36.01
+  ],
+  "STE": [
+   "2026-12-11",
+   251.2,
+   254.24,
+   250.34,
+   251.33
+  ],
+  "STLD": [
+   "2026-12-11",
+   213.59,
+   213.67,
+   207.93,
+   208.88
+  ],
+  "STRL": [
+   "2026-12-11",
+   279.49,
+   288.99,
+   269.37,
+   286.42
+  ],
+  "STT": [
+   "2026-12-11",
+   154.6,
+   156.565,
+   152.9523,
+   155.05
+  ],
+  "STWD": [
+   "2026-12-11",
+   10.82,
+   10.93,
+   10.75,
+   10.82
+  ],
+  "STX": [
+   "2026-12-11",
+   506.005,
+   512.7973,
+   494.0,
+   509.54
+  ],
+  "STZ": [
+   "2026-12-11",
+   143.21,
+   145.61,
+   143.4,
+   143.57
+  ],
+  "SUI": [
+   "2026-12-11",
+   118.97,
+   120.19,
+   118.39,
+   119.38
+  ],
+  "SW": [
+   "2026-12-11",
+   38.39,
+   40.38,
+   38.275,
+   39.52
+  ],
+  "SWK": [
+   "2026-12-11",
+   100.83,
+   104.21,
+   100.83,
+   101.71
+  ],
+  "SWKS": [
+   "2026-12-11",
+   75.32,
+   78.41,
+   74.15,
+   78.21
+  ],
+  "SWX": [
+   "2026-12-11",
+   85.84,
+   85.97,
+   83.03,
+   83.03
+  ],
+  "SYF": [
+   "2026-12-11",
+   63.19,
+   64.005,
+   62.46,
+   62.47
+  ],
+  "SYK": [
+   "2026-12-11",
+   296.5,
+   305.145,
+   295.77,
+   300.61
+  ],
+  "SYNA": [
+   "2026-12-11",
+   115.49,
+   116.77,
+   115.41,
+   116.52
+  ],
+  "SYY": [
+   "2026-12-11",
+   78.76,
+   79.52,
+   77.745,
+   78.15
+  ],
+  "T": [
+   "2026-12-11",
+   22.37,
+   22.8,
+   22.35,
+   22.53
+  ],
+  "TDG": [
+   "2026-12-11",
+   1275.0,
+   1304.02,
+   1271.33,
+   1285.67
+  ],
+  "TDY": [
+   "2026-12-11",
+   646.46,
+   660.6637,
+   645.98,
+   656.27
+  ],
+  "TEL": [
+   "2026-12-11",
+   199.23,
+   206.44,
+   198.3,
+   206.2
+  ],
+  "TER": [
+   "2026-12-11",
+   215.06,
+   226.48,
+   209.0,
+   225.77
+  ],
+  "TEX": [
+   "2026-12-11",
+   56.8,
+   58.08,
+   56.57,
+   56.6
+  ],
+  "TFC": [
+   "2026-12-11",
+   42.63,
+   43.09,
+   42.105,
+   42.15
+  ],
+  "TGT": [
+   "2026-12-11",
+   165.33,
+   168.51,
+   164.25,
+   164.3
+  ],
+  "THC": [
+   "2026-12-11",
+   282.01,
+   287.96,
+   279.52,
+   283.36
+  ],
+  "THG": [
+   "2026-12-11",
+   232.87,
+   235.97,
+   224.92,
+   225.06
+  ],
+  "THO": [
+   "2026-12-11",
+   68.97,
+   70.38,
+   67.18,
+   67.31
+  ],
+  "TJX": [
+   "2026-12-11",
+   134.25,
+   138.45,
+   133.6401,
+   135.14
+  ],
+  "TKO": [
+   "2026-12-11",
+   210.37,
+   214.91,
+   208.485,
+   214.55
+  ],
+  "TKR": [
+   "2026-12-11",
+   105.55,
+   109.0,
+   105.35,
+   107.48
+  ],
+  "TLN": [
+   "2026-12-11",
+   366.1,
+   368.24,
+   352.6575,
+   360.81
+  ],
+  "TMO": [
+   "2026-12-11",
+   670.99,
+   684.49,
+   665.45,
+   671.34
+  ],
+  "TMUS": [
+   "2026-12-11",
+   162.02,
+   163.12,
+   157.88,
+   158.27
+  ],
+  "TNL": [
+   "2026-12-11",
+   82.15,
+   84.0,
+   81.935,
+   82.76
+  ],
+  "TOL": [
+   "2026-12-11",
+   140.59,
+   143.5352,
+   137.76,
+   137.76
+  ],
+  "TOST": [
+   "2026-12-11",
+   32.46,
+   33.455,
+   32.37,
+   33.19
+  ],
+  "TPL": [
+   "2026-12-11",
+   262.43,
+   264.01,
+   254.29,
+   254.99
+  ],
+  "TPR": [
+   "2026-12-11",
+   120.47,
+   124.18,
+   120.27,
+   120.92
+  ],
+  "TREX": [
+   "2026-12-11",
+   52.58,
+   54.71,
+   51.995,
+   53.36
+  ],
+  "TRGP": [
+   "2026-12-11",
+   298.07,
+   301.1045,
+   290.0,
+   290.82
+  ],
+  "TRMB": [
+   "2026-12-11",
+   53.14,
+   54.13,
+   52.6275,
+   52.9
+  ],
+  "TROW": [
+   "2026-12-11",
+   97.0,
+   99.1,
+   95.71,
+   96.2
+  ],
+  "TRU": [
+   "2026-12-11",
+   73.7,
+   75.16,
+   73.7,
+   73.92
+  ],
+  "TRV": [
+   "2026-12-11",
+   387.62,
+   388.26,
+   378.205,
+   379.68
+  ],
+  "TSCO": [
+   "2026-12-11",
+   34.785,
+   36.34,
+   34.73,
+   35.41
+  ],
+  "TSLA": [
+   "2026-12-11",
+   345.82,
+   352.9499,
+   343.6,
+   349.17
+  ],
+  "TSN": [
+   "2026-12-11",
+   63.44,
+   64.03,
+   62.62,
+   62.74
+  ],
+  "TT": [
+   "2026-12-11",
+   393.53,
+   403.725,
+   392.4,
+   400.31
+  ],
+  "TTC": [
+   "2026-12-11",
+   102.04,
+   103.24,
+   101.93,
+   101.94
+  ],
+  "TTEK": [
+   "2026-12-11",
+   36.81,
+   37.21,
+   36.49,
+   36.59
+  ],
+  "TTMI": [
+   "2026-12-11",
+   60.165,
+   61.55,
+   58.0,
+   61.28
+  ],
+  "TTWO": [
+   "2026-12-11",
+   226.25,
+   233.6599,
+   224.9761,
+   231.96
+  ],
+  "TWLO": [
+   "2026-12-11",
+   167.36,
+   169.475,
+   164.47,
+   165.49
+  ],
+  "TXN": [
+   "2026-12-11",
+   272.74,
+   279.785,
+   269.25,
+   275.85
+  ],
+  "TXNM": [
+   "2026-12-11",
+   59.36,
+   59.49,
+   59.125,
+   59.13
+  ],
+  "TXRH": [
+   "2026-12-11",
+   189.15,
+   193.07,
+   188.05,
+   189.69
+  ],
+  "TXT": [
+   "2026-12-11",
+   81.19,
+   82.575,
+   80.98,
+   81.06
+  ],
+  "TYL": [
+   "2026-12-11",
+   417.26,
+   419.97,
+   411.95,
+   413.63
+  ],
+  "UAL": [
+   "2026-12-11",
+   107.265,
+   113.78,
+   107.0,
+   113.19
+  ],
+  "UBER": [
+   "2026-12-11",
+   59.92,
+   61.21,
+   59.8,
+   60.37
+  ],
+  "UBSI": [
+   "2026-12-11",
+   42.0,
+   42.335,
+   41.63,
+   41.7
+  ],
+  "UDR": [
+   "2026-12-11",
+   36.47,
+   36.99,
+   36.4,
+   36.53
+  ],
+  "UFPI": [
+   "2026-12-11",
+   77.13,
+   79.745,
+   77.13,
+   77.35
+  ],
+  "UGI": [
+   "2026-12-11",
+   32.995,
+   33.3507,
+   31.93,
+   32.05
+  ],
+  "UHS": [
+   "2026-12-11",
+   179.08,
+   180.31,
+   177.76,
+   178.02
+  ],
+  "ULS": [
+   "2026-12-11",
+   79.79,
+   81.91,
+   78.23,
+   81.45
+  ],
+  "ULTA": [
+   "2026-12-11",
+   629.69,
+   652.8922,
+   621.78,
+   637.04
+  ],
+  "UMBF": [
+   "2026-12-11",
+   117.66,
+   119.255,
+   116.0,
+   116.59
+  ],
+  "UNH": [
+   "2026-12-11",
+   345.5,
+   346.25,
+   339.9,
+   341.69
+  ],
+  "UNM": [
+   "2026-12-11",
+   72.66,
+   73.45,
+   71.5514,
+   71.64
+  ],
+  "UNP": [
+   "2026-12-11",
+   284.89,
+   289.71,
+   282.8905,
+   286.6
+  ],
+  "UPS": [
+   "2026-12-11",
+   109.125,
+   111.68,
+   108.5,
+   109.63
+  ],
+  "URI": [
+   "2026-12-11",
+   1047.63,
+   1083.0923,
+   1045.9406,
+   1056.86
+  ],
+  "USB": [
+   "2026-12-11",
+   53.0,
+   53.63,
+   52.44,
+   52.49
+  ],
+  "USFD": [
+   "2026-12-11",
+   112.42,
+   114.2999,
+   111.995,
+   112.81
+  ],
+  "UTHR": [
+   "2026-12-11",
+   541.57,
+   557.29,
+   538.85,
+   539.97
+  ],
+  "V": [
+   "2026-12-11",
+   425.8,
+   434.0799,
+   426.74,
+   429.4
+  ],
+  "VC": [
+   "2026-12-11",
+   88.35,
+   90.04,
+   86.91,
+   86.96
+  ],
+  "VEEV": [
+   "2026-12-11",
+   270.0,
+   273.4697,
+   263.6,
+   264.62
+  ],
+  "VFC": [
+   "2026-12-11",
+   18.27,
+   18.955,
+   18.1,
+   18.1
+  ],
+  "VIAV": [
+   "2026-12-11",
+   30.255,
+   31.7,
+   29.73,
+   31.38
+  ],
+  "VICI": [
+   "2026-12-11",
+   24.0,
+   24.235,
+   23.84,
+   23.84
+  ],
+  "VICR": [
+   "2026-12-11",
+   124.78,
+   127.93,
+   119.96,
+   127.33
+  ],
+  "VLO": [
+   "2026-12-11",
+   335.0,
+   336.52,
+   326.74,
+   332.46
+  ],
   "VLTO": [
-   "2026-12-10",
-   117.49,
-   118.13,
-   115.26,
-   115.52
+   "2026-12-11",
+   115.52,
+   116.9,
+   114.928,
+   115.61
   ],
   "VLY": [
-   "2026-12-10",
-   12.82,
-   12.87,
-   12.465,
-   12.47
+   "2026-12-11",
+   12.39,
+   12.45,
+   12.16,
+   12.17
   ],
   "VMC": [
-   "2026-12-10",
-   286.03,
-   289.3,
-   280.89,
-   281.02
+   "2026-12-11",
+   282.69,
+   291.87,
+   285.13,
+   288.11
   ],
   "VMI": [
-   "2026-12-10",
-   413.18,
-   414.6599,
-   397.49,
-   398.77
+   "2026-12-11",
+   398.85,
+   408.5599,
+   398.715,
+   401.56
   ],
   "VMRK": [
-   "2026-12-10",
-   65.92,
-   66.3,
-   65.38,
-   65.76
+   "2026-12-11",
+   65.61,
+   66.875,
+   65.5,
+   66.17
   ],
   "VNO": [
-   "2026-12-10",
-   36.1,
-   36.4302,
-   35.48,
-   35.77
+   "2026-12-11",
+   35.91,
+   37.205,
+   35.71,
+   36.57
   ],
   "VNOM": [
-   "2026-12-10",
-   42.29,
-   42.6,
-   41.545,
-   41.66
+   "2026-12-11",
+   40.029,
+   40.27,
+   38.9,
+   38.93
   ],
   "VNT": [
-   "2026-12-10",
-   44.39,
-   45.47,
-   42.99,
-   43.02
+   "2026-12-11",
+   43.04,
+   44.355,
+   43.265,
+   43.89
   ],
   "VOYA": [
-   "2026-12-10",
-   94.15,
-   94.76,
-   89.18,
-   89.28
+   "2026-12-11",
+   88.23,
+   88.59,
+   85.9,
+   86.19
   ],
   "VRSK": [
-   "2026-12-10",
-   209.05,
-   215.73,
-   209.05,
-   211.29
+   "2026-12-11",
+   210.36,
+   215.62,
+   209.76,
+   211.05
   ],
   "VRSN": [
-   "2026-12-10",
-   325.41,
-   328.54,
-   321.325,
-   321.97
+   "2026-12-11",
+   320.48,
+   326.08,
+   320.232,
+   324.75
   ],
   "VRT": [
-   "2026-12-10",
-   180.4,
-   185.055,
-   170.1,
-   170.46
+   "2026-12-11",
+   171.22,
+   173.5,
+   166.1601,
+   172.29
   ],
   "VRTX": [
-   "2026-12-10",
-   533.36,
-   540.0,
-   522.91,
-   524.58
+   "2026-12-11",
+   527.4,
+   532.723,
+   521.24,
+   521.38
   ],
   "VST": [
-   "2026-12-10",
-   135.3,
-   138.295,
-   131.06,
-   131.62
+   "2026-12-11",
+   134.745,
+   135.48,
+   125.33,
+   125.45
   ],
   "VTR": [
-   "2026-12-10",
-   88.6,
-   88.995,
-   87.89,
-   88.15
+   "2026-12-11",
+   88.09,
+   89.81,
+   87.9,
+   88.69
   ],
   "VTRS": [
-   "2026-12-10",
-   20.07,
-   20.18,
+   "2026-12-11",
    19.28,
-   19.31
+   19.64,
+   19.165,
+   19.2
   ],
   "VVV": [
-   "2026-12-10",
-   38.51,
-   38.9,
-   37.435,
-   37.61
+   "2026-12-11",
+   37.93,
+   39.26,
+   37.84,
+   38.37
   ],
   "VYLR": [
-   "2026-12-10",
-   69.0,
-   69.96,
-   68.3,
-   68.94
+   "2026-12-11",
+   68.94,
+   69.67,
+   67.01,
+   67.03
   ],
   "VZ": [
-   "2026-12-10",
-   48.48,
-   48.55,
-   47.63,
-   48.01
+   "2026-12-11",
+   48.025,
+   48.435,
+   47.8,
+   47.93
   ],
   "WAB": [
-   "2026-12-10",
-   289.58,
-   291.67,
-   281.315,
-   281.82
+   "2026-12-11",
+   282.5,
+   286.865,
+   281.51,
+   285.99
   ],
   "WAL": [
-   "2026-12-10",
-   64.33,
-   64.98,
-   62.98,
-   63.02
+   "2026-12-11",
+   62.58,
+   63.18,
+   61.24,
+   61.65
   ],
   "WAT": [
-   "2026-12-10",
-   473.3,
-   473.3,
-   456.09,
-   456.23
+   "2026-12-11",
+   455.7,
+   465.5,
+   453.45,
+   460.78
   ],
   "WCC": [
-   "2026-12-10",
-   314.37,
-   317.62,
-   298.335,
-   298.46
+   "2026-12-11",
+   298.46,
+   300.665,
+   295.17,
+   297.39
   ],
   "WDAY": [
-   "2026-12-10",
-   169.66,
-   172.425,
-   165.22,
-   166.35
+   "2026-12-11",
+   165.93,
+   166.955,
+   163.83,
+   163.99
   ],
   "WDC": [
-   "2026-12-10",
-   307.57,
-   321.8,
-   296.23,
-   296.74
+   "2026-12-11",
+   296.19,
+   306.71,
+   290.11,
+   303.89
   ],
   "WEC": [
-   "2026-12-10",
-   117.47,
-   118.35,
-   117.075,
-   117.49
+   "2026-12-11",
+   117.89,
+   118.17,
+   115.01,
+   115.05
   ],
   "WELL": [
-   "2026-12-10",
-   251.7,
-   253.045,
-   249.93,
-   250.76
+   "2026-12-11",
+   250.67,
+   254.46,
+   249.95,
+   251.32
   ],
   "WEX": [
-   "2026-12-10",
-   184.85,
-   186.68,
-   175.59,
-   176.29
+   "2026-12-11",
+   174.53,
+   175.07,
+   167.375,
+   167.83
   ],
   "WFC": [
-   "2026-12-10",
-   78.49,
-   80.34,
-   76.72,
-   76.81
+   "2026-12-11",
+   76.05,
+   77.18,
+   75.54,
+   75.61
   ],
   "WFRD": [
-   "2026-12-10",
-   80.43,
-   81.56,
-   78.65,
-   78.86
+   "2026-12-11",
+   76.79,
+   77.5,
+   74.35,
+   74.5
   ],
   "WH": [
-   "2026-12-10",
-   78.17,
-   78.325,
-   77.25,
-   77.38
+   "2026-12-11",
+   77.84,
+   80.1,
+   77.88,
+   79.02
   ],
   "WHR": [
-   "2026-12-10",
-   22.045,
-   22.1,
-   20.42,
-   20.49
+   "2026-12-11",
+   21.17,
+   21.83,
+   20.73,
+   20.8
   ],
   "WING": [
-   "2026-12-10",
-   153.51,
-   154.5,
-   148.91,
-   149.26
+   "2026-12-11",
+   151.76,
+   159.95,
+   150.3,
+   158.85
   ],
   "WLK": [
-   "2026-12-10",
-   60.2,
-   60.545,
-   56.41,
-   56.43
+   "2026-12-11",
+   56.31,
+   58.86,
+   56.11,
+   57.69
   ],
   "WM": [
-   "2026-12-10",
-   242.81,
-   244.3,
-   240.72,
-   242.45
+   "2026-12-11",
+   241.77,
+   243.0,
+   240.3001,
+   240.53
   ],
   "WMB": [
-   "2026-12-10",
-   72.75,
-   73.29,
-   71.135,
-   71.18
+   "2026-12-11",
+   69.47,
+   70.62,
+   68.55,
+   68.64
   ],
   "WMG": [
-   "2026-12-10",
-   33.44,
-   33.96,
-   33.3,
-   33.42
+   "2026-12-11",
+   33.4,
+   34.47,
+   33.4,
+   33.71
   ],
   "WMS": [
-   "2026-12-10",
-   119.16,
-   119.705,
-   115.1,
-   115.27
+   "2026-12-11",
+   116.97,
+   121.486,
+   116.44,
+   118.9
   ],
   "WMT": [
-   "2026-12-10",
-   124.83,
-   125.69,
-   123.5,
-   124.62
+   "2026-12-11",
+   125.0,
+   126.54,
+   124.08,
+   124.17
   ],
   "WPC": [
-   "2026-12-10",
-   64.56,
-   65.27,
-   64.34,
-   65.22
+   "2026-12-11",
+   65.62,
+   66.765,
+   65.28,
+   65.28
   ],
   "WRB": [
-   "2026-12-10",
-   76.06,
-   76.53,
-   75.09,
-   75.64
+   "2026-12-11",
+   75.3,
+   77.0849,
+   73.22,
+   73.28
   ],
   "WSM": [
-   "2026-12-10",
-   187.07,
-   187.07,
-   182.3575,
-   183.16
+   "2026-12-11",
+   181.4,
+   187.6,
+   180.4,
+   182.39
   ],
   "WSO": [
-   "2026-12-10",
-   312.86,
-   314.115,
-   304.2,
-   305.95
+   "2026-12-11",
+   305.0,
+   316.24,
+   304.81,
+   310.16
   ],
   "WST": [
-   "2026-12-10",
-   360.65,
-   366.6,
-   355.95,
-   365.01
+   "2026-12-11",
+   363.63,
+   375.52,
+   360.39,
+   366.52
   ],
   "WTFC": [
-   "2026-12-10",
-   138.33,
-   139.5,
-   134.95,
-   135.07
+   "2026-12-11",
+   134.08,
+   134.83,
+   132.14,
+   132.15
   ],
   "WTRG": [
-   "2026-12-10",
-   47.12,
-   47.785,
-   46.88,
-   47.66
+   "2026-12-11",
+   47.8,
+   48.26,
+   47.535,
+   47.58
   ],
   "WTS": [
-   "2026-12-10",
-   359.2,
-   360.58,
-   347.36,
-   347.93
+   "2026-12-11",
+   348.44,
+   360.06,
+   347.99,
+   352.75
   ],
   "WTW": [
-   "2026-12-10",
-   354.43,
-   355.3,
-   342.845,
-   346.54
+   "2026-12-11",
+   347.88,
+   353.12,
+   344.981,
+   350.25
   ],
   "WWD": [
-   "2026-12-10",
-   363.03,
-   364.98,
-   351.45,
-   351.87
+   "2026-12-11",
+   353.33,
+   369.465,
+   353.33,
+   366.84
   ],
   "WY": [
-   "2026-12-10",
-   20.49,
-   20.56,
-   19.75,
-   19.93
+   "2026-12-11",
+   20.23,
+   20.835,
+   20.17,
+   20.29
   ],
   "WYNN": [
-   "2026-12-10",
-   83.57,
-   84.35,
-   82.5,
-   83.46
+   "2026-12-11",
+   84.13,
+   86.14,
+   84.0,
+   84.7
   ],
   "XEL": [
-   "2026-12-10",
-   78.84,
-   79.16,
-   77.87,
-   77.9
+   "2026-12-11",
+   78.41,
+   78.53,
+   75.45,
+   75.51
   ],
   "XOM": [
-   "2026-12-10",
-   162.8,
-   163.64,
-   160.035,
-   161.01
+   "2026-12-11",
+   154.5,
+   154.75,
+   152.26,
+   152.54
   ],
   "XPO": [
-   "2026-12-10",
-   199.03,
-   200.06,
-   189.62,
-   189.65
+   "2026-12-11",
+   189.88,
+   194.7,
+   186.95,
+   194.1
   ],
   "XRAY": [
-   "2026-12-10",
-   8.28,
-   8.35,
-   7.775,
-   7.8
+   "2026-12-11",
+   7.81,
+   8.21,
+   7.81,
+   7.95
   ],
   "XYL": [
-   "2026-12-10",
-   98.04,
-   98.21,
+   "2026-12-11",
+   96.96,
+   98.46,
    96.005,
    96.09
   ],
   "XYZ": [
-   "2026-12-10",
-   76.36,
-   77.37,
-   73.278,
-   73.7
+   "2026-12-11",
+   73.81,
+   75.9,
+   73.665,
+   74.63
   ],
   "YETI": [
-   "2026-12-10",
-   36.21,
-   36.63,
-   34.77,
-   34.79
+   "2026-12-11",
+   35.18,
+   35.835,
+   34.392,
+   34.43
   ],
   "YUM": [
-   "2026-12-10",
-   168.22,
-   169.185,
-   166.79,
-   167.96
+   "2026-12-11",
+   169.12,
+   171.33,
+   168.92,
+   169.13
   ],
   "ZBH": [
-   "2026-12-10",
-   106.11,
-   106.79,
-   104.29,
-   104.57
+   "2026-12-11",
+   105.22,
+   108.025,
+   104.17,
+   106.69
   ],
   "ZBRA": [
-   "2026-12-10",
-   316.06,
-   317.84,
-   304.51,
-   305.84
+   "2026-12-11",
+   306.81,
+   310.22,
+   301.99,
+   307.62
   ],
   "ZION": [
-   "2026-12-10",
-   58.08,
-   58.92,
-   56.885,
-   56.93
+   "2026-12-11",
+   56.63,
+   56.76,
+   55.615,
+   55.67
   ],
   "ZTS": [
-   "2026-12-10",
-   82.0,
-   82.27,
-   80.48,
-   81.82
+   "2026-12-11",
+   82.78,
+   83.53,
+   81.13,
+   81.4
   ]
  },
  "stats": {
   "universe": 903,
   "failReasons": {
-   "no trigger": 183,
-   "trend": 535,
-   "rsi": 123,
-   "no pullback to 20/50": 53,
+   "no trigger": 175,
+   "trend": 544,
+   "rsi": 113,
+   "rr<2": 14,
+   "no pullback to 20/50": 49,
+   "target below entry": 2,
    "history<220": 3,
-   "rr<2": 2,
    "illiquid": 2,
    "no data": 1
   },
-  "setups": 1
+  "setups": 0
  },
  "errors": [],
- "session": "2026-12-10",
- "stocksGeneratedAt": "2026-12-11T00:12:36+00:00",
- "btcUpdatedAt": "2026-12-11T01:12:41+00:00",
  "notes": [
-  "BTC daily bar(s) 2026-12-10 built from hourly data"
- ]
+  "BTC daily bar(s) 2026-12-11 built from hourly data"
+ ],
+ "session": "2026-12-11"
 }
