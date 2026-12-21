@@ -144,12 +144,25 @@ def evaluate(df, is_stock=True):
         return last, "no trigger"
     entry = round(last["high"] * 1.001 + (0.01 if is_stock else 0), 2)
     stop = round(pb_low * 0.99, 2)
-    if entry <= stop or target <= entry:
+    if entry <= stop:
+        return last, "target below entry"
+    prior_high = target
+    if not is_stock:
+        # BTC only (rulebook 2026-12-21-02): target = prior high, or 2R when the prior
+        # high is closer than 2R. Stocks keep the strict rule: closer than 2R = no trade.
+        floor = round(entry + 2 * (entry - stop), 2)
+        if target < floor:
+            target = floor
+            last["targetRule"] = "2R (prior high closer)"
+        else:
+            last["targetRule"] = "prior high"
+    if target <= entry:
         return last, "target below entry"
     rr = (target - entry) / (entry - stop)
     last.update(entry=entry, stop=stop, target=round(target, 2),
+                priorHigh=round(prior_high, 2),
                 targetDate=str(hi_idx.date()), rr=round(rr, 2))
-    if rr < 2:
+    if rr < 2 - 1e-9:
         return last, "rr<2"
     return last, None
 
