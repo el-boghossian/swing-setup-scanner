@@ -1,7 +1,7 @@
 """Nightly trend-pullback scanner for a trend-pullback swing setup.
 
-Pulls daily bars for a wide liquid US universe (S&P 500 + S&P 400 + Nasdaq-100)
-plus BTC-USD, applies the base setup mechanically, and writes scan.json.
+Pulls daily bars for a wide liquid US universe (S&P 500 + S&P 400 + S&P 600 +
+Nasdaq-100) plus BTC-USD, applies the base setup mechanically, and writes scan.json.
 Account-specific checks (sizing, limits) are done
 elsewhere, not here.
 """
@@ -66,6 +66,7 @@ def universe():
     u = set()
     for url in ("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
                 "https://en.wikipedia.org/wiki/List_of_S%26P_400_companies",
+                "https://en.wikipedia.org/wiki/List_of_S%26P_600_companies",
                 "https://en.wikipedia.org/wiki/Nasdaq-100"):
         try:
             u |= wiki_tickers(url)
@@ -196,33 +197,65 @@ def bar(df):
             round(float(r["Low"]), 4), round(float(r["Close"]), 4)]
 
 
+def coinbase_btc_days(first, last):
+    """Completed UTC daily BTC-USD candles from Coinbase Exchange's public API, as
+    {date: row}. Second source for days Yahoo has not finished yet."""
+    r = requests.get("https://api.exchange.coinbase.com/products/BTC-USD/candles", headers=UA, timeout=20,
+                     params={"granularity": 86400, "start": f"{first}T00:00:00Z",
+                             "end": f"{last + dt.timedelta(days=1)}T00:00:00Z"})
+    r.raise_for_status()
+    out = {}
+    for t, lo, hi, op, cl, vol in r.json():          # [time, low, high, open, close, volume]
+        d = dt.datetime.fromtimestamp(t, dt.timezone.utc).date()
+        if first <= d <= last:
+            out[d] = {"Open": float(op), "High": float(hi), "Low": float(lo), "Close": float(cl), "Volume": float(vol)}
+    return out
+
+
 def fill_btc_days(btc, now, out):
-    """Yahoo's daily BTC series sometimes lacks the last completed UTC day for hours.
-    Build any missing completed day(s) from hourly bars so the BTC check is never a day late."""
+    """Yahoo's daily BTC series often lacks the last completed UTC day for hours (on
+    weekends until ~05:00 UTC). Build any missing completed day(s) from Yahoo hourly bars,
+    else from Coinbase daily candles, so the BTC check is never a day late."""
     yday = now.date() - dt.timedelta(days=1)
     if not len(btc) or btc.index[-1].date() >= yday:
         return btc
+    first = btc.index[-1].date() + dt.timedelta(days=1)
+    days, got = [], {}
+    d = first
+    while d <= yday:
+        days.append(d)
+        d += dt.timedelta(days=1)
     try:
         h = yf.Ticker("BTC-USD").history(period="5d", interval="1h", auto_adjust=True)
         h.index = h.index.tz_convert("UTC") if h.index.tz is not None else h.index.tz_localize("UTC")
-        rows, idx = [], []
-        d = btc.index[-1].date() + dt.timedelta(days=1)
-        while d <= yday:
+        for d in days:
             day = h[h.index.date == d]
             if len(day) == 24 and day.index[-1].hour == 23:  # a complete UTC day: all 24 hourly bars, last one 23:00
-                rows.append({"Open": float(day["Open"].iloc[0]), "High": float(day["High"].max()),
-                             "Low": float(day["Low"].min()), "Close": float(day["Close"].iloc[-1]),
-                             "Volume": float(day["Volume"].sum())})
-                ts = pd.Timestamp(d)
-                idx.append(ts.tz_localize(btc.index.tz) if btc.index.tz is not None else ts)
-            d += dt.timedelta(days=1)
-        if rows:
-            add = pd.DataFrame(rows, index=pd.DatetimeIndex(idx))
-            btc = pd.concat([btc, add[[c for c in add.columns if c in btc.columns]]])
-            out.setdefault("notes", []).append(
-                "BTC daily bar(s) " + ", ".join(str(i.date()) for i in idx) + " built from hourly data")
+                got[d] = ({"Open": float(day["Open"].iloc[0]), "High": float(day["High"].max()),
+                           "Low": float(day["Low"].min()), "Close": float(day["Close"].iloc[-1]),
+                           "Volume": float(day["Volume"].sum())}, "Yahoo hourly")
     except Exception as e:
         out["errors"].append(f"BTC hourly fill failed: {e}")
+    if any(d not in got for d in days):
+        try:
+            cb = coinbase_btc_days(first, yday)
+            for d in days:
+                if d not in got and d in cb:
+                    got[d] = (cb[d], "Coinbase daily")
+        except Exception as e:
+            out["errors"].append(f"BTC Coinbase fill failed: {e}")
+    rows, idx, src = [], [], []
+    for d in days:                                   # only consecutive days: never leave a gap
+        if d not in got:
+            break
+        rows.append(got[d][0])
+        ts = pd.Timestamp(d)
+        idx.append(ts.tz_localize(btc.index.tz) if btc.index.tz is not None else ts)
+        src.append(f"{d} ({got[d][1]})")
+    if rows:
+        add = pd.DataFrame(rows, index=pd.DatetimeIndex(idx))
+        btc = pd.concat([btc, add[[c for c in add.columns if c in btc.columns]]])
+        out.setdefault("notes", []).append("BTC daily bar(s) built from second source: " + ", ".join(src))
     return btc
 
 
