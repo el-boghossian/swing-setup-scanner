@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T06:44:52+00:00",
+ "generatedAt": "2026-12-22T10:14:41+00:00",
  "regime": {
   "stocks": {
    "date": "2026-12-21",
@@ -38,9 +38,9 @@
   },
   "btc": {
    "date": "2026-12-21",
-   "close": 44990.98,
-   "sma200": 68715.91,
-   "pctVsSma200": -34.53,
+   "close": 44984.32,
+   "sma200": 68715.88,
+   "pctVsSma200": -34.54,
    "open": false,
    "method": "close > SMA(200) of daily closes, Yahoo BTC-USD (UTC days)",
    "last5": [
@@ -66,8 +66,8 @@
     ],
     [
      "2026-12-21",
-     44990.98,
-     68715.91
+     44984.32,
+     68715.88
     ]
    ]
   }
@@ -2660,10 +2660,10 @@
  "quotes": {
   "BTC": [
    "2026-12-21",
-   46401.2617,
-   46435.8516,
-   44444.0,
-   44990.9805
+   46406.3281,
+   46439.3242,
+   44472.0898,
+   44984.3203
   ],
   "A": [
    "2026-12-21",
@@ -8749,10 +8749,10 @@
    207.19
   ],
   "MKTX": [
-   "2026-12-17",
-   0.0,
+   "2026-12-21",
    167.12,
-   166.93,
+   167.12,
+   167.12,
    167.12
   ],
   "MLI": [
@@ -13189,15 +13189,64 @@
    "illiquid": 167,
    "rsi": 97,
    "rr<2": 46,
-   "history<220": 7,
+   "history<220": 8,
    "target below entry": 12,
-   "stale": 11
+   "stale": 10
   },
   "setups": 1
  },
  "errors": [],
- "notes": [
-  "BTC daily bar(s) built from second source: 2026-12-21 (Yahoo hourly)"
- ],
- "session": "2026-12-21"
+ "session": "2026-12-21",
+ "lab": {
+  "start": "2026-12-22",
+  "paperOnly": true,
+  "errors": [],
+  "b1": {
+   "rule": "Hold BTC from the first close back above its 200-day average until a close at or under it; fixed stop 8% under the entry. Paper only.",
+   "state": {
+    "date": "2026-12-21",
+    "close": 44984.32,
+    "sma200": 68715.88,
+    "above": false,
+    "inTrade": false,
+    "waitingForNewCross": false
+   },
+   "stats": {
+    "closed": 0,
+    "wins": 0,
+    "avgR": null,
+    "sumR": 0,
+    "open": 0,
+    "pending": 0
+   },
+   "trades": []
+  },
+  "s7": {
+   "rule": "New 100-day high in an uptrend with the market filter on; buy the next open; stop 2.5 ATR under the signal close; exit at the open after a close under the 50-day average. Paper only.",
+   "session": "2026-12-21",
+   "filterOn": false,
+   "signalsThisSession": 0,
+   "stats": {
+    "all": {
+     "closed": 0,
+     "wins": 0,
+     "avgR": null,
+     "sumR": 0,
+     "open": 0,
+     "pending": 0
+    },
+    "picks": {
+     "closed": 0,
+     "wins": 0,
+     "avgR": null,
+     "sumR": 0,
+     "open": 0,
+     "pending": 0
+    }
+   },
+   "trades": [],
+   "log": [],
+   "logFields": "id|asset|signalDate|status|fillDate|exitDate|r|pct|exitReason"
+  }
+ }
 }
