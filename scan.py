@@ -4,8 +4,12 @@ Pulls daily bars for a wide liquid US universe (S&P 500 + S&P 400 + S&P 600 +
 Nasdaq-100) plus BTC-USD, applies the base setup mechanically, and writes scan.json.
 Account-specific checks (sizing, limits) are done
 elsewhere, not here.
+
+It also keeps a paper-only "lab" block in scan.json: two other methods replayed from
+price history so their results can be compared with the live setup. The lab never
+creates a setup, a near miss or an error of the live scan.
 """
-import io, json, sys, time, datetime as dt
+import hashlib, io, json, sys, time, datetime as dt
 import numpy as np, pandas as pd, requests, yfinance as yf
 
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) swing-setup-scanner"}
@@ -13,6 +17,12 @@ EXCLUDE = set()                          # ETFs are not in the index lists anywa
 MIN_PRICE, MIN_DOLLAR_VOL = 5.0, 20e6    # liquidity floor (20-day avg $ volume)
 PULLBACK_WINDOW = 5                      # sessions that make up the pullback
 SWING_LOOKBACK = 20                      # sessions before the pullback low searched for the prior (swing) high
+# Paper lab (approved 2026-12-22, paper only, never real orders)
+LAB_START = "2026-12-22"                 # first signal day of the paper test
+S7_HIGH, S7_ATR_N, S7_ATR_K = 100, 14, 2.5   # breakout look-back, ATR length, stop distance in ATRs
+S7_MAX_HOLD = 250                        # sessions; keeps every open trade inside the 2-year download
+B1_STOP = 0.08                           # BTC rule: fixed stop this far under the entry
+LAB_MAX_PICKS = 2                        # pot-sized subset: at most this many stock picks open at once
 # NYSE full-day closures (used to count trading days to earnings)
 NYSE_HOLIDAYS = [
     "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19",
@@ -165,6 +175,208 @@ def evaluate(df, is_stock=True):
     if rr < 2 - 1e-9:
         return last, "rr<2"
     return last, None
+
+
+def lab_s7(df, t, filter_on, start=None):
+    """Paper method S7 for one stock, replayed over the downloaded history.
+    Signal: the first close above the highest high of the prior 100 sessions, with
+    close > SMA200, SMA50 > SMA200, the liquidity floor, and the market filter on that day.
+    Entry: the next session's open (no trade if it opens at or under the stop).
+    Stop: 2.5 x ATR(14) under the signal close, never moved.
+    Exit: the stop, or the open after a close under the SMA50. No target."""
+    start = start or LAB_START
+    df = clean(df.dropna(subset=["Open", "High", "Low", "Close"]))
+    n = len(df)
+    if n < 220:
+        return []
+    o, h, l, c = (df[k].to_numpy(float) for k in ("Open", "High", "Low", "Close"))
+    cs = df["Close"]
+    s50, s200 = cs.rolling(50).mean().to_numpy(), cs.rolling(200).mean().to_numpy()
+    pc = cs.shift(1)
+    tr = pd.concat([df["High"] - df["Low"], (df["High"] - pc).abs(), (df["Low"] - pc).abs()], axis=1).max(axis=1)
+    atr = tr.rolling(S7_ATR_N).mean().to_numpy()
+    dv = (cs * df["Volume"]).rolling(20).mean().to_numpy()
+    hh = df["High"].rolling(S7_HIGH).max().shift(1).to_numpy()
+    dates = [str(d.date()) for d in df.index]
+    with np.errstate(invalid="ignore"):
+        br = c > hh
+    out, busy = [], -1
+    for i in range(200, n):
+        if dates[i] < start or i < busy or not br[i] or br[i - 1]:
+            continue
+        if not (c[i] > s200[i] and s50[i] > s200[i] and c[i] >= MIN_PRICE and dv[i] >= MIN_DOLLAR_VOL
+                and atr[i] > 0 and filter_on.get(dates[i])):
+            continue
+        E = float(c[i])
+        S = E - S7_ATR_K * float(atr[i])
+        tr_ = {"id": f"S7-{dates[i]}-{t}", "asset": t, "signalDate": dates[i], "signalClose": round(E, 4),
+               "stop": round(S, 4), "status": "pending"}
+        f = i + 1
+        if f >= n:                                   # signal on the latest bar: entry is the next open
+            out.append(tr_)
+            break
+        fill = float(o[f])
+        if fill <= S:
+            continue
+        tr_.update(status="open", fillDate=dates[f], fill=round(fill, 4))
+        done = None
+        for j in range(f, n):
+            if l[j] <= S:
+                done = ((min(float(o[j]), S) if j > f else S), "stop", j)
+            elif c[j] < s50[j]:
+                if j + 1 < n:
+                    done = (float(o[j + 1]), "close under 50-day", j + 1)
+                else:
+                    tr_["exitAtNextOpen"] = True
+            elif j - f + 1 >= S7_MAX_HOLD:
+                done = (float(c[j]), "max hold", j)
+            if done or tr_.get("exitAtNextOpen"):
+                break
+        if done:
+            px, why, xj = done
+            tr_.update(status="closed", exitDate=dates[xj], exit=round(px, 4), exitReason=why,
+                       r=round((px - fill) / (E - S), 3), pct=round((px / fill - 1) * 100, 2), sessions=xj - f + 1)
+            busy = xj
+            out.append(tr_)
+        else:
+            tr_.update(last=round(float(c[-1]), 4), lastDate=dates[-1], sma50=round(float(s50[-1]), 4),
+                       r=round((float(c[-1]) - fill) / (E - S), 3), pct=round((float(c[-1]) / fill - 1) * 100, 2),
+                       sessions=n - f)
+            out.append(tr_)
+            break
+    return out
+
+
+def lab_b1(btc, carry=None, start=None):
+    """Paper method B1 for BTC, replayed over the downloaded UTC days.
+    Entry: the close of the first day back above the SMA200 (after a close at or under it).
+    Stop: 8% under the entry, never moved. Exit: the stop, or the first close at or under the SMA200.
+    After a stop-out the rule waits for a new close under and back above the SMA200.
+    carry = an open trade from the last file that started before the replay window."""
+    start = start or LAB_START
+    c, lo = btc["Close"].to_numpy(float), btc["Low"].to_numpy(float)
+    sma = btc["Close"].rolling(200).mean().to_numpy()
+    dates = [str(d.date()) for d in btc.index]
+    trades, pos, armed = [], None, True
+    if carry and len(dates) > 200 and carry.get("entryDate", "9") < dates[200]:
+        pos = {k: carry[k] for k in ("id", "asset", "entryDate", "entry", "stop")}
+    for i in range(200, len(c)):
+        above = bool(c[i] > sma[i])
+        if dates[i] < start and not pos:
+            armed = not above
+            continue
+        if pos:
+            if dates[i] <= pos["entryDate"]:
+                continue
+            px = why = None
+            if lo[i] <= pos["stop"]:
+                px, why, armed = pos["stop"], "stop", False
+            elif not above:
+                px, why, armed = float(c[i]), "close under 200-day", True
+            if why:
+                pos.update(status="closed", exitDate=dates[i], exit=round(px, 2), exitReason=why,
+                           r=round((px - pos["entry"]) / (pos["entry"] - pos["stop"]), 3),
+                           pct=round((px / pos["entry"] - 1) * 100, 2))
+                trades.append(pos)
+                pos = None
+        elif not above:
+            armed = True
+        elif armed:
+            e = float(c[i])
+            pos = {"id": f"B1-{dates[i]}", "asset": "BTC", "entryDate": dates[i], "entry": round(e, 2),
+                   "stop": round(e * (1 - B1_STOP), 2)}
+            armed = False
+    if pos:
+        pos.update(status="open", last=round(float(c[-1]), 2), lastDate=dates[-1],
+                   r=round((float(c[-1]) - pos["entry"]) / (pos["entry"] - pos["stop"]), 3),
+                   pct=round((float(c[-1]) / pos["entry"] - 1) * 100, 2))
+        trades.append(pos)
+    state = {"date": dates[-1], "close": round(float(c[-1]), 2), "sma200": round(float(sma[-1]), 2),
+             "above": bool(c[-1] > sma[-1]), "inTrade": bool(pos), "waitingForNewCross": bool(not pos and not armed)}
+    return trades, state
+
+
+def lab_merge(prev_trades, new_trades, evaluated=None):
+    """Closed trades are kept for good. A trade recomputed tonight replaces its old copy and
+    keeps its pick flag. An open or pending trade that tonight's data no longer produces
+    (it never filled, or the data was revised) is marked void; if its ticker had no fresh
+    data tonight it is kept as it was."""
+    new = {x["id"]: x for x in new_trades}
+    out = []
+    for p in prev_trades or []:
+        if p.get("id") in new:
+            if "pick" in p:
+                new[p["id"]]["pick"] = p["pick"]
+            continue
+        if p.get("status") in ("open", "pending") and (evaluated is None or p.get("asset") in evaluated):
+            p = {**p, "status": "void", "note": "did not fill, or the signal is gone after a data revision"}
+        out.append(p)
+    return sorted(out + list(new.values()), key=lambda x: x["id"])
+
+
+def lab_picks(trades):
+    """Mark a pot-sized subset once and for all: a new trade becomes a pick only while fewer
+    than LAB_MAX_PICKS picks are open or pending, taken in a fixed pseudo-random order."""
+    live = sum(1 for x in trades if x.get("pick") and x.get("status") in ("open", "pending"))
+    fresh = [x for x in trades if "pick" not in x]
+    for x in sorted(fresh, key=lambda x: (x.get("signalDate", ""), hashlib.sha1(x["id"].encode()).hexdigest())):
+        x["pick"] = bool(x.get("status") in ("open", "pending") and live < LAB_MAX_PICKS)
+        live += x["pick"]
+
+
+def lab_stats(trades):
+    cl = [x for x in trades if x.get("status") == "closed" and x.get("r") is not None]
+    rs = [x["r"] for x in cl]
+    return {"closed": len(cl), "wins": sum(1 for r in rs if r > 0),
+            "avgR": round(sum(rs) / len(rs), 3) if rs else None, "sumR": round(sum(rs), 2),
+            "open": sum(1 for x in trades if x.get("status") == "open"),
+            "pending": sum(1 for x in trades if x.get("status") == "pending")}
+
+
+def lab_pack(x):
+    """One trade that is not a pick, as a short line, to keep scan.json small."""
+    return "|".join(str(x.get(k, "")) for k in ("id", "asset", "signalDate", "status", "fillDate", "exitDate", "r", "pct", "exitReason"))
+
+
+def lab_unpack(line):
+    v = (line.split("|") + [""] * 9)[:9]
+    x = {"id": v[0], "asset": v[1], "signalDate": v[2], "status": v[3], "pick": False}
+    for k, val in zip(("fillDate", "exitDate", "r", "pct", "exitReason"), v[4:]):
+        if val != "":
+            x[k] = float(val) if k in ("r", "pct") else val
+    return x
+
+
+def lab_s7_block(prev_lab, new_trades, evaluated, session, filter_today):
+    p = (prev_lab or {}).get("s7") or {}
+    old = list(p.get("trades") or [])
+    for line in p.get("log") or []:
+        try:
+            old.append(lab_unpack(line))
+        except Exception:
+            pass
+    trades = lab_merge(old, new_trades, evaluated)
+    lab_picks(trades)
+    # full detail for the picks; one short line for every other trade (voided ones are dropped)
+    picks = [x for x in trades if x.get("pick")]
+    log = [lab_pack(x) for x in trades if not x.get("pick") and x.get("status") != "void"]
+    return {"rule": "New 100-day high in an uptrend with the market filter on; buy the next open; stop 2.5 ATR under "
+                    "the signal close; exit at the open after a close under the 50-day average. Paper only.",
+            "session": session, "filterOn": bool(filter_today),
+            "signalsThisSession": sum(1 for x in trades if x.get("signalDate") == session and x.get("status") != "void"),
+            "stats": {"all": lab_stats(trades), "picks": lab_stats(picks)},
+            "trades": picks, "log": log,
+            "logFields": "id|asset|signalDate|status|fillDate|exitDate|r|pct|exitReason"}
+
+
+def lab_b1_block(prev_lab, btc):
+    prev = ((prev_lab or {}).get("b1") or {}).get("trades") or []
+    carry = next((x for x in prev if x.get("status") == "open"), None)
+    new, state = lab_b1(btc, carry)
+    trades = lab_merge(prev, new)
+    return {"rule": "Hold BTC from the first close back above its 200-day average until a close at or under it; "
+                    "fixed stop 8% under the entry. Paper only.",
+            "state": state, "stats": lab_stats(trades), "trades": trades}
 
 
 def earnings_next(t):
@@ -323,6 +535,8 @@ def main():
         prev = {}
     out = {"generatedAt": now.isoformat(timespec="seconds"), "regime": {}, "setups": [],
            "nearMisses": [], "quotes": {}, "stats": {}, "errors": []}
+    prev_lab = prev.get("lab") if isinstance(prev.get("lab"), dict) else {}
+    lab = {"start": LAB_START, "paperOnly": True, "errors": []}     # lab errors never count as scan errors
 
     # Regime: S&P 500 and BTC vs their 200-day SMA (last completed daily bar)
     idx = fetch(["^GSPC", "BTC-USD"], auto_adjust=True)
@@ -352,6 +566,22 @@ def main():
     session = out["regime"]["stocks"]["date"]
     out["session"] = session
     out["quotes"]["BTC"] = bar(btc)
+    try:
+        lab["b1"] = lab_b1_block(prev_lab, btc)
+    except Exception as e:
+        lab["errors"].append(f"b1: {e}")
+        if prev_lab.get("b1"):
+            lab["b1"] = prev_lab["b1"]
+    spx_c = spx["Close"]
+    spx_on = {str(i.date()): bool(x > y) for i, x, y in zip(spx_c.index, spx_c, spx_c.rolling(200).mean())}
+    s7_new, s7_eval = [], set()
+
+    def lab_scan(t, df):
+        try:
+            s7_new.extend(lab_s7(df, t, spx_on))
+            s7_eval.add(t)
+        except Exception as e:
+            lab["errors"].append(f"s7 {t}: {e}")
 
     # BTC setup (always evaluated; the regime filter is applied downstream)
     if True:
@@ -386,6 +616,7 @@ def main():
                     if not len(df) or str(df.index[-1].date()) != session:
                         fails["stale"] = fails.get("stale", 0) + 1
                         continue
+                    lab_scan(t, df)
                     res, why = evaluate(df)
                     if why is None:
                         cands.append({"asset": t, "market": "US stock", **res})
@@ -400,6 +631,21 @@ def main():
                                                       "rr": res.get("rr")})
                 except Exception as e:
                     out["errors"].append(f"{t}: {e}")
+        # paper lab: tickers with an open paper trade that have left the index lists
+        extra = sorted({x.get("asset") for x in (prev_lab.get("s7") or {}).get("trades", [])
+                        if x.get("status") in ("open", "pending")} - set(tickers) - {None})
+        if extra:
+            try:
+                data = fetch(extra, auto_adjust=False)
+                for t in extra:
+                    df = data.get(t)
+                    if df is None or df.empty:
+                        continue
+                    df = drop_unfinished_us_bar(clean(df.dropna(subset=["Open", "High", "Low", "Close"])), ny_now)
+                    if len(df) and str(df.index[-1].date()) == session:
+                        lab_scan(t, df)
+            except Exception as e:
+                lab["errors"].append(f"s7 extra tickers: {e}")
         today = pd.Timestamp(session).date()
         for s in cands:
             ed = earnings_next(s["asset"])
@@ -419,6 +665,14 @@ def main():
             out["setups"].append(s)
     out["stats"]["failReasons"] = fails
     out["stats"]["setups"] = len(out["setups"])
+    try:
+        lab["s7"] = lab_s7_block(prev_lab, s7_new, s7_eval, session, out["regime"]["stocks"]["open"])
+    except Exception as e:
+        lab["errors"].append(f"s7: {e}")
+        if prev_lab.get("s7"):
+            lab["s7"] = prev_lab["s7"]
+    lab["errors"] = lab["errors"][:20]
+    out["lab"] = lab
     # never replace a scan of the same session with a more degraded one
     if prev.get("session") == out["session"] and degraded(out) > degraded(prev) + 5:
         if prev.get("regime", {}).get("btc", {}).get("date") == out["regime"]["btc"]["date"]:
@@ -433,6 +687,8 @@ def main():
         btc_nm = [s for s in out["nearMisses"] if s.get("asset") == "BTC"]
         notes = out.get("notes", [])
         out = prev
+        if lab.get("b1"):                           # the BTC paper rule moves on with the BTC day
+            out["lab"] = {**prev_lab, "start": LAB_START, "paperOnly": True, "b1": lab["b1"]}
         out["regime"]["btc"] = btc_reg
         if btc_q:
             out["quotes"]["BTC"] = btc_q
