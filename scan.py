@@ -30,6 +30,16 @@ NYSE_HOLIDAYS = [
     "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18",
     "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24",
 ]
+# NYSE early closes (13:00 New York): the last regular hourly bar starts at 12:30, not 15:30
+NYSE_EARLY_CLOSES = ["2026-11-27", "2026-12-24", "2027-11-26"]
+# Holes: Yahoo sometimes leaves out a whole session in the middle of a daily series (Dec 22 2026
+# was missing on the Dec 24 run), which silently shifts the prior day's high, the RSI and the
+# averages. Every series is checked for holes over the last GAP_WINDOW sessions (covers the
+# SMA50, the RSI, the 20-session swing look-back and the 5-session pullback); up to MAX_REBUILD
+# missing sessions per ticker are rebuilt from Yahoo hourly bars, anything else counts as "gap".
+# An unscheduled NYSE closure must be added to NYSE_HOLIDAYS, or every ticker shows a gap.
+GAP_WINDOW = 60
+MAX_REBUILD = 3
 
 
 
@@ -110,7 +120,7 @@ def evaluate(df, is_stock=True):
     i = -1
     last = {"date": str(df.index[i].date()), "close": float(c.iloc[i]),
             "high": float(h.iloc[i]), "low": float(l.iloc[i]),
-            "prevHigh": float(h.iloc[i - 1]), "sma20": float(s20.iloc[i]),
+            "prevHigh": float(h.iloc[i - 1]), "prevDate": str(df.index[i - 1].date()), "sma20": float(s20.iloc[i]),
             "sma50": float(s50.iloc[i]), "sma200": float(s200.iloc[i]),
             "rsi": float(r.iloc[i])}
     if is_stock:
@@ -422,6 +432,92 @@ def bar(df):
             round(float(r["Low"]), 4), round(float(r["Close"]), 4)]
 
 
+def previous_session(session):
+    """The NYSE session before `session` (a YYYY-MM-DD string)."""
+    d = dt.date.fromisoformat(session) - dt.timedelta(days=1)
+    while d.weekday() >= 5 or str(d) in NYSE_HOLIDAYS:
+        d -= dt.timedelta(days=1)
+    return str(d)
+
+
+def nyse_sessions(last, n):
+    """The n NYSE sessions ending at `last` (YYYY-MM-DD), oldest first."""
+    out, d = [], dt.date.fromisoformat(last)
+    while len(out) < n:
+        if d.weekday() < 5 and str(d) not in NYSE_HOLIDAYS:
+            out.append(str(d))
+        d -= dt.timedelta(days=1)
+    return out[::-1]
+
+
+def missing_sessions(df, last, n=GAP_WINDOW):
+    """NYSE sessions of the last n up to `last` that the daily frame lacks (only from its first row on)."""
+    if not len(df):
+        return []
+    have = {str(x.date()) for x in df.index}
+    first = str(df.index[0].date())
+    return [s for s in nyse_sessions(last, n) if s >= first and s not in have]
+
+
+def hourly_bars(tickers, sessions, auto_adjust):
+    """{ticker: {session: daily bar}} built from Yahoo's hourly regular-session bars.
+
+    Second path for the nights when Yahoo has no valid daily bar for a session (2026-12-10,
+    2026-12-23 and the Dec 22 hole of 2026-12-24). A session is returned only when its hourly
+    bars cover all of it: first bar 09:30 New York, last bar 15:30 (12:30 or 13:00 on an early close).
+    Anything else is left out, so the ticker stays stale or gapped as before."""
+    got = {}
+    tickers, sessions = list(tickers), sorted(set(sessions))
+    if not tickers or not sessions:
+        return got
+    recent = nyse_sessions(last_completed_session(pd.Timestamp.now(tz="America/New_York")), 70)
+    back = sum(1 for x in recent if x >= sessions[0]) or 1     # sessions from the oldest one asked for to today
+    period = "5d" if back <= 4 else "1mo" if back <= 19 else "3mo"
+    try:
+        data = yf.download(tickers, period=period, interval="1h", group_by="ticker",
+                           auto_adjust=auto_adjust, progress=False, threads=True, prepost=False)
+    except Exception:
+        return got
+    if data is None or data.empty or not isinstance(data.columns, pd.MultiIndex) or data.index.tz is None:
+        return got
+    data = data.copy()
+    data.index = data.index.tz_convert("America/New_York")
+    have = set(data.columns.get_level_values(0))
+    dates = [str(d) for d in data.index.date]
+    for session in sessions:
+        day = data[[d == session for d in dates]]
+        # an early close ends at 13:00: Yahoo's 12:30 bar can be empty, with the last trades in a 13:00 bar
+        last_start = {(12, 30), (13, 0)} if session in NYSE_EARLY_CLOSES else {(15, 30)}
+        for t in tickers:
+            if t not in have:
+                continue
+            h = day[t].dropna(subset=["Open", "High", "Low", "Close"]).sort_index()
+            if not len(h):
+                continue
+            a, b = h.index[0], h.index[-1]
+            if (a.hour, a.minute) != (9, 30) or (b.hour, b.minute) not in last_start:
+                continue
+            vol = float(h["Volume"].sum()) if "Volume" in h.columns else 0.0
+            got.setdefault(t, {})[session] = {
+                "Open": float(h["Open"].iloc[0]), "High": float(h["High"].max()), "Low": float(h["Low"].min()),
+                "Close": float(h["Close"].iloc[-1]), "Volume": vol if vol == vol else 0.0}
+    return got
+
+
+def hourly_session_bars(tickers, session, auto_adjust):
+    """One daily bar per ticker for `session`, built from Yahoo's hourly bars (see hourly_bars)."""
+    return {t: v[session] for t, v in hourly_bars(tickers, [session], auto_adjust).items() if session in v}
+
+
+def add_session_bar(df, session, row):
+    """Append a rebuilt daily bar to a cleaned daily frame, keeping its columns and index type."""
+    ts = pd.Timestamp(session)
+    if df.index.tz is not None:
+        ts = ts.tz_localize(df.index.tz)
+    vals = {c: (row[c] if c in row else row["Close"] if c == "Adj Close" else np.nan) for c in df.columns}
+    return pd.concat([df, pd.DataFrame([vals], index=pd.DatetimeIndex([ts]), columns=df.columns)]).sort_index()
+
+
 def coinbase_btc_days(first, last):
     """Completed UTC daily BTC-USD candles from Coinbase Exchange's public API, as
     {date: row}. Second source for days Yahoo has not finished yet."""
@@ -437,19 +533,46 @@ def coinbase_btc_days(first, last):
     return out
 
 
+def kraken_btc_days(first, last):
+    """Completed UTC daily XBT/USD candles from Kraken's public API, as {date: row}.
+    Third source, used only when Yahoo hourly bars and Coinbase both fail."""
+    since = int(dt.datetime.combine(first - dt.timedelta(days=1), dt.time(), dt.timezone.utc).timestamp())
+    r = requests.get("https://api.kraken.com/0/public/OHLC", headers=UA, timeout=20,
+                     params={"pair": "XBTUSD", "interval": 1440, "since": since})
+    r.raise_for_status()
+    j = r.json()
+    if j.get("error"):
+        raise RuntimeError(f"Kraken: {j['error']}")
+    rows = next(v for k, v in j["result"].items() if k != "last")
+    out = {}
+    for t, op, hi, lo, cl, _vwap, vol, _n in rows:   # [time, open, high, low, close, vwap, volume, count]
+        d = dt.datetime.fromtimestamp(int(t), dt.timezone.utc).date()
+        if first <= d <= last:                         # the last row is today's unfinished candle: never taken
+            out[d] = {"Open": float(op), "High": float(hi), "Low": float(lo), "Close": float(cl), "Volume": float(vol)}
+    return out
+
+
+def missing_btc_days(btc, last, n=GAP_WINDOW):
+    """UTC days of the last n up to `last` (a date) that the daily BTC frame lacks (from its first row on)."""
+    if not len(btc):
+        return []
+    have = {i.date() for i in btc.index}
+    first = btc.index[0].date()
+    return [d for d in (last - dt.timedelta(days=k) for k in range(n - 1, -1, -1)) if d >= first and d not in have]
+
+
 def fill_btc_days(btc, now, out):
     """Yahoo's daily BTC series often lacks the last completed UTC day for hours (on
-    weekends until ~05:00 UTC). Build any missing completed day(s) from Yahoo hourly bars,
-    else from Coinbase daily candles, so the BTC check is never a day late."""
+    weekends until ~05:00 UTC), and can have a hole. Build any missing completed day(s) of
+    the last GAP_WINDOW days from Yahoo hourly bars, else Coinbase daily candles, else Kraken
+    daily candles, so the BTC check is never a day late and its prior-day high is never wrong."""
     yday = now.date() - dt.timedelta(days=1)
-    if not len(btc) or btc.index[-1].date() >= yday:
+    if not len(btc):
         return btc
-    first = btc.index[-1].date() + dt.timedelta(days=1)
-    days, got = [], {}
-    d = first
-    while d <= yday:
-        days.append(d)
-        d += dt.timedelta(days=1)
+    days = missing_btc_days(btc, yday)
+    if not days:
+        return btc
+    got = {}
     try:
         h = yf.Ticker("BTC-USD").history(period="5d", interval="1h", auto_adjust=True)
         h.index = h.index.tz_convert("UTC") if h.index.tz is not None else h.index.tz_localize("UTC")
@@ -461,25 +584,30 @@ def fill_btc_days(btc, now, out):
                            "Volume": float(day["Volume"].sum())}, "Yahoo hourly")
     except Exception as e:
         out["errors"].append(f"BTC hourly fill failed: {e}")
-    if any(d not in got for d in days):
+    for name, src in (("Coinbase daily", coinbase_btc_days), ("Kraken daily", kraken_btc_days)):
+        if all(d in got for d in days):
+            break
         try:
-            cb = coinbase_btc_days(first, yday)
+            cb = src(min(d for d in days if d not in got), yday)
             for d in days:
                 if d not in got and d in cb:
-                    got[d] = (cb[d], "Coinbase daily")
+                    got[d] = (cb[d], name)
         except Exception as e:
-            out["errors"].append(f"BTC Coinbase fill failed: {e}")
+            out["errors"].append(f"BTC {name.split()[0]} fill failed: {e}")
+    last = btc.index[-1].date()
     rows, idx, src = [], [], []
-    for d in days:                                   # only consecutive days: never leave a gap
+    for d in days:
         if d not in got:
-            break
+            if d > last:
+                break                                # after the series' end only consecutive days: never leave a gap
+            continue
         rows.append(got[d][0])
         ts = pd.Timestamp(d)
         idx.append(ts.tz_localize(btc.index.tz) if btc.index.tz is not None else ts)
         src.append(f"{d} ({got[d][1]})")
     if rows:
         add = pd.DataFrame(rows, index=pd.DatetimeIndex(idx))
-        btc = pd.concat([btc, add[[c for c in add.columns if c in btc.columns]]])
+        btc = pd.concat([btc, add[[c for c in add.columns if c in btc.columns]]]).sort_index()
         out.setdefault("notes", []).append("BTC daily bar(s) built from second source: " + ", ".join(src))
     return btc
 
@@ -507,7 +635,7 @@ def nan_to_none(o):
 
 def degraded(o):
     f = o.get("stats", {}).get("failReasons", {})
-    return len(o.get("errors", [])) + f.get("stale", 0) + f.get("no data", 0)
+    return len(o.get("errors", [])) + f.get("stale", 0) + f.get("no data", 0) + f.get("gap", 0)
 
 
 def existing_is_complete(now, ny_now, path="scan.json"):
@@ -520,7 +648,9 @@ def existing_is_complete(now, ny_now, path="scan.json"):
         return False
     return (o.get("session") == last_completed_session(ny_now)
             and o.get("regime", {}).get("btc", {}).get("date") == str(now.date() - dt.timedelta(days=1))
-            and o.get("stats", {}).get("universe", 0) >= 800 and degraded(o) <= 5)
+            and o.get("stats", {}).get("universe", 0) >= 800 and degraded(o) <= 5
+            and not o.get("stats", {}).get("hourlyBars")     # rebuilt bars: let a later run take Yahoo's daily bars
+            and not any("hourly bars" in str(x) for x in o.get("notes") or []))
 
 
 def main():
@@ -543,8 +673,25 @@ def main():
     missing = [t for t in ("^GSPC", "BTC-USD") if t not in idx]
     if missing:
         sys.exit(f"regime data missing after retries: {missing}")
-    spx = drop_unfinished_us_bar(clean(idx["^GSPC"].dropna()), ny_now)
-    btc = clean(idx["BTC-USD"].dropna())
+    ohlc = ["Open", "High", "Low", "Close"]           # a NaN volume alone must not drop a session
+    spx = drop_unfinished_us_bar(clean(idx["^GSPC"].dropna(subset=ohlc)), ny_now)
+    expected = last_completed_session(ny_now)
+    spx_miss = missing_sessions(spx, expected)
+    if spx_miss and len(spx_miss) <= MAX_REBUILD:
+        # Yahoo's daily bar of the last session, or of a session inside the series, is
+        # missing: build it from hourly bars
+        try:
+            rows = hourly_bars(["^GSPC"], spx_miss, True).get("^GSPC", {})
+            for s_ in spx_miss:
+                if s_ in rows:
+                    spx = add_session_bar(spx, s_, rows[s_])
+            if rows:
+                out.setdefault("notes", []).append(
+                    f"S&P 500 bar(s) for {', '.join(sorted(rows))} built from Yahoo hourly bars (daily bar missing)")
+        except Exception as e:
+            out["errors"].append(f"S&P 500 hourly fill failed: {e}")
+    spx_holes = missing_sessions(spx, str(spx.index[-1].date())) if len(spx) else []
+    btc = clean(idx["BTC-USD"].dropna(subset=ohlc))
     if now.year > int(NYSE_HOLIDAYS[-1][:4]):
         out["errors"].append("NYSE_HOLIDAYS list has run out: add the new year's holidays")
     print("BTC raw tail:", [str(i) for i in btc.index[-3:]], file=sys.stderr)
@@ -563,6 +710,12 @@ def main():
                                "method": "close > SMA(200) of daily closes, Yahoo " + ("^GSPC" if name == "stocks" else "BTC-USD (UTC days)"),
                                "last5": [[str(i.date()), round(float(x), 2), round(float(y), 2)]
                                          for i, x, y in zip(c.index[-5:], c.iloc[-5:], sma.iloc[-5:])]}
+        holes = spx_holes if name == "stocks" else [str(x) for x in missing_btc_days(d, d.index[-1].date())]
+        if holes:
+            # the series skips these days, so the 200-day average and every value after them
+            # is off; readers treat the filter as uncertain when it is close to the line
+            out["regime"][name]["missingSessions"] = holes
+            out["errors"].append(f"{'S&P 500' if name == 'stocks' else 'BTC'} daily series is missing {', '.join(holes)}")
     session = out["regime"]["stocks"]["date"]
     out["session"] = session
     out["quotes"]["BTC"] = bar(btc)
@@ -583,8 +736,9 @@ def main():
         except Exception as e:
             lab["errors"].append(f"s7 {t}: {e}")
 
-    # BTC setup (always evaluated; the regime filter is applied downstream)
-    if True:
+    # BTC setup (always evaluated; the regime filter is applied downstream), unless its
+    # series has a hole the second sources could not fill: then the prior-day high is unknown
+    if not out["regime"]["btc"].get("missingSessions"):
         res, why = evaluate(btc, is_stock=False)
         if why is None:
             out["setups"].append({"asset": "BTC", "market": "Crypto", **res})
@@ -599,27 +753,57 @@ def main():
     fails = {}
     if tickers:  # always scanned; the regime filter is applied downstream
         cands = []
+        rebuilt, holes = {}, {}
         for b in range(0, len(tickers), 100):
             chunk = tickers[b:b + 100]
             data = fetch(chunk, auto_adjust=False)
+            frames = {}
             for t in chunk:
                 try:
                     df = data.get(t)
                     if df is None or df.empty:
-                        fails["no data"] = fails.get("no data", 0) + 1
                         continue
                     # Yahoo sometimes serves the latest bar with a NaN close for hours;
                     # such a row must count as stale, not be silently skipped by evaluate()
-                    df = drop_unfinished_us_bar(clean(df.dropna(subset=["Open", "High", "Low", "Close"])), ny_now)
+                    frames[t] = drop_unfinished_us_bar(clean(df.dropna(subset=["Open", "High", "Low", "Close"])), ny_now)
+                except Exception as e:
+                    out["errors"].append(f"{t}: {e}")
+            # tickers missing up to MAX_REBUILD sessions (the last one, or holes inside the
+            # series): build the missing bars from hourly bars
+            need = {t: m for t, df in frames.items() for m in [missing_sessions(df, session)] if 0 < len(m) <= MAX_REBUILD}
+            if need:
+                try:
+                    got = hourly_bars(list(need), [x for m in need.values() for x in m], False)
+                    for t, rows in got.items():
+                        for x in need[t]:
+                            if x in rows:
+                                frames[t] = add_session_bar(frames[t], x, rows[x])
+                                rebuilt.setdefault(t, []).append(x)
+                except Exception as e:
+                    out["errors"].append(f"hourly fill failed: {e}")
+            for t in chunk:
+                try:
+                    df = frames.get(t)
+                    if df is None:
+                        if not any(x.startswith(f"{t}: ") for x in out["errors"]):
+                            fails["no data"] = fails.get("no data", 0) + 1
+                        continue
                     if len(df):
                         out["quotes"][t] = bar(df)
                     if not len(df) or str(df.index[-1].date()) != session:
                         fails["stale"] = fails.get("stale", 0) + 1
                         continue
+                    gap = missing_sessions(df, session)
+                    if gap:                     # a hole shifts the prior-day high, the RSI and the averages
+                        fails["gap"] = fails.get("gap", 0) + 1
+                        for x in gap:
+                            holes[x] = holes.get(x, 0) + 1
+                        continue
                     lab_scan(t, df)
                     res, why = evaluate(df)
                     if why is None:
-                        cands.append({"asset": t, "market": "US stock", **res})
+                        cands.append({"asset": t, "market": "US stock", **res,
+                                      **({"barSource": "Yahoo hourly", "rebuiltSessions": rebuilt[t]} if t in rebuilt else {})})
                     else:
                         fails[why] = fails.get(why, 0) + 1
                         if why in ("no trigger", "rr<2"):
@@ -631,6 +815,16 @@ def main():
                                                       "rr": res.get("rr")})
                 except Exception as e:
                     out["errors"].append(f"{t}: {e}")
+        if rebuilt:
+            out["stats"]["hourlyBars"] = len(rebuilt)
+            days = sorted({x for m in rebuilt.values() for x in m})
+            out.setdefault("notes", []).append(
+                f"{len(rebuilt)} stock(s) had bar(s) for {', '.join(days)} built from Yahoo hourly bars (Yahoo's daily bar was missing)")
+        if holes:
+            out["stats"]["gapSessions"] = dict(sorted(holes.items()))
+            out.setdefault("notes", []).append(
+                f"{fails.get('gap', 0)} stock(s) skipped: Yahoo's daily data has no bar for "
+                + ", ".join(f"{k} ({v})" for k, v in sorted(holes.items())) + " and hourly bars could not rebuild it")
         # paper lab: tickers with an open paper trade that have left the index lists
         extra = sorted({x.get("asset") for x in (prev_lab.get("s7") or {}).get("trades", [])
                         if x.get("status") in ("open", "pending")} - set(tickers) - {None})
