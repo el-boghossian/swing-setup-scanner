@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T09:59:27+00:00",
+ "generatedAt": "2026-12-26T21:12:38+00:00",
  "regime": {
   "stocks": {
    "date": "2026-12-24",
@@ -1435,17 +1435,6 @@
    "pullbackTo": "SMA50",
    "sma50": 351.54,
    "prevHigh": 362.99,
-   "rr": null
-  },
-  {
-   "asset": "KBR",
-   "why": "no trigger",
-   "close": 36.33000183105469,
-   "rsi": 51.0,
-   "pullbackRsi": 48.4,
-   "pullbackTo": "SMA50",
-   "sma50": 36.62,
-   "prevHigh": 37.91,
    "rr": null
   },
   {
@@ -7502,13 +7491,6 @@
    39.3,
    39.9
   ],
-  "KBR": [
-   "2026-12-24",
-   36.0,
-   36.72,
-   35.61,
-   36.33
-  ],
   "KD": [
    "2026-12-24",
    16.9,
@@ -11093,6 +11075,13 @@
    181.28,
    182.37
   ],
+  "SSNC": [
+   "2026-12-24",
+   81.24,
+   82.31,
+   80.7,
+   82.2
+  ],
   "ST": [
    "2026-12-24",
    37.61,
@@ -12827,12 +12816,12 @@
   "universe": 1501,
   "hourlyBars": 1,
   "failReasons": {
-   "rsi": 176,
+   "rsi": 177,
    "trend": 748,
    "no pullback to 20/50": 193,
    "rr<2": 100,
    "illiquid": 176,
-   "no trigger": 81,
+   "no trigger": 80,
    "history<220": 8,
    "stale": 7,
    "target below entry": 4
