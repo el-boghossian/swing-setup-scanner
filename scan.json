@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T21:12:56+00:00",
+ "generatedAt": "2026-12-26T00:12:59+00:00",
  "regime": {
   "stocks": {
    "date": "2026-12-24",
@@ -37,18 +37,13 @@
    ]
   },
   "btc": {
-   "date": "2026-12-24",
-   "close": 49187.5,
-   "sma200": 68511.58,
-   "pctVsSma200": -28.21,
+   "date": "2026-12-25",
+   "close": 49865.91,
+   "sma200": 68445.46,
+   "pctVsSma200": -27.15,
    "open": false,
    "method": "close > SMA(200) of daily closes, Yahoo BTC-USD (UTC days)",
    "last5": [
-    [
-     "2026-12-20",
-     46406.33,
-     68809.97
-    ],
     [
      "2026-12-21",
      44984.32,
@@ -68,6 +63,11 @@
      "2026-12-24",
      49187.5,
      68511.58
+    ],
+    [
+     "2026-12-25",
+     49865.91,
+     68445.46
     ]
    ]
   }
@@ -2309,11 +2309,11 @@
  ],
  "quotes": {
   "BTC": [
-   "2026-12-24",
-   46998.7852,
-   49911.2188,
-   46879.4414,
-   49187.4961
+   "2026-12-25",
+   49206.0898,
+   50648.2695,
+   49083.6914,
+   49865.9102
   ],
   "A": [
    "2026-12-24",
@@ -12840,10 +12840,11 @@
   "setups": 8
  },
  "errors": [],
- "session": "2026-12-24",
  "notes": [
+  "BTC daily bar(s) built from second source: 2026-12-25 (Yahoo hourly)",
   "1 stock(s) had bar(s) for 2026-11-30 built from Yahoo hourly bars (Yahoo's daily bar was missing)"
  ],
+ "session": "2026-12-24",
  "lab": {
   "start": "2026-12-22",
   "paperOnly": true,
@@ -12851,9 +12852,9 @@
   "b1": {
    "rule": "Hold BTC from the first close back above its 200-day average until a close at or under it; fixed stop 8% under the entry. Paper only.",
    "state": {
-    "date": "2026-12-24",
-    "close": 49187.5,
-    "sma200": 68511.58,
+    "date": "2026-12-25",
+    "close": 49865.91,
+    "sma200": 68445.46,
     "above": false,
     "inTrade": false,
     "waitingForNewCross": false
