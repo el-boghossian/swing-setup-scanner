@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T02:12:38+00:00",
+ "generatedAt": "2026-12-28T06:34:58+00:00",
  "regime": {
   "stocks": {
    "date": "2026-12-24",
@@ -38,9 +38,9 @@
   },
   "btc": {
    "date": "2026-12-27",
-   "close": 49159.79,
-   "sma200": 68322.23,
-   "pctVsSma200": -28.05,
+   "close": 49249.08,
+   "sma200": 68322.68,
+   "pctVsSma200": -27.92,
    "open": false,
    "method": "close > SMA(200) of daily closes, Yahoo BTC-USD (UTC days)",
    "last5": [
@@ -66,8 +66,8 @@
     ],
     [
      "2026-12-27",
-     49159.79,
-     68322.23
+     49249.08,
+     68322.68
     ]
    ]
   }
@@ -2302,7 +2302,7 @@
    49303.8516,
    50301.7812,
    48908.9688,
-   49159.7891
+   49249.0781
   ],
   "A": [
    "2026-12-24",
@@ -12842,8 +12842,8 @@
    "rule": "Hold BTC from the first close back above its 200-day average until a close at or under it; fixed stop 8% under the entry. Paper only.",
    "state": {
     "date": "2026-12-27",
-    "close": 49159.79,
-    "sma200": 68322.23,
+    "close": 49249.08,
+    "sma200": 68322.68,
     "above": false,
     "inTrade": false,
     "waitingForNewCross": false
