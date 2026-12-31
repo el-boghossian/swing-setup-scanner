@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T06:23:14+00:00",
+ "generatedAt": "2026-12-31T10:56:12+00:00",
  "regime": {
   "stocks": {
    "date": "2026-12-30",
@@ -38,9 +38,9 @@
   },
   "btc": {
    "date": "2026-12-30",
-   "close": 49947.94,
-   "sma200": 68099.72,
-   "pctVsSma200": -26.65,
+   "close": 49938.2,
+   "sma200": 68099.67,
+   "pctVsSma200": -26.67,
    "open": false,
    "method": "close > SMA(200) of daily closes, Yahoo BTC-USD (UTC days)",
    "last5": [
@@ -66,8 +66,8 @@
     ],
     [
      "2026-12-30",
-     49947.94,
-     68099.72
+     49938.2,
+     68099.67
     ]
    ]
   }
@@ -99,9 +99,9 @@
    "rr": 2.09,
    "earnings": "2027-02-18",
    "earningsTradingDays": 33,
-   "sector": null,
-   "name": null,
-   "quoteType": null
+   "sector": "Technology",
+   "name": "Dropbox, Inc.",
+   "quoteType": "EQUITY"
   },
   {
    "asset": "DOCU",
@@ -129,9 +129,9 @@
    "rr": 2.15,
    "earnings": "2027-03-16",
    "earningsTradingDays": 51,
-   "sector": null,
-   "name": null,
-   "quoteType": null
+   "sector": "Technology",
+   "name": "DocuSign, Inc.",
+   "quoteType": "EQUITY"
   },
   {
    "asset": "RCL",
@@ -159,9 +159,9 @@
    "rr": 2.68,
    "earnings": "2027-01-26",
    "earningsTradingDays": 17,
-   "sector": null,
-   "name": null,
-   "quoteType": null
+   "sector": "Consumer Cyclical",
+   "name": "Royal Caribbean Cruises Ltd.",
+   "quoteType": "EQUITY"
   },
   {
    "asset": "SAIC",
@@ -189,9 +189,9 @@
    "rr": 3.49,
    "earnings": "2027-03-15",
    "earningsTradingDays": 50,
-   "sector": null,
-   "name": null,
-   "quoteType": null
+   "sector": "Technology",
+   "name": "Science Applications Internatio",
+   "quoteType": "EQUITY"
   },
   {
    "asset": "SXT",
@@ -219,9 +219,9 @@
    "rr": 2.09,
    "earnings": "2027-02-12",
    "earningsTradingDays": 30,
-   "sector": null,
-   "name": null,
-   "quoteType": null
+   "sector": "Basic Materials",
+   "name": "Sensient Technologies Corporati",
+   "quoteType": "EQUITY"
   }
  ],
  "nearMisses": [
@@ -1934,10 +1934,10 @@
  "quotes": {
   "BTC": [
    "2026-12-30",
-   48029.25,
-   50110.5117,
-   47649.3594,
-   49947.9414
+   48033.0781,
+   50090.2305,
+   47660.6016,
+   49938.2031
   ],
   "A": [
    "2026-12-30",
@@ -6429,7 +6429,7 @@
   "HLX": [
    "2026-09-01",
    10.38,
-   10.72,
+   10.725,
    10.23,
    10.6
   ],
@@ -12463,11 +12463,10 @@
   "setups": 5
  },
  "errors": [],
+ "session": "2026-12-30",
  "notes": [
-  "BTC daily bar(s) built from second source: 2026-12-30 (Yahoo hourly)",
   "1 stock(s) had bar(s) for 2026-11-30 built from Yahoo hourly bars (Yahoo's daily bar was missing)"
  ],
- "session": "2026-12-30",
  "lab": {
   "start": "2026-12-22",
   "paperOnly": true,
@@ -12476,8 +12475,8 @@
    "rule": "Hold BTC from the first close back above its 200-day average until a close at or under it; fixed stop 8% under the entry. Paper only.",
    "state": {
     "date": "2026-12-30",
-    "close": 49947.94,
-    "sma200": 68099.72,
+    "close": 49938.2,
+    "sma200": 68099.67,
     "above": false,
     "inTrade": false,
     "waitingForNewCross": false
