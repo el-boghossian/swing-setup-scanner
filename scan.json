@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T10:56:12+00:00",
+ "generatedAt": "2026-12-31T21:12:55+00:00",
  "regime": {
   "stocks": {
    "date": "2026-12-30",
@@ -99,9 +99,9 @@
    "rr": 2.09,
    "earnings": "2027-02-18",
    "earningsTradingDays": 33,
-   "sector": "Technology",
-   "name": "Dropbox, Inc.",
-   "quoteType": "EQUITY"
+   "sector": null,
+   "name": null,
+   "quoteType": null
   },
   {
    "asset": "DOCU",
@@ -129,9 +129,9 @@
    "rr": 2.15,
    "earnings": "2027-03-16",
    "earningsTradingDays": 51,
-   "sector": "Technology",
-   "name": "DocuSign, Inc.",
-   "quoteType": "EQUITY"
+   "sector": null,
+   "name": null,
+   "quoteType": null
   },
   {
    "asset": "RCL",
@@ -159,9 +159,9 @@
    "rr": 2.68,
    "earnings": "2027-01-26",
    "earningsTradingDays": 17,
-   "sector": "Consumer Cyclical",
-   "name": "Royal Caribbean Cruises Ltd.",
-   "quoteType": "EQUITY"
+   "sector": null,
+   "name": null,
+   "quoteType": null
   },
   {
    "asset": "SAIC",
@@ -180,7 +180,7 @@
    "pullbackTo": "SMA50",
    "pullbackLow": 147.80999755859375,
    "pullbackDate": "2026-12-24",
-   "pullbackRsi": 44.862442625454754,
+   "pullbackRsi": 44.86244262545476,
    "entry": 153.07,
    "stop": 146.33,
    "target": 176.57,
@@ -189,9 +189,9 @@
    "rr": 3.49,
    "earnings": "2027-03-15",
    "earningsTradingDays": 50,
-   "sector": "Technology",
-   "name": "Science Applications Internatio",
-   "quoteType": "EQUITY"
+   "sector": null,
+   "name": null,
+   "quoteType": null
   },
   {
    "asset": "SXT",
@@ -219,9 +219,9 @@
    "rr": 2.09,
    "earnings": "2027-02-12",
    "earningsTradingDays": 30,
-   "sector": "Basic Materials",
-   "name": "Sensient Technologies Corporati",
-   "quoteType": "EQUITY"
+   "sector": null,
+   "name": null,
+   "quoteType": null
   }
  ],
  "nearMisses": [
@@ -6429,7 +6429,7 @@
   "HLX": [
    "2026-09-01",
    10.38,
-   10.725,
+   10.72,
    10.23,
    10.6
   ],
