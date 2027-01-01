@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T06:55:42+00:00",
+ "generatedAt": "2027-01-01T11:05:25+00:00",
  "regime": {
   "stocks": {
    "date": "2026-12-31",
@@ -38,9 +38,9 @@
   },
   "btc": {
    "date": "2026-12-31",
-   "close": 49315.76,
-   "sma200": 68017.7,
-   "pctVsSma200": -27.5,
+   "close": 49323.19,
+   "sma200": 68017.74,
+   "pctVsSma200": -27.48,
    "open": false,
    "method": "close > SMA(200) of daily closes, Yahoo BTC-USD (UTC days)",
    "last5": [
@@ -66,8 +66,8 @@
     ],
     [
      "2026-12-31",
-     49315.76,
-     68017.7
+     49323.19,
+     68017.74
     ]
    ]
   }
@@ -2278,10 +2278,10 @@
  "quotes": {
   "BTC": [
    "2026-12-31",
-   49947.8203,
-   51642.8008,
-   48844.2109,
-   49315.7617
+   49938.2031,
+   51629.1289,
+   48869.0078,
+   49323.1875
   ],
   "A": [
    "2026-12-31",
@@ -6773,7 +6773,7 @@
   "HLX": [
    "2026-09-01",
    10.38,
-   10.72,
+   10.725,
    10.23,
    10.6
   ],
@@ -12807,11 +12807,10 @@
   "setups": 0
  },
  "errors": [],
+ "session": "2026-12-31",
  "notes": [
-  "BTC daily bar(s) built from second source: 2026-12-31 (Yahoo hourly)",
   "1 stock(s) had bar(s) for 2026-11-30 built from Yahoo hourly bars (Yahoo's daily bar was missing)"
  ],
- "session": "2026-12-31",
  "lab": {
   "start": "2026-12-22",
   "paperOnly": true,
@@ -12820,8 +12819,8 @@
    "rule": "Hold BTC from the first close back above its 200-day average until a close at or under it; fixed stop 8% under the entry. Paper only.",
    "state": {
     "date": "2026-12-31",
-    "close": 49315.76,
-    "sma200": 68017.7,
+    "close": 49323.19,
+    "sma200": 68017.74,
     "above": false,
     "inTrade": false,
     "waitingForNewCross": false
